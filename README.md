@@ -1,4 +1,4 @@
-# shortforge
+<img width="2512" height="1000" alt="Shortforge" src="https://github.com/user-attachments/assets/cc64d7d2-440c-4335-a515-6bb2fe47b67b" />
 
 Motor determinístico que convierte un guion en JSON (`spec.json`) + audio de voz (`.mp3`) en videos verticales `1080x1920` (Shorts / Reels / TikTok) con alineación palabra por palabra vía Whisper, escenas SVG/HTML renderizadas con Chromium, música y SFX procedurales y validación geométrica de solapamientos.
 
