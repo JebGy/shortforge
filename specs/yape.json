@@ -1,0 +1,99 @@
+{
+  "out_dir": "BalanceYape",
+  "filename": "balance-yape-engine.mp4",
+  "audio": "samples/yape.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "header": "📱 CAJA Y YAPE",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "clock",
+    "left_wall": { "type": "files", "rows": ["EFECTIVO", "YAPE/PLIN", "CAJA OK"] },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "phone" }
+  },
+  "characters": {
+    "main": { "preset": "duena" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "¿Cuánto entró hoy por Yape, Plin o efectivo?",
+    "Si todo cae mezclado en un cuaderno, te están faltando soles.",
+    "Rosa cobraba apurada en hora punta entre billetes, Yape y Plin sin separarlos.",
+    "Al cerrar la noche, su caja no cuadraba con el celular y nunca sabía qué faltó.",
+    "Por suerte llamó a los asesores de ApexCorp y pasó a Apex Balance.",
+    "Ahora marca cada venta en efectivo, Yape o Plin y al cierre compara cada total con tu celular sin enredos.",
+    "Síguenos para más, comenta YAPE y pide tu asesoría en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "mood": "clean", "wall": "warm", "main_face": [[0, "happy"], [1.4, "shock"]],
+      "desk_left": ["¿YAPE O CASH?"], "desk_tone": "neutral",
+      "phone": { "ico": "📱", "lbl": "YAPE?", "tone": "warn", "buzz": true },
+      "cards": [
+        { "text": "📱 ¿CUÁNTO ENTRÓ POR YAPE?", "style": "purple", "delay": 0.15 },
+        { "text": "💵 ¿Y POR PLIN O EFECTIVO?", "style": "dark_gold", "at_word": "plin" }
+      ],
+      "sfx": [{ "at": 0.1, "type": "phone_buzz" }]
+    },
+    {
+      "at_sentence": 1, "mood": "clean", "wall": "warm", "main_face": "stress",
+      "desk_left": ["CUADERNO ❌"], "desk_tone": "bad",
+      "phone": { "ico": "⚠️", "lbl": "MEZCLA", "tone": "bad", "buzz": false },
+      "cards": [
+        { "text": "📒 TODO MEZCLADO EN CUADERNO", "style": "amber_dark", "delay": 0.15 },
+        { "text": "💸 TE ESTÁN FALTANDO SOLES", "style": "red_alert", "at_word": "faltando" }
+      ],
+      "sfx": [{ "at_word": "faltando", "type": "thud" }]
+    },
+    {
+      "at_sentence": 2, "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "desk_left": ["HORA PUNTA"], "desk_tone": "bad",
+      "phone": { "ico": "📲", "lbl": "APURADA", "tone": "warn", "buzz": true },
+      "cards": [
+        { "text": "🏃‍♀️ COLA LLENA EN HORA PUNTA", "style": "amber_dark", "delay": 0.15 },
+        { "text": "🔀 BILLETES Y YAPE SIN SEPARAR", "style": "red_dark", "at_word": "separarlos" }
+      ],
+      "sfx": [{ "at_word": "apurada", "type": "phone_buzz" }, { "at_word": "separarlos", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "desk_left": ["NO CUADRA"], "desk_tone": "bad",
+      "phone": { "ico": "❌", "lbl": "¿FALTÓ?", "tone": "bad", "buzz": false },
+      "cards": [
+        { "text": "🌙 CIERRE: NO CUADRA CON CELULAR", "style": "red_solid", "delay": 0.15 },
+        { "text": "❓ NUNCA SABÍA QUÉ FALTÓ", "style": "red_dark", "at_word": "sabía" }
+      ],
+      "sfx": [{ "at_word": "cuadraba", "type": "error_buzz" }, { "at_word": "faltó", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy", "advisor_in": true, "advisor_tab": "CAJA OK ✓",
+      "desk_left": ["BALANCE ✓"], "desk_tone": "ok",
+      "phone": { "ico": "✨", "lbl": "ORDEN ✓", "tone": "ok", "buzz": false },
+      "cards": [
+        { "text": "👋 ASESORES DE APEXCORP", "style": "neon_solid", "delay": 0.35 },
+        { "text": "✓ PASÓ A APEX BALANCE", "style": "green_neon", "at_word": "balance" }
+      ],
+      "sfx": [{ "at_word": "balance", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "mood": "uplift", "wall": "warm", "main_face": "happy", "advisor_tab": "CANALES ✓",
+      "desk_left": ["3 CANALES ✓"], "desk_tone": "ok",
+      "phone": { "ico": "✅", "lbl": "CUADRA", "tone": "ok", "buzz": false },
+      "cards": [
+        { "text": "📲 MARCA EFECTIVO, YAPE O PLIN", "style": "green_neon", "at_word": "marca" },
+        { "text": "📊 COMPARA CADA TOTAL AL CIERRE", "style": "green_check", "at_word": "compara" },
+        { "text": "😊 CUADRE SIN ENREDOS ✓", "style": "neon_solid", "at_word": "enredos" }
+      ],
+      "sfx": [{ "at_word": "plin", "type": "chime_up", "step": 2 }, { "at_word": "enredos", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "YAPE",
+    "pill": "ASESORES APEXCORP · POS Y CAJA",
+    "subtitle": "Efectivo · Yape y Plin separados · Cuadre sin enredos"
+  }
+}

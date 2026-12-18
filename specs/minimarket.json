@@ -1,0 +1,92 @@
+{
+  "out_dir": "BalanceMinimarket",
+  "filename": "balance-minimarket-engine.mp4",
+  "audio": "samples/minimarket.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "header": "🛒 MINIMARKET",
+    "header_bg": "#0f766e",
+    "header_fg": "#fef08a",
+    "right_widget": "clock",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 1 }
+  },
+  "characters": {
+    "main": { "preset": "dueno" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "El producto que más vendes en tu minimarket te puede estar dejando sin plata.",
+    "Don Lucho vendía gaseosas y aceite todo el día y celebraba ver la tienda llena,",
+    "pero el proveedor le subió los precios y él siguió cobrando igual que el mes pasado.",
+    "Cuando tocó volver a surtir el almacén, la plata no alcanzaba ni para la mitad.",
+    "Por suerte llamó a los asesores de ApexCorp y pasó a Apex Balance.",
+    "Ahora, cada compra le avisa al toque si subió el costo, ordena sus precios y muestra qué falta reponer.",
+    "Síguenos para más, comenta MINIMARKET y pide tu asesoría en balance.apexcorpsac.com"
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "mood": "clean", "wall": "warm", "main_face": [[0, "happy"], [2.7, "shock"]],
+      "desk_left": ["VENTA ALTA"],
+      "cards": [
+        { "text": "🛒 TU PRODUCTO ESTRELLA", "style": "green_neon", "delay": 0.25 },
+        { "text": "💸 ¿TE ESTÁ DEJANDO SIN PLATA?", "style": "red_alert", "at_word": "plata" }
+      ],
+      "sfx": [{ "at_word": "plata", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "mood": "uplift", "main_face": "happy",
+      "desk_left": ["TIENDA LLENA"],
+      "cards": [
+        { "text": "🥤 GASEOSAS Y ACEITE VOLANDO", "style": "dark_white", "delay": 0.2 },
+        { "text": "🏪 TIENDA LLENA TODOS LOS DÍAS 😊", "style": "green_check", "at_word": "tienda" }
+      ],
+      "sfx": [{ "at_word": "llena", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 2, "mood": "tense", "wall": "cold", "main_face": "shock",
+      "desk_left": ["PRECIO VIEJO"], "cost_tag": "+S/ ↑",
+      "cards": [
+        { "text": "🚚 PROVEEDOR SUBIÓ EL PRECIO ↑", "style": "red_dark", "delay": 0.2 },
+        { "text": "🏷️ SEGUÍA COBRANDO IGUAL ❌", "style": "amber_dark", "at_word": "cobrando" }
+      ],
+      "sfx": [{ "at_word": "cobrando", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "red_pulse": true, "main_face": "stress",
+      "desk_left": ["FALTA PLATA"], "wall_state": { "dim_rows": [1, 2] },
+      "cards": [
+        { "text": "📦 TOCA SURTIR EL ALMACÉN", "style": "amber_dark", "delay": 0.2 },
+        { "text": "💸 NO ALCANZA NI PARA LA MITAD", "style": "red_solid", "at_word": "mitad" }
+      ],
+      "sfx": [{ "at_word": "alcanzaba", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "mood": "uplift", "wall": "warm", "main_face": "happy", "advisor_in": true, "advisor_tab": "PRECIOS OK ✓",
+      "desk_left": ["BALANCE OK ✓"], "cost_tag": "", "wall_state": {},
+      "cards": [
+        { "text": "👋 ASESORES DE APEXCORP", "style": "neon_solid", "delay": 0.45 },
+        { "text": "✓ CONECTADO A APEX BALANCE", "style": "green_neon", "at_word": "balance" }
+      ],
+      "sfx": [{ "at_word": "balance", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "advisor_tab": "STOCK OK ✓", "desk_left": ["GANANCIA ✓"], "desk_right_count": 3,
+      "cards": [
+        { "text": "🔔 AVISA AL TOQUE SI SUBIÓ EL COSTO", "style": "green_neon", "at_word": "avisa" },
+        { "text": "🏷️ ORDENA TUS PRECIOS SIN EXCEL", "style": "green_check", "at_word": "ordena" },
+        { "text": "📦 MUESTRA QUÉ FALTA REPONER ✓", "style": "neon_solid", "at_word": "muestra" }
+      ],
+      "sfx": [{ "at_word": "ordena", "type": "chime_up", "step": 2 }, { "at_word": "reponer", "type": "chime_up", "step": 3 }]
+    },
+    {
+      "at_sentence": 6, "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "MINIMARKET",
+    "pill": "ASESORES APEXCORP · MINIMARKET",
+    "subtitle": "Precios al día · Alertas de stock · Caja y SUNAT"
+  }
+}

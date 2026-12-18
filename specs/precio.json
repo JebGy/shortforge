@@ -1,0 +1,103 @@
+{
+  "out_dir": "BalancePrecio",
+  "filename": "balance-precio-engine.mp4",
+  "audio": "samples/precio.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "header": "💰 PLANES CLAROS",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge",
+    "left_wall": { "type": "files", "rows": ["STARTER 129", "PRO S/ 239", "CORP S/ 420"] },
+    "desk_left": { "type": "laptop" },
+    "desk_right": { "type": "phone" }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#0f766e", "apron": "#1e293b" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "¿Apex Balance es gratis o cuánto cuesta al mes? Te lo digo sin letra chiquita.",
+    "Muchos dueños preguntan esto antes de escribirnos, cansados de sistemas que esconden cobros aparte.",
+    "Aquí empiezas agendando una demo y diagnóstico gratis de 30 minutos con un asesor de ApexCorp.",
+    "En esa llamada revisan tu negocio, habilitan tus módulos, hacen pruebas juntos y sales en vivo.",
+    "Según el tamaño de tu empresa eliges tu plan mensual: 129, 239 o 420 soles al mes.",
+    "Y en plan semestral o anual, la puesta en marcha te sale totalmente gratis.",
+    "Síguenos para más, comenta PRECIO y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "mood": "clean", "wall": "warm", "main_face": [[0, "happy"], [1.4, "shock"]],
+      "badge": { "ico": "❓", "lbl": "¿GRATIS?", "tone": "warn" },
+      "desk_left": ["¿ES GRATIS?", "¿CUÁNTO VALE?"], "desk_tone": "neutral",
+      "phone": { "ico": "💬", "lbl": "PRECIOS", "tone": "warn", "buzz": false },
+      "cards": [
+        { "text": "💬 ¿ES GRATIS O CUÁNTO CUESTA?", "style": "dark_gold", "delay": 0.15 },
+        { "text": "🔍 TE LO DIGO SIN LETRA CHIQUITA", "style": "neon_solid", "at_word": "chiquita" }
+      ],
+      "sfx": [{ "at_word": "cuesta", "type": "pop" }]
+    },
+    {
+      "at_sentence": 1, "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "⚠️", "lbl": "OCULTOS", "tone": "bad" },
+      "desk_left": ["SORPRESAS ❌", "COBROS EXTRA"], "desk_tone": "bad",
+      "phone": { "ico": "⚠️", "lbl": "CARGOS", "tone": "bad", "buzz": false },
+      "cards": [
+        { "text": "⚠️ CANSADO DE COBROS ESCONDIDOS", "style": "red_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "esconden", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 2, "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy", "advisor_in": true, "advisor_tab": "DEMO 30 MIN",
+      "badge": { "ico": "📞", "lbl": "30 MIN", "tone": "ok" },
+      "desk_left": ["DEMO GRATIS", "30 MINUTOS"], "desk_tone": "ok",
+      "phone": { "ico": "📞", "lbl": "AGENDA", "tone": "ok", "buzz": false },
+      "cards": [
+        { "text": "📞 DEMO Y DIAGNÓSTICO GRATIS", "style": "green_neon", "at_word": "demo" },
+        { "text": "👋 30 MIN CON UN ASESOR APEXCORP", "style": "neon_solid", "at_word": "asesor" }
+      ],
+      "sfx": [{ "at_word": "asesor", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 3, "mood": "uplift", "wall": "warm", "main_face": "happy", "advisor_tab": "EN VIVO ✓",
+      "badge": { "ico": "🚀", "lbl": "EN VIVO", "tone": "ok" },
+      "desk_left": ["MÓDULOS ✓", "PRUEBAS OK"], "desk_tone": "ok",
+      "phone": { "ico": "✅", "lbl": "LISTO ✓", "tone": "ok", "buzz": false },
+      "cards": [
+        { "text": "⚙️ REVISAN Y HABILITAN MÓDULOS", "style": "green_check", "at_word": "habilitan" },
+        { "text": "🚀 HACEN PRUEBAS Y SALES EN VIVO", "style": "ok_solid", "at_word": "vivo" }
+      ],
+      "sfx": [{ "at_word": "vivo", "type": "chime_up", "step": 2 }]
+    },
+    {
+      "at_sentence": 4, "mood": "uplift", "wall": "warm", "main_face": "happy", "advisor_tab": "PLANES ✓",
+      "badge": { "ico": "💵", "lbl": "S/ 129+", "tone": "ok" },
+      "desk_left": ["S/ 129 · S/ 239", "CORP. S/ 420"], "desk_tone": "ok",
+      "phone": { "ico": "💵", "lbl": "PLANES", "tone": "ok", "buzz": false },
+      "cards": [
+        { "text": "💵 S/ 129 · S/ 239 · S/ 420 AL MES", "style": "green_neon", "at_word": "129" },
+        { "text": "🏢 SEGÚN EL TAMAÑO DE TU EMPRESA", "style": "dark_white", "at_word": "empresa" }
+      ],
+      "sfx": [{ "at_word": "mes", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 5, "mood": "uplift", "wall": "warm", "main_face": "happy", "advisor_tab": "SETUP S/0",
+      "badge": { "ico": "🎁", "lbl": "GRATIS", "tone": "ok" },
+      "desk_left": ["6 / 12 MESES", "SETUP S/ 0 ✓"], "desk_tone": "ok",
+      "phone": { "ico": "🎁", "lbl": "GRATIS", "tone": "ok", "buzz": false },
+      "cards": [
+        { "text": "📆 EN PLAN SEMESTRAL O ANUAL", "style": "dark_gold", "at_word": "semestral" },
+        { "text": "🎁 PUESTA EN MARCHA GRATIS ✓", "style": "green_check", "at_word": "gratis" }
+      ],
+      "sfx": [{ "at_word": "gratis", "type": "chime_up", "step": 3 }, { "at_word": "gratis", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "PRECIO",
+    "pill": "ASESORES APEXCORP · AGENDA TU DEMO",
+    "subtitle": "Demo gratis 30 min · Salimos en vivo · Desde S/ 129/mes"
+  }
+}

@@ -1,0 +1,80 @@
+"""ApexVideoEngine - ensambla scene.html desde spec + timeline + plantilla."""
+import json
+from . import characters as ch
+from . import props_scenes as ps
+
+
+def _norm_stage(spec):
+    st = spec.get("stage", {})
+
+    def d(v, default):
+        if v is None:
+            return {"type": default}
+        return {"type": v} if isinstance(v, str) else dict(v)
+    out = {
+        "header": st.get("header", ""), "header_bg": st.get("header_bg", "#1e293b"), "header_fg": st.get("header_fg", "#cdff2a"),
+        "right_widget": st.get("right_widget", "clock"),
+        "left_wall": d(st.get("left_wall"), "none"), "desk_left": d(st.get("desk_left"), "none"), "desk_right": d(st.get("desk_right"), "none"),
+    }
+    warns = []
+    for key, sub in (("right_widget", out["right_widget"]), ("left_wall", out["left_wall"]["type"]),
+                     ("desk_left", out["desk_left"]["type"]), ("desk_right", out["desk_right"]["type"])):
+        if sub not in ps.KNOWN[key]:
+            warns.append(f"stage.{key}='{sub}' no soportado ({'/'.join(ps.KNOWN[key])}) -> none")
+            if key == "right_widget":
+                out["right_widget"] = "none"
+            else:
+                out[key] = {"type": "none"}
+    return out, warns
+
+
+def build_html(spec, data, template_path, out_html):
+    stage, warns = _norm_stage(spec)
+    chars = spec.get("characters", {})
+    adv = chars.get("advisor")
+    main_x = 430 if adv else 540
+    lw = stage["left_wall"]
+    names = (lw.get("rows") or []) if lw["type"] == "branches" else []
+    names = (names + ["LOCAL 1", "LOCAL 2", "LOCAL 3"]) if lw["type"] == "branches" and len(names) < 3 else names
+    svg = "\n".join([
+        '<svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">',
+        ps.defs(),
+        '<rect id="wall" width="1080" height="1920" fill="url(#wallWarm)"/>',
+        '<rect id="red-wash" width="1080" height="1920" fill="#dc2626" opacity="0"/>',
+        ps.header(stage["header"], stage["header_bg"], stage["header_fg"]) if stage["header"] else "",
+        ps.right_widget(stage["right_widget"]),
+        ps.left_wall(lw),
+        ch.main_char(chars.get("main", {}), main_x),
+        ch.advisor_char() if adv else "",
+        ps.counter(),
+        ps.desk_left(stage["desk_left"]["type"]),
+        ps.desk_right(stage["desk_right"]["type"]),
+        "</svg>",
+    ])
+    cta = spec.get("cta", {})
+    kw = cta.get("keyword", "BALANCE")
+    cta_html = f'''<div style="position:absolute; top:200px; left:65px; right:65px; display:flex; flex-direction:column; align-items:center; text-align:center;">
+<div id="cta-lockup" style="display:flex; align-items:center; gap:24px;">
+<svg width="80" height="80" viewBox="0 0 100 100"><rect x="6" y="6" width="42" height="42" rx="4" fill="#cdff2a"/><path d="M52 6 H94 V94 H6 V52 H52 Z" fill="#fefefe"/></svg>
+<span style="font-size:44px; font-weight:700; color:#fefefe; text-align:left; line-height:1;">Apex<br>Corp</span>
+<span style="width:4px; height:64px; background:#282830;"></span>
+<div style="width:74px; height:74px; border-radius:18px; background:#131316; border:4px solid #cdff2a; color:#cdff2a; display:flex; align-items:center; justify-content:center; font-size:44px; font-weight:800;">B</div>
+<span style="font-size:48px; font-weight:700; color:#fefefe;">Apex <span style="color:#cdff2a;">Balance</span></span></div>
+<div id="cta-input" style="margin-top:80px; width:100%; background:#fefefe; border-radius:999px; padding:22px 34px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 20px 50px rgba(0,0,0,0.45);">
+<div style="display:flex; align-items:center; gap:16px;"><span style="width:44px; height:44px; border-radius:50%; background:#0a2e0e; color:#cdff2a; display:flex; align-items:center; justify-content:center; font-size:24px;">💬</span>
+<span id="cta-typed" style="color:#131313; font-size:40px; font-weight:800; letter-spacing:0.04em;">Comenta...</span></div>
+<span id="cta-heart" style="font-size:40px; color:#ef4444; opacity:0;">❤️</span></div>
+<div id="cta-card" class="glass-card" style="margin-top:54px; width:100%; padding:52px 44px; border-color:#cdff2a; box-shadow:0 0 60px rgba(205,255,42,0.16);">
+<div id="cta-pill" style="display:inline-block; background:#5b2aff; color:#fefefe; padding:10px 24px; border-radius:999px; font-size:24px; font-weight:700; letter-spacing:0.05em;">{ps.esc(cta.get("pill", "ASESORES APEXCORP"))}</div>
+<div id="cta-url" class="mono" style="color:#fefefe; font-size:46px; font-weight:800; margin-top:26px;">{ps.esc(cta.get("url", "balance.apexcorpsac.com"))}</div>
+<div class="body-font" style="color:#a1a1aa; font-size:25px; margin-top:14px;">{ps.esc(cta.get("subtitle", ""))}</div>
+<div id="cta-btn" style="margin-top:38px; background:#cdff2a; color:#131313; border-radius:22px; padding:30px 44px; font-size:44px; font-weight:800; box-shadow:0 16px 40px rgba(205,255,42,0.3);">{ps.esc(cta.get("button", "Pedir Asesoría Gratis →"))}</div></div></div>'''
+    js = dict(data)
+    js["stage"] = {"right_widget": stage["right_widget"], "left_wall": lw["type"], "desk_left": stage["desk_left"]["type"],
+                   "desk_right": stage["desk_right"]["type"], "branch_names": (names + ["LOCAL 1", "LOCAL 2", "LOCAL 3"])[:3]}
+    js["has_advisor"] = bool(adv)
+    js["cta"] = {"keyword": kw}
+    tpl = open(template_path, encoding="utf-8").read()
+    out = tpl.replace("__STAGE_SVG__", svg).replace("__CTA_HTML__", cta_html).replace("__DATA__", json.dumps(js, ensure_ascii=False))
+    open(out_html, "w", encoding="utf-8").write(out)
+    return warns

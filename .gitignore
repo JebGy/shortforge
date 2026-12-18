@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+out/
+samples/
+_engine/
+*.mp4
+*.jpg
+*.wav
+*.mp3
+.DS_Store
+Thumbs.db

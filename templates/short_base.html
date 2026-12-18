@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>ApexVideoEngine short</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Montserrat:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0e0e11; font-family: 'Space Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0e0e11; }
+  #camera-world { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+  .layer { position: absolute; inset: 0; display: none; }
+  .layer.active { display: block; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .body-font { font-family: 'Montserrat', system-ui, sans-serif; }
+  #cards-layer { position: absolute; inset: 0; pointer-events: none; }
+  #subtitle-wrap { position: absolute; left: 64px; right: 64px; bottom: 230px; z-index: 90; display: flex; justify-content: center; align-items: center; pointer-events: none; }
+  #subtitle-box { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; text-align: center; padding: 12px 22px; border-radius: 18px; }
+  .sub-word { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 56px; line-height: 1.16; letter-spacing: -0.02em; color: #fefefe; -webkit-text-stroke: 12px #131313; paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,0.65); }
+  .sub-word.active { color: #cdff2a; transform: scale(1.06); }
+  .sub-word.warm-active { color: #ffd84d; transform: scale(1.06); }
+  #progress-track { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: rgba(255,255,255,0.12); z-index: 100; }
+  #progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #cdff2a, #27c93f); }
+  #flash-overlay { position: absolute; inset: 0; background: #fefefe; opacity: 0; z-index: 80; pointer-events: none; }
+  .ui-bg { background: radial-gradient(circle at 50% 22%, #1a241c 0%, #0e0e11 70%); }
+  .glass-card { background: #131318; border: 3px solid #282834; border-radius: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.52); }
+  .pop-card { position: absolute; border-radius: 24px; border: 6px solid #131313; box-shadow: 0 18px 40px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; font-weight: 700; white-space: nowrap; transform-origin: 50% 50%; text-align: center; padding: 0 22px; overflow: hidden; }
+  .st-dark_gold   { background:#131318; border-color:#f59e0b; color:#fde68a; }
+  .st-red_alert   { background:#991b1b; border-color:#ef4444; color:#fefefe; }
+  .st-red_dark    { background:#450a0a; border-color:#ef4444; color:#fecaca; }
+  .st-amber_dark  { background:#1e293b; border-color:#f59e0b; color:#fde68a; }
+  .st-red_solid   { background:#dc2626; border-color:#131313; color:#fefefe; }
+  .st-green_neon  { background:#0a2e0e; border-color:#cdff2a; color:#cdff2a; }
+  .st-green_check { background:#0a2e0e; border-color:#27c93f; color:#fefefe; }
+  .st-neon_solid  { background:#cdff2a; border-color:#131313; color:#131313; }
+  .st-dark_white  { background:#131318; border-color:#cdff2a; color:#fefefe; }
+  .st-ok_solid    { background:#16a34a; border-color:#131313; color:#fefefe; }
+  .st-purple      { background:#5b2aff; border-color:#fefefe; color:#fefefe; }
+  .st-follow_off  { background:#fefefe; border-color:#131313; color:#131313; }
+  .mod-switch-card { position: absolute; border-radius: 22px; border: 5px solid #334155; background: #1e293b; color: #94a3b8; box-shadow: 0 16px 36px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-weight: 800; font-size: 30px; white-space: nowrap; }
+  .mod-switch-card.on { background: #0a2e0e; border-color: #cdff2a; color: #cdff2a; }
+  .sw-track { width: 78px; height: 42px; border-radius: 999px; background: #334155; border: 3px solid #131313; position: relative; flex-shrink: 0; }
+  .mod-switch-card.on .sw-track { background: #27c93f; }
+  .sw-knob { width: 30px; height: 30px; border-radius: 50%; background: #e2e8f0; border: 3px solid #131313; position: absolute; top: 3px; left: 4px; }
+  .mod-switch-card.on .sw-knob { left: 38px; background: #cdff2a; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="camera-world">
+    <div id="scene-main" class="layer">
+__STAGE_SVG__
+      <div id="cards-layer"></div>
+    </div>
+    <div id="scene-cta" class="layer ui-bg">
+__CTA_HTML__
+    </div>
+  </div>
+  <div id="flash-overlay"></div>
+  <div id="subtitle-wrap"><div id="subtitle-box"></div></div>
+  <div id="progress-track"><div id="progress-fill"></div></div>
+</div>
+<script>
+const D = __DATA__;
+const FPS = D.fps;
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, p) => a + (b - a) * clamp(p, 0, 1);
+const easeOutBack = x => { const c1 = 1.70158, c3 = c1 + 1, q = clamp(x, 0, 1) - 1; return 1 + c3 * q * q * q + c1 * q * q; };
+const easeOutCubic = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+const TXT = { bad: '#f87171', ok: '#27c93f', neutral: '#cbd5e1' };
+const SCR = { bad: '#450a0a', ok: '#0a2e0e', neutral: '#1e293b' };
+const BADGE = { bad: '#991b1b', ok: '#0a2e0e', neutral: '#1e293b' };
+const PHONE = { bad: '#991b1b', ok: '#16a34a', neutral: '#1e293b' };
+
+// --- DOM dinamico: tarjetas y switches
+const cardsLayer = $('cards-layer');
+D.cards.forEach(c => {
+  const el = document.createElement('div');
+  el.id = c.id; el.className = 'pop-card st-' + c.style;
+  el.style.cssText = `left:${c.left}px;top:${c.top}px;width:${c.w}px;height:${c.h}px;font-size:${c.font}px;display:none`;
+  el.textContent = c.text; cardsLayer.appendChild(el); c.el = el;
+});
+D.switches.forEach(s => {
+  const el = document.createElement('div');
+  el.id = s.id; el.className = 'mod-switch-card';
+  el.style.cssText = `left:${s.left}px;top:${s.top}px;width:${s.w}px;height:${s.h}px;display:none`;
+  el.innerHTML = `<span>${s.label}</span><div class="sw-track"><div class="sw-knob"></div></div>`;
+  cardsLayer.appendChild(el); s.el = el;
+});
+
+function fit(el, text, maxSize, maxW) {
+  if (!el) return;
+  el.textContent = text;
+  const n = Math.max(1, [...text].length);
+  el.setAttribute('font-size', Math.max(12, Math.min(maxSize, Math.floor(maxW / (n * 0.62)))));
+}
+function setFace(face) { ['shock', 'stress', 'happy'].forEach(k => { const e = $('m-' + k); if (e) e.setAttribute('opacity', k === face ? '1' : '0'); }); }
+function setBranches(mode) {
+  for (let i = 0; i < 3; i++) {
+    const g = $('br-' + i), r = $('br-r' + i), tx = $('br-t' + i); if (!g) return;
+    const name = D.stage.branch_names[i];
+    let state = 'ok', op = 1;
+    if (mode === 'one') { state = i === 0 ? 'ok' : 'off'; op = i === 0 ? 1 : 0.28; }
+    else if (mode === 'crash') { state = i === 0 ? 'ok' : 'bad'; }
+    g.setAttribute('opacity', op);
+    if (state === 'ok') { r.setAttribute('fill', '#0a2e0e'); r.setAttribute('stroke', mode === 'one' ? '#cdff2a' : '#27c93f'); tx.setAttribute('fill', '#cdff2a'); tx.textContent = name + ' ✓'; }
+    else if (state === 'bad') { r.setAttribute('fill', '#450a0a'); r.setAttribute('stroke', '#ef4444'); tx.setAttribute('fill', '#fecaca'); tx.textContent = name + ' !'; }
+    else { r.setAttribute('fill', '#334155'); r.setAttribute('stroke', '#64748b'); tx.setAttribute('fill', '#cbd5e1'); tx.textContent = name; }
+  }
+}
+function renderSubs(t, warm) {
+  const box = $('subtitle-box');
+  const ch = D.subs.find(c => t >= c.start && t <= c.end);
+  if (!ch) { box.innerHTML = ''; return; }
+  const url = ch.words.some(w => w.w.includes('apexcorpsac'));
+  box.style.gap = url ? '10px 22px' : '10px 16px';
+  box.innerHTML = ch.words.map(w => {
+    const cur = t >= w.s && t <= w.e + 0.08;
+    const cls = cur ? (warm ? 'sub-word warm-active' : 'sub-word active') : 'sub-word';
+    return `<span class="${cls}"${url ? ' style="font-size:46px;"' : ''}>${w.w}</span>`;
+  }).join('');
+}
+
+window.renderFrame = function (f, opts) {
+  opts = opts || {};
+  const t = f / FPS;
+  $('progress-fill').style.width = clamp(t / D.total * 100, 0, 100).toFixed(2) + '%';
+  $('scene-main').classList.remove('active'); $('scene-cta').classList.remove('active');
+  const flash = $('flash-overlay'); flash.style.opacity = '0';
+  let camX = 0, camS = 1.0, camBlur = 0, warm = true;
+
+  if (t < D.cta_start) {
+    $('scene-main').classList.add('active');
+    let ti = 0; for (let i = 0; i < D.tomas.length; i++) if (t >= D.tomas[i].t0) ti = i;
+    const T = D.tomas[ti]; warm = T.wall === 'warm';
+    $('wall').setAttribute('fill', warm ? 'url(#wallWarm)' : 'url(#wallCold)');
+    $('red-wash').setAttribute('opacity', T.red_pulse ? (0.16 + 0.12 * Math.sin(t * 14)).toFixed(3) : '0');
+    let face = T.faces[0][1]; T.faces.forEach(p => { if (t >= p[0]) face = p[1]; }); setFace(face);
+
+    // widget derecho
+    const rw = D.stage.right_widget;
+    if (rw === 'clock') { const h = $('clock-hand'); if (h) h.setAttribute('transform', `rotate(${((t * (T.mood === 'tense' ? 320 : 40)) % 360).toFixed(1)})`); }
+    else if (rw === 'badge' && T.badge) { $('rw-bg').setAttribute('fill', BADGE[T.badge.tone || 'ok']); $('rw-ico').textContent = T.badge.ico || ''; $('rw-lbl').textContent = T.badge.lbl || ''; }
+    else if (rw === 'timer') { const tm = T.timer; const v = tm ? clamp((t - tm.t0) / tm.over, 0, 1) * tm.to : 0; $('rw-timer').textContent = v.toFixed(1) + 's'; }
+
+    // pared izquierda
+    const lw = D.stage.left_wall, ws = T.wall_state || {};
+    if (lw === 'shelf') { const dim = ws.dim_rows || []; for (let i = 0; i < 3; i++) { const r = $('shelf-r' + i); if (r) r.setAttribute('opacity', dim.includes(i) ? '0.22' : '1'); } }
+    else if (lw === 'branches') setBranches(ws.mode || 'ok');
+    else if (lw === 'oven') { const r = (t * 95) % 360; $('spit-1').setAttribute('transform', `translate(115,100) rotate(${r.toFixed(1)})`); $('spit-2').setAttribute('transform', `translate(115,175) rotate(${(-r).toFixed(1)})`); }
+
+    // asesor
+    const adv = $('char-advisor');
+    if (adv) {
+      if (D.has_advisor && T.advisor_in) {
+        const p = clamp((t - D.advisor_enter) / 0.55, 0, 1);
+        adv.setAttribute('opacity', '1'); adv.setAttribute('transform', `translate(${lerp(1220, 815, easeOutCubic(p)).toFixed(1)},825)`);
+        $('adv-tab-txt').textContent = T.advisor_tab || 'APEX BALANCE ✓';
+        const q = t - D.advisor_enter;
+        if (q >= 0 && q < 0.3) { camX = lerp(-800, 0, easeOutCubic(q / 0.3)); camBlur = 8 * (1 - q / 0.3); }
+      } else adv.setAttribute('opacity', '0');
+    }
+
+    // escritorio izquierdo
+    const dl = T.desk_left || [], tone = T.desk_tone;
+    if (D.stage.desk_left === 'pos') { const e = $('dl-t1'); fit(e, dl[0] || '', 24, 176); e.setAttribute('fill', TXT[tone]); }
+    else if (D.stage.desk_left === 'laptop') {
+      $('dl-scr').setAttribute('fill', SCR[tone]);
+      const a = $('dl-t1'); fit(a, dl[0] || '', 23, 186); a.setAttribute('fill', TXT[tone]);
+      fit($('dl-t2'), dl[1] || '', 19, 186);
+    }
+    // escritorio derecho
+    const dr = D.stage.desk_right;
+    if (dr === 'boxes') {
+      const n = T.desk_right_count;
+      for (let i = 0; i < 3; i++) $('box' + i).setAttribute('opacity', n > i ? '1' : '0');
+      const tg = $('cost-tag');
+      if (T.cost_tag) { tg.setAttribute('opacity', '1'); tg.setAttribute('transform', `translate(2,${-(Math.max(n, 1) - 1) * 76 - 62})`); fit($('cost-tag-t'), T.cost_tag, 21, 80); }
+      else tg.setAttribute('opacity', '0');
+    } else if (dr === 'phone' && T.phone) {
+      const P = T.phone, vib = P.buzz ? Math.sin(t * 48) * 5 : 0;
+      $('phone').setAttribute('transform', `translate(${(562 + vib).toFixed(1)},932) rotate(${(vib * 0.6).toFixed(1)} 47 79)`);
+      $('ph-scr').setAttribute('fill', PHONE[P.tone || 'neutral']); $('ph-ico').textContent = P.ico || ''; $('ph-lbl').textContent = P.lbl || '';
+      const ro = P.buzz ? (0.4 + 0.6 * Math.abs(Math.sin(t * 14))).toFixed(2) : '0';
+      $('ph-r1').setAttribute('opacity', ro); $('ph-r2').setAttribute('opacity', ro);
+    }
+
+    // tarjetas + switches
+    D.cards.forEach(c => {
+      const el = c.el;
+      if (t < c.t || t >= c.t1) { el.style.display = 'none'; return; }
+      el.style.display = 'flex';
+      const p = clamp((t - c.t) / 0.2, 0, 1);
+      el.style.opacity = String(clamp(p * 2.2, 0, 1));
+      el.style.transform = `scale(${lerp(0.55, 1, easeOutBack(p)).toFixed(4)})`;
+      if (c.kind === 'follow') {
+        const on = t >= c.flip;
+        el.textContent = on ? '✓ Siguiendo · Casos reales' : c.text;
+        el.className = 'pop-card st-' + (on ? 'neon_solid' : 'follow_off');
+      }
+    });
+    D.switches.forEach(s => {
+      const el = s.el;
+      if (t < s.t_show || t >= s.t1) { el.style.display = 'none'; return; }
+      el.style.display = 'flex'; el.classList.toggle('on', t >= s.t_on);
+    });
+
+    // camara
+    const dur = Math.max(0.5, T.t1 - T.t0);
+    camS = lerp(T.cam[0], T.cam[1], (t - T.t0) / Math.min(dur, 8));
+  } else {
+    $('scene-cta').classList.add('active'); warm = false;
+    const cs = D.cta_start, kw = D.cta.keyword, typedEl = $('cta-typed'), heart = $('cta-heart');
+    if (t < cs + 0.25) flash.style.opacity = String(clamp(1 - (t - cs) / 0.25, 0, 1));
+    if (t < cs + 0.25) { typedEl.textContent = 'Comenta...'; typedEl.style.color = '#888'; heart.style.opacity = '0'; }
+    else {
+      typedEl.style.color = '#131313';
+      const n = clamp(Math.floor((t - cs - 0.25) / 0.09) + 1, 1, kw.length);
+      typedEl.textContent = kw.slice(0, n);
+      const done = cs + 0.25 + kw.length * 0.09 + 0.4;
+      heart.style.opacity = t >= done ? '1' : '0';
+      $('cta-btn').style.transform = `scale(${t > done + 1.0 ? (1 + 0.025 * Math.sin((t - done - 1.0) * 6.5)).toFixed(4) : 1})`;
+    }
+  }
+  const cam = $('camera-world');
+  if (opts.nocam) { cam.style.transform = 'none'; cam.style.filter = 'none'; }
+  else { cam.style.transform = `translate3d(${camX.toFixed(1)}px,0,0) scale(${camS.toFixed(4)})`; cam.style.filter = camBlur > 0.2 ? `blur(${camBlur.toFixed(1)}px)` : 'none'; }
+  renderSubs(t, warm);
+};
+</script>
+</body>
+</html>
