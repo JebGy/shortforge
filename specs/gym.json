@@ -1,0 +1,118 @@
+{
+  "out_dir": "BalanceGym",
+  "filename": "balance-gym-engine.mp4",
+  "audio": "samples/gym.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "counter",
+    "header": "🏋️ GIMNASIO",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge",
+    "left_wall": { "type": "files", "rows": ["VENCE HOY", "15 DÍAS", "VENCIDOS"] },
+    "desk_left": { "type": "laptop" },
+    "desk_right": { "type": "phone" }
+  },
+  "characters": {
+    "main": { "preset": "cajero", "shirt": "#ea580c" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "¿Ya revisaste cuánta gente entrenó hoy en tu gimnasio con la mensualidad vencida?",
+    "Quédate hasta el final y mira cómo cobrarles sin vergüenza en un solo click.",
+    "Mateo controlaba su gym en un cuaderno y recién notaba los vencidos semanas después.",
+    "Entre gente entrando gratis y cobros olvidados, dejaba ir plata todos los meses.",
+    "Por suerte llamó a los asesores de ApexCorp y pasó a Apex Balance.",
+    "Ahora ve quién vence hoy, en 15 días o ya venció y abre WhatsApp con el mensaje listo en un click.",
+    "Síguenos para más, comenta GYM y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "counter", "shot": "closeup_main", "cam_move": "pull_out",
+      "mood": "clean", "wall": "warm", "main_face": [[0, "shock"], [2.2, "stress"]],
+      "badge": { "ico": "⚠️", "lbl": "VENCIDOS", "tone": "warn" },
+      "desk_left": ["RECEPCIÓN GYM", "¿PAGÓ HOY?"], "desk_tone": "neutral",
+      "phone": { "ico": "🏋️", "lbl": "VENCIDO", "tone": "warn", "buzz": false },
+      "cards": [
+        { "text": "🏋️ ¿CUÁNTA GENTE ENTRENÓ HOY?", "style": "dark_gold", "delay": 0.1 },
+        { "text": "❌ CON MENSUALIDAD VENCIDA", "style": "red_alert", "at_word": "vencida" }
+      ],
+      "sfx": [{ "at_word": "vencida", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "counter", "shot": "closeup_prop", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "📲", "lbl": "1 CLICK", "tone": "ok" },
+      "desk_left": ["COBRAR EN", "1 SOLO CLICK ✓"], "desk_tone": "ok",
+      "phone": { "ico": "📲", "lbl": "1 CLICK", "tone": "ok", "buzz": false },
+      "cards": [
+        { "text": "📲 CÓBRALES EN UN SOLO CLICK", "style": "neon_solid", "delay": 0.1 }
+      ],
+      "sfx": [{ "at_word": "click", "type": "pop" }]
+    },
+    {
+      "at_sentence": 2, "intent": "chaos", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "main_face": "stress",
+      "badge": { "ico": "📒", "lbl": "ATRASADO", "tone": "bad" },
+      "chaos": { "t1": "VENCIDOS ❌", "t2": "SEMANAS TARDE" },
+      "cards": [
+        { "text": "📒 CONTROL EN CUADERNO", "style": "amber_dark", "delay": 0.1 },
+        { "text": "⏰ LO NOTABA SEMANAS DESPUÉS", "style": "red_dark", "at_word": "semanas" }
+      ],
+      "sfx": [{ "at_word": "cuaderno", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "intent": "chaos", "shot": "medium", "cam_move": "shake",
+      "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "💸", "lbl": "FUGA", "tone": "bad" },
+      "chaos": { "t1": "ENTRAN GRATIS", "t2": "PLATA PERDIDA ❌" },
+      "cards": [
+        { "text": "🚪 GENTE ENTRANDO SIN PAGAR", "style": "red_solid", "delay": 0.1 },
+        { "text": "💸 PLATA PERDIDA CADA MES", "style": "red_dark", "at_word": "plata" }
+      ],
+      "sfx": [{ "at_word": "plata", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✅", "lbl": "ACTIVO", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "MÓDULO GYM ✓", "status": "1. SOCIOS ✓   2. PLANES ✓   3. EN VIVO" },
+      "cards": [
+        { "text": "👋 ASESORES DE APEXCORP", "style": "neon_solid", "at_word": "asesores" },
+        { "text": "✓ PASÓ A APEX BALANCE", "style": "green_neon", "at_word": "balance" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "balance", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "intent": "ui", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "📅", "lbl": "AL DÍA", "tone": "ok" },
+      "ui": {
+        "badge": "MEMBRESÍAS ✓",
+        "mods": "HOY ✓  15 DÍAS ✓  VENCIDOS",
+        "total": "4 SOCIOS",
+        "pay": "MENSAJE LISTO ✓",
+        "btn": "ABRIR WHATSAPP ✓",
+        "msg": "✓ COBRAS SIN VERGÜENZA",
+        "sub": "LISTA AUTOMÁTICA · AVISO EN 1 CLICK"
+      },
+      "switches": [
+        { "label": "VENCIMIENTOS", "on_at": 0.4 },
+        { "label": "WHATSAPP ✓", "on_at": 1.8 }
+      ],
+      "cards": [
+        { "text": "📅 HOY · 15 DÍAS · VENCIDOS + WHATSAPP", "style": "ok_solid", "at_word": "whatsapp" }
+      ],
+      "sfx": [{ "at_word": "whatsapp", "type": "chime_up", "step": 2 }, { "at_word": "click", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "counter", "shot": "medium", "cam_move": "push_in",
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "GYM",
+    "pill": "ASESORES APEXCORP · GIMNASIOS",
+    "subtitle": "Vence hoy · Próximos 15 días · WhatsApp en 1 click"
+  }
+}

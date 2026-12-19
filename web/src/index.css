@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas-light: #f6f7f5;
+  --color-surface-light: #fefefe;
+  --color-subtle-light: #ecefe9;
+  --color-border-light: #dce0d8;
+  --color-ink-light: #121416;
+  --color-muted-light: #4a5159;
+
+  --color-canvas-dark: #0c0d0f;
+  --color-surface-dark: #141619;
+  --color-subtle-dark: #1b1e23;
+  --color-border-dark: #262b31;
+  --color-ink-dark: #f1f3f2;
+  --color-muted-dark: #9ca4ad;
+
+  --color-accent: #c8f529;
+  --color-accent-hover: #b6e31a;
+  --color-accent-ink: #111315;
+  --color-accent-text-light: #365314;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas-light);
+    color: var(--color-ink-light);
+  }
+
+  html.dark {
+    background-color: var(--color-canvas-dark);
+    color: var(--color-ink-dark);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  code, pre {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+}
+
+.nav-glass {
+  background-color: rgb(246 247 245 / 0.84);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+html.dark .nav-glass {
+  background-color: rgb(12 13 15 / 0.84);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nav-glass {
+    background-color: var(--color-canvas-light);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  html.dark .nav-glass {
+    background-color: var(--color-canvas-dark);
+  }
+}
+
+.gallery-strip {
+  scrollbar-width: thin;
+  scrollbar-color: #9ca4ad transparent;
+}
+.gallery-strip::-webkit-scrollbar {
+  height: 6px;
+}
+.gallery-strip::-webkit-scrollbar-track {
+  background: transparent;
+}
+.gallery-strip::-webkit-scrollbar-thumb {
+  background-color: rgb(156 164 173 / 0.45);
+  border-radius: 9999px;
+}

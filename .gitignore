@@ -12,3 +12,5 @@ _engine/
 *.mp3
 .DS_Store
 Thumbs.db
+web/node_modules/
+web/dist/
