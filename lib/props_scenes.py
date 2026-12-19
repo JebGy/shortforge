@@ -98,8 +98,8 @@ def left_wall(lw):
 
 
 def counter():
-    return '''<rect x="-40" y="1065" width="1160" height="880" fill="#7c2d12" stroke="#131313" stroke-width="9"/>
-<rect x="-40" y="1065" width="1160" height="44" fill="#d97706" stroke="#131313" stroke-width="9"/>'''
+    return '''<rect x="-460" y="1065" width="2000" height="1180" fill="#7c2d12" stroke="#131313" stroke-width="9"/>
+<rect x="-460" y="1065" width="2000" height="44" fill="#d97706" stroke="#131313" stroke-width="9"/>'''
 
 
 def desk_left(kind):

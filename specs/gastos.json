@@ -1,0 +1,92 @@
+{
+  "out_dir": "BalanceGastos",
+  "filename": "balance-gastos-engine.mp4",
+  "audio": "samples/gastos.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "header": "💵 GASTOS DE CAJA",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "clock",
+    "left_wall": { "type": "files", "rows": ["VENTAS", "GASTOS", "CUADRE OK"] },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 2 }
+  },
+  "characters": {
+    "main": { "preset": "cajero" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Agarré 30 soles de la gaveta para el delivery y nadie lo apuntó.",
+    "Después salieron 20 para bolsas, 40 para un encargo y todo quedó en el aire.",
+    "Al cerrar el turno, a Marcos le faltaban 90 soles en la caja y sospechó de todos.",
+    "Pero no se los habían robado: solo nadie anotó esos gastos chicos del día.",
+    "Por suerte llamó a los asesores de ApexCorp y pasó a Apex Balance.",
+    "Ahora registra cada gasto o retiro de caja en segundos y el sistema lo descuenta solo al cuadrar.",
+    "Síguenos para más, comenta GASTOS y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "mood": "clean", "wall": "warm", "main_face": [[0, "happy"], [1.2, "shock"]],
+      "desk_left": ["DELIVERY -30"], "desk_tone": "neutral", "cost_tag": "-S/ 30",
+      "cards": [
+        { "text": "🛵 30 SOLES PARA EL DELIVERY", "style": "dark_gold", "delay": 0.1 },
+        { "text": "🙈 Y NADIE LO APUNTÓ", "style": "red_alert", "at_word": "nadie" }
+      ],
+      "sfx": [{ "at_word": "apuntó", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "mood": "clean", "wall": "warm", "main_face": "stress",
+      "desk_left": ["SIN BOLETA"], "desk_tone": "bad", "cost_tag": "-S/ 60",
+      "cards": [
+        { "text": "🛍️ 20 PARA BOLSAS · 40 ENCARGO", "style": "amber_dark", "delay": 0.1 },
+        { "text": "💨 TODO QUEDÓ EN EL AIRE", "style": "red_dark", "at_word": "aire" }
+      ],
+      "sfx": [{ "at_word": "bolsas", "type": "pop" }]
+    },
+    {
+      "at_sentence": 2, "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "desk_left": ["FALTA S/ 90 ❌"], "desk_tone": "bad", "cost_tag": "-S/ 90", "desk_right_count": 1,
+      "cards": [
+        { "text": "🌙 CIERRE: FALTAN S/ 90 EN CAJA", "style": "red_solid", "delay": 0.1 },
+        { "text": "😠 SOSPECHÓ DE TODOS", "style": "red_dark", "at_word": "sospechó" }
+      ],
+      "sfx": [{ "at_word": "90", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "red_pulse": false, "main_face": "stress",
+      "desk_left": ["SIN ANOTAR"], "desk_tone": "bad",
+      "cards": [
+        { "text": "🔍 NO SE LOS HABÍAN ROBADO", "style": "dark_white", "delay": 0.1 },
+        { "text": "📝 FALTÓ ANOTAR GASTOS CHICOS", "style": "amber_dark", "at_word": "chicos" }
+      ],
+      "sfx": [{ "at_word": "robado", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "mood": "uplift", "wall": "warm", "main_face": "happy", "advisor_in": true, "advisor_tab": "CAJA OK ✓",
+      "desk_left": ["BALANCE ✓"], "desk_tone": "ok", "cost_tag": "", "desk_right_count": 3,
+      "cards": [
+        { "text": "👋 ASESORES DE APEXCORP", "style": "neon_solid", "delay": 0.2 },
+        { "text": "✓ PASÓ A APEX BALANCE", "style": "green_neon", "at_word": "balance" }
+      ],
+      "sfx": [{ "at_word": "balance", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "mood": "uplift", "wall": "warm", "main_face": "happy", "advisor_tab": "CUADRE ✓",
+      "desk_left": ["CUADRA EXACTO"], "desk_tone": "ok",
+      "cards": [
+        { "text": "⚡ ANOTA GASTOS O RETIROS EN SEGUNDOS", "style": "green_neon", "at_word": "segundos" },
+        { "text": "🧮 SE DESCUENTA SOLO AL CUADRAR ✓", "style": "green_check", "at_word": "cuadrar" }
+      ],
+      "sfx": [{ "at_word": "segundos", "type": "chime_up", "step": 2 }, { "at_word": "cuadrar", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "GASTOS",
+    "pill": "ASESORES APEXCORP · CAJA CHICA",
+    "subtitle": "Gastos chicos · Retiros al instante · Cuadre exacto"
+  }
+}

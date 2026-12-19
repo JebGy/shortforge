@@ -16,7 +16,7 @@ def _shade(hexcol, f=0.72):
     return "#%02x%02x%02x" % (int(r * f), int(g * f), int(b * f))
 
 
-def main_char(opts, x=430, y=815):
+def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1.0):
     p = dict(PRESETS.get(opts.get("preset", "dueno"), PRESETS["dueno"]))
     for k in ("shirt", "apron", "hair", "mustache", "hat", "body", "skin", "hat_color", "bob"):
         if k in opts:
@@ -25,7 +25,8 @@ def main_char(opts, x=430, y=815):
         p["hat"] = "cap"; p["hat_color"] = opts["cap"]
     skin = p.get("skin", SKIN); hair = p["hair"]; shirt = p["shirt"]
     hat = p.get("hat"); hat_color = p.get("hat_color", "#fefefe")
-    s = [f'<g id="char-main" transform="translate({x},{y})">']
+    tr = f"translate({x},{y})" + (f" scale({scale})" if scale != 1.0 else "")
+    s = [f'<g id="{group_id}" transform="{tr}">']
     if p.get("bob"):
         s.append(f'<rect x="-102" y="-120" width="204" height="122" rx="50" fill="{hair}" stroke="#131313" stroke-width="8"/>')
     if p.get("body", "apron") == "apron":
@@ -52,14 +53,14 @@ def main_char(opts, x=430, y=815):
     s.append('<ellipse cx="-50" cy="-42" rx="16" ry="9" fill="#f87171" opacity="0.42"/>')
     s.append('<ellipse cx="50" cy="-42" rx="16" ry="9" fill="#f87171" opacity="0.42"/>')
     # --- caras
-    s.append('''<g id="m-shock"><circle cx="-32" cy="-76" r="17" fill="#fefefe" stroke="#131313" stroke-width="6"/><circle cx="-32" cy="-76" r="7" fill="#131313"/>
+    s.append(f'''<g id="{face_prefix}-shock"><circle cx="-32" cy="-76" r="17" fill="#fefefe" stroke="#131313" stroke-width="6"/><circle cx="-32" cy="-76" r="7" fill="#131313"/>
 <circle cx="32" cy="-76" r="17" fill="#fefefe" stroke="#131313" stroke-width="6"/><circle cx="32" cy="-76" r="7" fill="#131313"/><ellipse cx="0" cy="-24" rx="18" ry="20" fill="#131313"/></g>''')
-    s.append('''<g id="m-stress" opacity="0"><path d="M-44 -86 L-20 -74 L-44 -62" fill="none" stroke="#131313" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    s.append(f'''<g id="{face_prefix}-stress" opacity="0"><path d="M-44 -86 L-20 -74 L-44 -62" fill="none" stroke="#131313" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M44 -86 L20 -74 L44 -62" fill="none" stroke="#131313" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M-26 -22 Q0 -38 26 -22" fill="none" stroke="#131313" stroke-width="8" stroke-linecap="round"/>
 <path d="M-112 -94 Q-126 -68 -112 -60 Q-98 -68 -112 -94 Z" fill="#38bdf8" stroke="#131313" stroke-width="5"/>
 <path d="M110 -106 Q122 -84 110 -76 Q98 -84 110 -106 Z" fill="#38bdf8" stroke="#131313" stroke-width="5"/></g>''')
-    s.append('''<g id="m-happy" opacity="0"><path d="M-42 -78 Q-30 -92 -18 -78" fill="none" stroke="#131313" stroke-width="8" stroke-linecap="round"/>
+    s.append(f'''<g id="{face_prefix}-happy" opacity="0"><path d="M-42 -78 Q-30 -92 -18 -78" fill="none" stroke="#131313" stroke-width="8" stroke-linecap="round"/>
 <path d="M18 -78 Q30 -92 42 -78" fill="none" stroke="#131313" stroke-width="8" stroke-linecap="round"/>
 <path d="M-24 -30 Q0 -8 24 -30 Z" fill="#131313" stroke="#131313" stroke-width="5"/></g>''')
     if p.get("mustache"):
@@ -68,8 +69,9 @@ def main_char(opts, x=430, y=815):
     return "\n".join(s)
 
 
-def advisor_char(x=815, y=825):
-    return f'''<g id="char-advisor" transform="translate({x},{y})" opacity="0">
+def advisor_char(x=815, y=825, group_id="char-advisor", tab_id="adv-tab-txt", scale=1.0, opacity=0):
+    tr = f"translate({x},{y})" + (f" scale({scale})" if scale != 1.0 else "")
+    return f'''<g id="{group_id}" transform="{tr}" opacity="{opacity}">
 <rect x="-112" y="20" width="224" height="245" rx="44" fill="#0a2e0e" stroke="#131313" stroke-width="9"/>
 <polygon points="-32,20 32,20 0,88" fill="#cdff2a" stroke="#131313" stroke-width="5"/>
 <rect x="42" y="88" width="28" height="28" rx="4" fill="#fefefe" stroke="#131313" stroke-width="4"/>
@@ -86,5 +88,5 @@ def advisor_char(x=815, y=825):
 <g transform="translate(-145,115)"><rect x="0" y="0" width="220" height="135" rx="18" fill="#131313" stroke="#cdff2a" stroke-width="6"/>
 <text x="110" y="45" font-family="Space Grotesk" font-size="24" font-weight="700" fill="#cdff2a" text-anchor="middle">Apex Balance</text>
 <rect x="16" y="64" width="188" height="44" rx="10" fill="#0a2e0e" stroke="#27c93f" stroke-width="3"/>
-<text id="adv-tab-txt" x="110" y="93" font-family="JetBrains Mono" font-size="19" font-weight="700" fill="#fefefe" text-anchor="middle">APEX BALANCE ✓</text></g>
+<text id="{tab_id}" x="110" y="93" font-family="JetBrains Mono" font-size="19" font-weight="700" fill="#fefefe" text-anchor="middle">APEX BALANCE ✓</text></g>
 </g>'''

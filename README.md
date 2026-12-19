@@ -144,7 +144,7 @@ python build_short.py --batch specs
 | `audio` | `string` | Condicional | Ruta al `.mp3` de voz. Obligatorio en `--batch` o si no se pasa `--audio`. |
 | `whisper_model` | `string` | No | Modelo de `faster-whisper`: `"small"` (default) o `"medium"`. |
 | `canonical_script` | `string[]` | Sí | Lista de oraciones exactamente como fueron locutadas. Sirve de base para subtítulos y anclajes. |
-| `stage` | `object` | No | Configuración del escenario, cabecera y utilería del mostrador. |
+| `stage` | `object` | No | Configuración del escenario (`prefab` base, cabecera y utilería del mostrador). |
 | `characters` | `object` | No | Configuración del personaje principal y aparición del asesor. |
 | `tomas` | `object[]` | Sí | Secuencia de escenas, tarjetas, expresiones, props y efectos sincronizados al guion. |
 | `cta` | `object` | No | Configuración de la End Card final. |
@@ -155,6 +155,7 @@ python build_short.py --batch specs
 
 | Campo | Valores / Estructura | Default | Descripción |
 | :--- | :--- | :--- | :--- |
+| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` | `"counter"` | Prefab base de escena (puede cambiar dinámicamente por toma). |
 | `header` | `string` | `""` | Letrero superior izquierdo (si está vacío no se dibuja). |
 | `header_bg` | hex color | `"#1e293b"` | Color de fondo del letrero superior. |
 | `header_fg` | hex color | `"#cdff2a"` | Color del texto del letrero superior. |
@@ -213,10 +214,15 @@ Si no se especifican en una toma, **se heredan automáticamente de la toma anter
 
 | Campo | Valores / Estructura | Descripción |
 | :--- | :--- | :--- |
+| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` | Cambia el escenario activo de la toma (se hereda a las siguientes si no cambia). |
+| `intent` | `"store"` \| `"chaos"` \| `"call"` \| `"ui"` \| `"compare"` | Selector automático de prefab cuando no se indica `prefab` explícito. |
+| `shot` | `"wide"` \| `"medium"` \| `"closeup_main"` \| `"closeup_advisor"` \| `"closeup_prop"` \| `"dutch_tense"` \| `"hero_ui"` | Encuadre/plano de cámara aplicado únicamente al mundo SVG (`#cam-stage`), manteniendo UI y subtítulos fijos. |
+| `cam_move` | `"auto"` \| `"static"` \| `"push_in"` \| `"pull_out"` \| `"whip_pan"` \| `"shake"` \| `"cut"` | Movimiento o transición de cámara durante la toma. |
+| `chaos` / `call` / `ui` / `split` | objetos de texto | Sobreescriben etiquetas de cada prefab (`chaos`: `{t1, t2}`; `call`: `{live, adv_tab, status}`; `ui`: `{badge, mods, total, pay, btn, msg, sub}`; `split`: `{top, top_sub, bot, bot_sub}`). |
 | `red_pulse` | `bool` | Activa un pulso rojo de alerta sobre el fondo durante la toma. |
 | `desk_tone` | `"ok"` \| `"bad"` \| `"neutral"` | Color de texto/pantalla en `desk_left` (por defecto `"bad"` si `mood == "tense"`, si no `"ok"`). |
 | `timer` | `{ "delay": 0, "over": 1.5, "to": 3.0 }` | Configura el conteo progresivo de `right_widget: "timer"`. |
-| `cam` | `[escala_inicio, escala_fin]` | Zoom suave de cámara durante la toma (hasta 8s). |
+| `cam` | `[escala_inicio, escala_fin]` | Zoom suave clásico cuando no se usa `shot`. |
 | `follow_pill` | `bool` (+ `follow_at` float) | Inserta una píldora animada `"🔔 + Seguir para más casos"` que cambia a `"✓ Siguiendo · Casos reales"` antes del CTA. |
 
 ---

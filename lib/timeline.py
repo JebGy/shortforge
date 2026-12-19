@@ -1,10 +1,13 @@
-"""ApexVideoEngine - guion canonico <-> Whisper, subtitulos, y compilacion spec -> timeline (tomas, cards, sfx)."""
+"""ApexVideoEngine - guion canonico <-> Whisper, subtitulos, y compilacion spec -> timeline (tomas, prefabs, camara, cards, sfx)."""
 import re, math, copy, difflib, unicodedata
+from . import prefabs as pf
 
 CARD_STYLES = ("dark_gold", "red_alert", "red_dark", "amber_dark", "red_solid", "green_neon", "green_check",
                "neon_solid", "dark_white", "ok_solid", "purple", "follow_off")
 STICKY = ("mood", "wall", "desk_left", "desk_right_count", "badge", "wall_state", "advisor_in", "advisor_tab",
           "phone", "cost_tag", "main_face")
+SHOTS = ("wide", "medium", "closeup_main", "closeup_advisor", "closeup_prop", "dutch_tense", "hero_ui")
+CAM_MOVES = ("auto", "static", "push_in", "pull_out", "whip_pan", "shake", "cut")
 
 
 def norm(s):
@@ -130,6 +133,9 @@ def compile_timeline(spec, tokens, dur):
     init_boxes = int((stage.get("desk_right") or {}).get("initial", 1)) if isinstance(stage.get("desk_right"), dict) else 1
     sticky = dict(mood="clean", wall="warm", desk_left=[], desk_right_count=init_boxes, badge=None, wall_state={},
                   advisor_in=False, advisor_tab="APEX BALANCE ✓", phone=None, cost_tag="", main_face="shock")
+    cur_prefab = stage.get("prefab", "counter")
+    if cur_prefab not in pf.PREFABS:
+        W.append(f"stage.prefab='{cur_prefab}' desconocido -> counter"); cur_prefab = "counter"
     timer = None
     tomas = []
     for i, ts in enumerate(tomas_spec):
@@ -155,16 +161,26 @@ def compile_timeline(spec, tokens, dur):
         if "timer" in ts:
             tm = ts["timer"]
             timer = {"t0": t0 + float(tm.get("delay", 0)), "over": float(tm.get("over", 1.5)), "to": float(tm.get("to", 3.0))}
+        cur_prefab, pwarns = pf.resolve_prefab(ts, cur_prefab, stage.get("prefab", "counter"))
+        W.extend(f"toma[{i}] {w}" for w in pwarns)
         snap = copy.deepcopy(sticky)
         mood = snap["mood"]
         mf = snap["main_face"]
         faces = [[t0, mf]] if isinstance(mf, str) else [[t0 + float(o), f] for o, f in mf]
+        shot = ts.get("shot")
+        if shot and shot not in SHOTS:
+            W.append(f"toma[{i}] shot '{shot}' desconocido -> wide"); shot = "wide"
+        cam_move = ts.get("cam_move", "auto")
+        if cam_move not in CAM_MOVES:
+            W.append(f"toma[{i}] cam_move '{cam_move}' desconocido -> auto"); cam_move = "auto"
         tomas.append({
             "i": i, "t0": t0, "t1": None, "mood": mood, "wall": snap["wall"], "red_pulse": bool(ts.get("red_pulse", False)),
             "faces": faces, "advisor_in": bool(snap["advisor_in"]), "advisor_tab": snap["advisor_tab"],
             "desk_left": snap["desk_left"], "desk_tone": ts.get("desk_tone") or ("bad" if mood == "tense" else "ok"),
             "desk_right_count": int(snap["desk_right_count"]), "badge": snap["badge"], "wall_state": snap["wall_state"],
             "phone": snap["phone"], "cost_tag": snap["cost_tag"], "timer": copy.deepcopy(timer),
+            "prefab": cur_prefab, "shot": shot, "cam_move": cam_move,
+            "prefab_data": {k: ts[k] for k in ("chaos", "call", "ui", "split") if k in ts},
             "cam": ts.get("cam") or ([1.06, 1.0] if not tomas else ([1.03, 1.09] if mood == "tense" else [1.0, 1.04])),
             "_spec": ts,
         })

@@ -1,7 +1,7 @@
 """ApexVideoEngine - ensambla scene.html desde spec + timeline + plantilla."""
 import json
-from . import characters as ch
 from . import props_scenes as ps
+from . import prefabs as pf
 
 
 def _norm_stage(spec):
@@ -12,6 +12,7 @@ def _norm_stage(spec):
             return {"type": default}
         return {"type": v} if isinstance(v, str) else dict(v)
     out = {
+        "prefab": st.get("prefab", "counter"),
         "header": st.get("header", ""), "header_bg": st.get("header_bg", "#1e293b"), "header_fg": st.get("header_fg", "#cdff2a"),
         "right_widget": st.get("right_widget", "clock"),
         "left_wall": d(st.get("left_wall"), "none"), "desk_left": d(st.get("desk_left"), "none"), "desk_right": d(st.get("desk_right"), "none"),
@@ -31,24 +32,32 @@ def _norm_stage(spec):
 def build_html(spec, data, template_path, out_html):
     stage, warns = _norm_stage(spec)
     chars = spec.get("characters", {})
+    main_opts = chars.get("main", {})
     adv = chars.get("advisor")
     main_x = 430 if adv else 540
     lw = stage["left_wall"]
     names = (lw.get("rows") or []) if lw["type"] == "branches" else []
     names = (names + ["LOCAL 1", "LOCAL 2", "LOCAL 3"]) if lw["type"] == "branches" and len(names) < 3 else names
+    used_prefabs = []
+    for tm in data.get("tomas", []):
+        p = tm.get("prefab", "counter")
+        if p not in used_prefabs:
+            used_prefabs.append(p)
+    if not used_prefabs:
+        used_prefabs = ["counter"]
+    prefab_svgs = "\n".join(pf.render_prefab(p, stage, main_opts, main_x, bool(adv)) for p in used_prefabs)
     svg = "\n".join([
-        '<svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">',
+        '<svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">',
         ps.defs(),
-        '<rect id="wall" width="1080" height="1920" fill="url(#wallWarm)"/>',
-        '<rect id="red-wash" width="1080" height="1920" fill="#dc2626" opacity="0"/>',
+        '<rect id="wall" x="-460" y="-460" width="2000" height="2840" fill="url(#wallWarm)"/>',
+        '<rect id="red-wash" x="-460" y="-460" width="2000" height="2840" fill="#dc2626" opacity="0"/>',
+        prefab_svgs,
+        "</svg>",
+    ])
+    hud_svg = "\n".join([
+        '<svg viewBox="0 0 1080 300" width="1080" height="300" xmlns="http://www.w3.org/2000/svg">',
         ps.header(stage["header"], stage["header_bg"], stage["header_fg"]) if stage["header"] else "",
         ps.right_widget(stage["right_widget"]),
-        ps.left_wall(lw),
-        ch.main_char(chars.get("main", {}), main_x),
-        ch.advisor_char() if adv else "",
-        ps.counter(),
-        ps.desk_left(stage["desk_left"]["type"]),
-        ps.desk_right(stage["desk_right"]["type"]),
         "</svg>",
     ])
     cta = spec.get("cta", {})
@@ -73,8 +82,13 @@ def build_html(spec, data, template_path, out_html):
     js["stage"] = {"right_widget": stage["right_widget"], "left_wall": lw["type"], "desk_left": stage["desk_left"]["type"],
                    "desk_right": stage["desk_right"]["type"], "branch_names": (names + ["LOCAL 1", "LOCAL 2", "LOCAL 3"])[:3]}
     js["has_advisor"] = bool(adv)
+    js["main_x"] = main_x
+    js["used_prefabs"] = used_prefabs
     js["cta"] = {"keyword": kw}
     tpl = open(template_path, encoding="utf-8").read()
-    out = tpl.replace("__STAGE_SVG__", svg).replace("__CTA_HTML__", cta_html).replace("__DATA__", json.dumps(js, ensure_ascii=False))
+    out = (tpl.replace("__STAGE_SVG__", svg)
+              .replace("__HUD_SVG__", hud_svg)
+              .replace("__CTA_HTML__", cta_html)
+              .replace("__DATA__", json.dumps(js, ensure_ascii=False)))
     open(out_html, "w", encoding="utf-8").write(out)
     return warns

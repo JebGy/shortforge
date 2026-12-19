@@ -1,0 +1,105 @@
+{
+  "out_dir": "BalancePedido",
+  "filename": "balance-pedido-engine.mp4",
+  "audio": "samples/pedido.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "header": "📦 ENVÍOS ONLINE",
+    "header_bg": "#312e81",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge",
+    "left_wall": { "type": "files", "rows": ["OLVA / SHALOM", "N° DE GUÍA", "TRACKING ✓"] },
+    "desk_left": { "type": "laptop" },
+    "desk_right": { "type": "phone" }
+  },
+  "characters": {
+    "main": { "preset": "duena", "shirt": "#4f46e5", "apron": "#1e293b" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Si pasas 30 días respondiendo 40 chats de ¿ya salió mi pedido?, regalas 2 horas al día.",
+    "Quédate hasta el final y mira cómo responder todo en un click por WhatsApp.",
+    "Andrea vendía online y paraba de empacar buscando guías de Olva o Shalom entre fotos.",
+    "Mientras perdía horas en el chat, otros clientes se aburrían y dejaban de comprar.",
+    "Por suerte llamó a los asesores de ApexCorp y pasó a Apex Balance.",
+    "Ahora cada pedido trae su link con código, guía de Olva o Shalom y mensaje listo para WhatsApp.",
+    "Síguenos para más, comenta PEDIDO y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "mood": "clean", "wall": "warm", "main_face": [[0, "stress"], [2.8, "shock"]],
+      "badge": { "ico": "⏱️", "lbl": "2H / DÍA", "tone": "warn" },
+      "desk_left": ["40 CHATS 📱", "¿YA SALIÓ?"], "desk_tone": "neutral",
+      "phone": { "ico": "💬", "lbl": "40 CHATS", "tone": "warn", "buzz": true },
+      "cards": [
+        { "text": "💬 40 CHATS: ¿YA SALIÓ MI PEDIDO?", "style": "dark_gold", "delay": 0.1 },
+        { "text": "⏳ REGALAS 2 HORAS AL DÍA", "style": "red_alert", "at_word": "regalas" }
+      ],
+      "sfx": [{ "at": 0.1, "type": "phone_buzz" }, { "at_word": "regalas", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "mood": "clean", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "👇", "lbl": "AL FINAL", "tone": "ok" },
+      "desk_left": ["RESPUESTA", "EN 1 CLICK"], "desk_tone": "ok",
+      "phone": { "ico": "📲", "lbl": "1 CLICK", "tone": "ok", "buzz": false },
+      "cards": [
+        { "text": "👀 QUÉDATE HASTA EL FINAL", "style": "neon_solid", "delay": 0.1 },
+        { "text": "📲 RESPONDE EN 1 CLICK POR WHATSAPP", "style": "green_neon", "at_word": "responder" }
+      ],
+      "sfx": [{ "at_word": "final", "type": "pop" }]
+    },
+    {
+      "at_sentence": 2, "mood": "tense", "wall": "cold", "main_face": "stress",
+      "badge": { "ico": "📦", "lbl": "OLVA ?", "tone": "warn" },
+      "desk_left": ["BUSCA GUÍA", "ENTRE FOTOS"], "desk_tone": "bad",
+      "phone": { "ico": "🔍", "lbl": "¿GUÍA?", "tone": "bad", "buzz": true },
+      "cards": [
+        { "text": "📦 PARABA DE EMPACAR PEDIDOS", "style": "amber_dark", "delay": 0.1 },
+        { "text": "🔍 BUSCANDO GUÍAS ENTRE FOTOS", "style": "red_dark", "at_word": "guías" }
+      ],
+      "sfx": [{ "at_word": "guías", "type": "phone_buzz" }, { "at_word": "fotos", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "💸", "lbl": "PERDIDOS", "tone": "bad" },
+      "desk_left": ["VENTA PERDIDA", "SE ENFRÍAN"], "desk_tone": "bad",
+      "phone": { "ico": "❌", "lbl": "CHAU", "tone": "bad", "buzz": false },
+      "cards": [
+        { "text": "📉 CLIENTES SE ABURRÍAN EN EL CHAT", "style": "red_solid", "delay": 0.1 },
+        { "text": "💸 DEJABAN DE COMPRAR", "style": "red_dark", "at_word": "dejaban" }
+      ],
+      "sfx": [{ "at_word": "comprar", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy", "advisor_in": true, "advisor_tab": "ENVÍOS ✓",
+      "badge": { "ico": "✅", "lbl": "ACTIVO", "tone": "ok" },
+      "desk_left": ["BALANCE ✓", "PEDIDOS OK"], "desk_tone": "ok",
+      "phone": { "ico": "✨", "lbl": "ORDEN ✓", "tone": "ok", "buzz": false },
+      "cards": [
+        { "text": "👋 ASESORES DE APEXCORP", "style": "neon_solid", "delay": 0.2 },
+        { "text": "✓ PASÓ A APEX BALANCE", "style": "green_neon", "at_word": "balance" }
+      ],
+      "sfx": [{ "at_word": "balance", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "mood": "uplift", "wall": "warm", "main_face": "happy", "advisor_tab": "LINK ✓",
+      "badge": { "ico": "🔗", "lbl": "TRACKING", "tone": "ok" },
+      "desk_left": ["LINK ÚNICO ✓", "OLVA · SHALOM"], "desk_tone": "ok",
+      "phone": { "ico": "✅", "lbl": "LISTO ✓", "tone": "ok", "buzz": false },
+      "cards": [
+        { "text": "🔗 LINK ÚNICO CON CÓDIGO DE PEDIDO", "style": "green_neon", "at_word": "link" },
+        { "text": "🚚 GUÍA DE OLVA O SHALOM", "style": "green_check", "at_word": "guía" },
+        { "text": "📲 MENSAJE LISTO PARA WHATSAPP ✓", "style": "ok_solid", "at_word": "mensaje" }
+      ],
+      "sfx": [{ "at_word": "guía", "type": "chime_up", "step": 2 }, { "at_word": "whatsapp", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "PEDIDO",
+    "pill": "ASESORES APEXCORP · RASTREO",
+    "subtitle": "Link único /tracking · Olva y Shalom · Demo gratis 30 min"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "out_dir": "BalanceBotica",
+  "filename": "balance-botica-engine.mp4",
+  "audio": "samples/botica.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "header": "💊 BOTICA · STOCK",
+    "header_bg": "#0f766e",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 1 }
+  },
+  "characters": {
+    "main": { "preset": "duena", "shirt": "#f8fafc", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "El cliente pide lo que más rota en tu botica y te das cuenta tarde de que ya no hay.",
+    "A Elena le pasó el sábado en la noche con tres clientes buscando el mismo jarabe.",
+    "Revisó la vitrina y el cajón, pero la última caja había salido días atrás.",
+    "Todos se fueron a la botica del frente sin dejar un sol.",
+    "Por suerte llamó a los asesores de ApexCorp y pasó a Apex Balance.",
+    "Ahora cada producto que llega al mínimo se marca en ámbar o rojo para reponer antes de perder ventas.",
+    "Síguenos para más, comenta BOTICA y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "mood": "clean", "wall": "warm", "main_face": [[0, "happy"], [1.2, "shock"]],
+      "badge": { "ico": "💊", "lbl": "BOTICA", "tone": "warn" },
+      "desk_left": ["¿HAY STOCK?"], "desk_tone": "neutral",
+      "cards": [
+        { "text": "💊 EL PRODUCTO QUE MÁS ROTA", "style": "dark_gold", "delay": 0.1 },
+        { "text": "⚠️ ¿YA NO HAY EN VITRINA?", "style": "red_alert", "at_word": "tarde" }
+      ],
+      "sfx": [{ "at_word": "hay", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "mood": "clean", "wall": "warm", "main_face": "stress",
+      "badge": { "ico": "🌙", "lbl": "SÁBADO", "tone": "warn" },
+      "desk_left": ["3 CLIENTES"], "desk_tone": "neutral",
+      "wall_state": { "dim_rows": [1] },
+      "cards": [
+        { "text": "🌙 SÁBADO · 3 CLIENTES EN COLA", "style": "amber_dark", "delay": 0.1 },
+        { "text": "🤧 TODOS BUSCABAN EL JARABE", "style": "dark_white", "at_word": "jarabe" }
+      ],
+      "sfx": [{ "at_word": "jarabe", "type": "pop" }]
+    },
+    {
+      "at_sentence": 2, "mood": "tense", "wall": "cold", "main_face": "shock",
+      "badge": { "ico": "❌", "lbl": "0 UNID.", "tone": "bad" },
+      "desk_left": ["AGOTADO ❌"], "desk_tone": "bad",
+      "desk_right_count": 0, "wall_state": { "dim_rows": [1, 2] },
+      "cards": [
+        { "text": "🗄️ VITRINA Y CAJÓN VACÍOS", "style": "amber_dark", "delay": 0.1 },
+        { "text": "❌ SALIÓ HACE DÍAS", "style": "red_dark", "at_word": "caja" }
+      ],
+      "sfx": [{ "at_word": "atrás", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "red_pulse": true, "main_face": "stress",
+      "desk_left": ["SIN DEJAR S/"], "desk_tone": "bad",
+      "cards": [
+        { "text": "🚶 SE FUERON AL FRENTE", "style": "red_solid", "delay": 0.1 },
+        { "text": "💸 SIN DEJAR UN SOL", "style": "red_dark", "at_word": "frente" }
+      ],
+      "sfx": [{ "at_word": "sol", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy", "advisor_in": true, "advisor_tab": "STOCK OK ✓",
+      "badge": { "ico": "✅", "lbl": "ACTIVO", "tone": "ok" },
+      "desk_left": ["BALANCE ✓"], "desk_tone": "ok",
+      "wall_state": {},
+      "cards": [
+        { "text": "👋 ASESORES DE APEXCORP", "style": "neon_solid", "delay": 0.2 },
+        { "text": "✓ PASÓ A APEX BALANCE", "style": "green_neon", "at_word": "balance" }
+      ],
+      "sfx": [{ "at_word": "balance", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "mood": "uplift", "wall": "warm", "main_face": "happy", "advisor_tab": "MÍNIMO ✓",
+      "badge": { "ico": "🚦", "lbl": "ALERTA", "tone": "ok" },
+      "desk_left": ["REPUESTO ✓"], "desk_tone": "ok",
+      "desk_right_count": 3,
+      "cards": [
+        { "text": "🟡 ÁMBAR Y ROJO AL STOCK MÍNIMO", "style": "dark_gold", "at_word": "mínimo" },
+        { "text": "📦 REPONES ANTES DE PERDER ✓", "style": "green_check", "at_word": "reponer" }
+      ],
+      "sfx": [{ "at_word": "rojo", "type": "chime_up", "step": 2 }, { "at_word": "ventas", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "BOTICA",
+    "pill": "ASESORES APEXCORP · STOCK MÍNIMO",
+    "subtitle": "Alertas ámbar y rojo · Stock al día · Agenda tu demo"
+  }
+}

@@ -11,12 +11,14 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0e0e11; font-family: 'Space Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0e0e11; }
-  #camera-world { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+  #camera-world { position: absolute; inset: 0; }
+  #cam-stage { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+  #hud-layer { position: absolute; top: 0; left: 0; width: 1080px; height: 300px; pointer-events: none; z-index: 40; }
   .layer { position: absolute; inset: 0; display: none; }
   .layer.active { display: block; }
   .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
   .body-font { font-family: 'Montserrat', system-ui, sans-serif; }
-  #cards-layer { position: absolute; inset: 0; pointer-events: none; }
+  #cards-layer { position: absolute; inset: 0; pointer-events: none; z-index: 50; }
   #subtitle-wrap { position: absolute; left: 64px; right: 64px; bottom: 230px; z-index: 90; display: flex; justify-content: center; align-items: center; pointer-events: none; }
   #subtitle-box { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px; text-align: center; padding: 12px 22px; border-radius: 18px; }
   .sub-word { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 56px; line-height: 1.16; letter-spacing: -0.02em; color: #fefefe; -webkit-text-stroke: 12px #131313; paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,0.65); }
@@ -52,7 +54,12 @@
 <div id="stage">
   <div id="camera-world">
     <div id="scene-main" class="layer">
+      <div id="cam-stage">
 __STAGE_SVG__
+      </div>
+      <div id="hud-layer">
+__HUD_SVG__
+      </div>
       <div id="cards-layer"></div>
     </div>
     <div id="scene-cta" class="layer ui-bg">
@@ -98,7 +105,56 @@ function fit(el, text, maxSize, maxW) {
   const n = Math.max(1, [...text].length);
   el.setAttribute('font-size', Math.max(12, Math.min(maxSize, Math.floor(maxW / (n * 0.62)))));
 }
-function setFace(face) { ['shock', 'stress', 'happy'].forEach(k => { const e = $('m-' + k); if (e) e.setAttribute('opacity', k === face ? '1' : '0'); }); }
+function setFace(face) {
+  ['m-', 'cdm-', 'clm-', 'spm-'].forEach(pre => {
+    ['shock', 'stress', 'happy'].forEach(k => {
+      const e = $(pre + k);
+      if (e) e.setAttribute('opacity', k === face ? '1' : '0');
+    });
+  });
+}
+function shotTarget(shot) {
+  const mx = D.main_x || 430;
+  if (shot === 'medium') return { x: 0, y: -25, s: 1.12, r: 0 };
+  if (shot === 'closeup_main') return { x: (540 - mx) * 1.50, y: 165, s: 1.50, r: 0 };
+  if (shot === 'closeup_advisor') return { x: (540 - 815) * 1.48, y: 160, s: 1.48, r: 0 };
+  if (shot === 'closeup_prop') return { x: 295, y: -90, s: 1.55, r: 0 };
+  if (shot === 'dutch_tense') return { x: 0, y: 15, s: 1.18, r: -2.3 };
+  if (shot === 'hero_ui') return { x: 0, y: 0, s: 1.02, r: 0 };
+  return { x: 0, y: 0, s: 1.0, r: 0 };
+}
+function updatePrefabState(pf, T, t) {
+  (D.used_prefabs || ['counter']).forEach(name => {
+    const g = $('prefab-' + name);
+    if (g) g.style.display = name === pf ? '' : 'none';
+  });
+  const pd = T.prefab_data || {};
+  if (pf === 'chaos_desk' && pd.chaos) {
+    fit($('cd-t1'), pd.chaos.t1 || '#VALUE! ❌', 30, 260);
+    fit($('cd-t2'), pd.chaos.t2 || 'TABLAS ROTAS', 21, 260);
+  } else if (pf === 'call_live' && pd.call) {
+    if (pd.call.live && $('cl-live-txt')) $('cl-live-txt').textContent = pd.call.live;
+    if (pd.call.adv_tab && $('cl-adv-tab')) $('cl-adv-tab').textContent = pd.call.adv_tab;
+    if (pd.call.status && $('cl-status')) $('cl-status').textContent = pd.call.status;
+  } else if (pf === 'ui_focus') {
+    const u = pd.ui || {};
+    if (u.badge && $('uf-badge')) $('uf-badge').textContent = u.badge;
+    if (u.mods && $('uf-mods')) $('uf-mods').textContent = u.mods;
+    if (u.total && $('uf-total')) $('uf-total').textContent = u.total;
+    if (u.pay && $('uf-pay')) $('uf-pay').textContent = u.pay;
+    if (u.btn && $('uf-btn-txt')) $('uf-btn-txt').textContent = u.btn;
+    if (u.msg && $('uf-msg')) $('uf-msg').textContent = u.msg;
+    if (u.sub && $('uf-sub')) $('uf-sub').textContent = u.sub;
+    const tap = $('uf-tap'), pulse = 1 + 0.25 * Math.sin(t * 7);
+    if (tap) { tap.setAttribute('transform', `translate(888,1104) scale(${pulse.toFixed(3)}) translate(-888,-1104)`); }
+  } else if (pf === 'split_screen' && pd.split) {
+    const sp = pd.split;
+    if (sp.top && $('sp-top-txt')) $('sp-top-txt').textContent = sp.top;
+    if (sp.top_sub && $('sp-top-sub')) $('sp-top-sub').textContent = sp.top_sub;
+    if (sp.bot && $('sp-bot-txt')) $('sp-bot-txt').textContent = sp.bot;
+    if (sp.bot_sub && $('sp-bot-sub')) $('sp-bot-sub').textContent = sp.bot_sub;
+  }
+}
 function setBranches(mode) {
   for (let i = 0; i < 3; i++) {
     const g = $('br-' + i), r = $('br-r' + i), tx = $('br-t' + i); if (!g) return;
@@ -131,12 +187,14 @@ window.renderFrame = function (f, opts) {
   $('progress-fill').style.width = clamp(t / D.total * 100, 0, 100).toFixed(2) + '%';
   $('scene-main').classList.remove('active'); $('scene-cta').classList.remove('active');
   const flash = $('flash-overlay'); flash.style.opacity = '0';
-  let camX = 0, camS = 1.0, camBlur = 0, warm = true;
+  let camX = 0, camY = 0, camS = 1.0, camR = 0, camBlur = 0, warm = true;
 
   if (t < D.cta_start) {
     $('scene-main').classList.add('active');
     let ti = 0; for (let i = 0; i < D.tomas.length; i++) if (t >= D.tomas[i].t0) ti = i;
     const T = D.tomas[ti]; warm = T.wall === 'warm';
+    const pf = T.prefab || 'counter';
+    updatePrefabState(pf, T, t);
     $('wall').setAttribute('fill', warm ? 'url(#wallWarm)' : 'url(#wallCold)');
     $('red-wash').setAttribute('opacity', T.red_pulse ? (0.16 + 0.12 * Math.sin(t * 14)).toFixed(3) : '0');
     let face = T.faces[0][1]; T.faces.forEach(p => { if (t >= p[0]) face = p[1]; }); setFace(face);
@@ -147,46 +205,45 @@ window.renderFrame = function (f, opts) {
     else if (rw === 'badge' && T.badge) { $('rw-bg').setAttribute('fill', BADGE[T.badge.tone || 'ok']); $('rw-ico').textContent = T.badge.ico || ''; $('rw-lbl').textContent = T.badge.lbl || ''; }
     else if (rw === 'timer') { const tm = T.timer; const v = tm ? clamp((t - tm.t0) / tm.over, 0, 1) * tm.to : 0; $('rw-timer').textContent = v.toFixed(1) + 's'; }
 
-    // pared izquierda
-    const lw = D.stage.left_wall, ws = T.wall_state || {};
-    if (lw === 'shelf') { const dim = ws.dim_rows || []; for (let i = 0; i < 3; i++) { const r = $('shelf-r' + i); if (r) r.setAttribute('opacity', dim.includes(i) ? '0.22' : '1'); } }
-    else if (lw === 'branches') setBranches(ws.mode || 'ok');
-    else if (lw === 'oven') { const r = (t * 95) % 360; $('spit-1').setAttribute('transform', `translate(115,100) rotate(${r.toFixed(1)})`); $('spit-2').setAttribute('transform', `translate(115,175) rotate(${(-r).toFixed(1)})`); }
+    // pared izquierda + mostrador (solo aplican cuando prefab === 'counter')
+    if (pf === 'counter') {
+      const lw = D.stage.left_wall, ws = T.wall_state || {};
+      if (lw === 'shelf') { const dim = ws.dim_rows || []; for (let i = 0; i < 3; i++) { const r = $('shelf-r' + i); if (r) r.setAttribute('opacity', dim.includes(i) ? '0.22' : '1'); } }
+      else if (lw === 'branches') setBranches(ws.mode || 'ok');
+      else if (lw === 'oven') { const r = (t * 95) % 360; $('spit-1').setAttribute('transform', `translate(115,100) rotate(${r.toFixed(1)})`); $('spit-2').setAttribute('transform', `translate(115,175) rotate(${(-r).toFixed(1)})`); }
 
-    // asesor
-    const adv = $('char-advisor');
-    if (adv) {
-      if (D.has_advisor && T.advisor_in) {
-        const p = clamp((t - D.advisor_enter) / 0.55, 0, 1);
-        adv.setAttribute('opacity', '1'); adv.setAttribute('transform', `translate(${lerp(1220, 815, easeOutCubic(p)).toFixed(1)},825)`);
-        $('adv-tab-txt').textContent = T.advisor_tab || 'APEX BALANCE ✓';
-        const q = t - D.advisor_enter;
-        if (q >= 0 && q < 0.3) { camX = lerp(-800, 0, easeOutCubic(q / 0.3)); camBlur = 8 * (1 - q / 0.3); }
-      } else adv.setAttribute('opacity', '0');
-    }
+      const adv = $('char-advisor');
+      if (adv) {
+        if (D.has_advisor && T.advisor_in) {
+          const p = clamp((t - D.advisor_enter) / 0.55, 0, 1);
+          adv.setAttribute('opacity', '1'); adv.setAttribute('transform', `translate(${lerp(1220, 815, easeOutCubic(p)).toFixed(1)},825)`);
+          $('adv-tab-txt').textContent = T.advisor_tab || 'APEX BALANCE ✓';
+          const q = t - D.advisor_enter;
+          if (!T.shot && q >= 0 && q < 0.3) { camX = lerp(-800, 0, easeOutCubic(q / 0.3)); camBlur = 8 * (1 - q / 0.3); }
+        } else adv.setAttribute('opacity', '0');
+      }
 
-    // escritorio izquierdo
-    const dl = T.desk_left || [], tone = T.desk_tone;
-    if (D.stage.desk_left === 'pos') { const e = $('dl-t1'); fit(e, dl[0] || '', 24, 176); e.setAttribute('fill', TXT[tone]); }
-    else if (D.stage.desk_left === 'laptop') {
-      $('dl-scr').setAttribute('fill', SCR[tone]);
-      const a = $('dl-t1'); fit(a, dl[0] || '', 23, 186); a.setAttribute('fill', TXT[tone]);
-      fit($('dl-t2'), dl[1] || '', 19, 186);
-    }
-    // escritorio derecho
-    const dr = D.stage.desk_right;
-    if (dr === 'boxes') {
-      const n = T.desk_right_count;
-      for (let i = 0; i < 3; i++) $('box' + i).setAttribute('opacity', n > i ? '1' : '0');
-      const tg = $('cost-tag');
-      if (T.cost_tag) { tg.setAttribute('opacity', '1'); tg.setAttribute('transform', `translate(2,${-(Math.max(n, 1) - 1) * 76 - 62})`); fit($('cost-tag-t'), T.cost_tag, 21, 80); }
-      else tg.setAttribute('opacity', '0');
-    } else if (dr === 'phone' && T.phone) {
-      const P = T.phone, vib = P.buzz ? Math.sin(t * 48) * 5 : 0;
-      $('phone').setAttribute('transform', `translate(${(562 + vib).toFixed(1)},932) rotate(${(vib * 0.6).toFixed(1)} 47 79)`);
-      $('ph-scr').setAttribute('fill', PHONE[P.tone || 'neutral']); $('ph-ico').textContent = P.ico || ''; $('ph-lbl').textContent = P.lbl || '';
-      const ro = P.buzz ? (0.4 + 0.6 * Math.abs(Math.sin(t * 14))).toFixed(2) : '0';
-      $('ph-r1').setAttribute('opacity', ro); $('ph-r2').setAttribute('opacity', ro);
+      const dl = T.desk_left || [], tone = T.desk_tone;
+      if (D.stage.desk_left === 'pos') { const e = $('dl-t1'); fit(e, dl[0] || '', 24, 176); e.setAttribute('fill', TXT[tone]); }
+      else if (D.stage.desk_left === 'laptop') {
+        $('dl-scr').setAttribute('fill', SCR[tone]);
+        const a = $('dl-t1'); fit(a, dl[0] || '', 23, 186); a.setAttribute('fill', TXT[tone]);
+        fit($('dl-t2'), dl[1] || '', 19, 186);
+      }
+      const dr = D.stage.desk_right;
+      if (dr === 'boxes') {
+        const n = T.desk_right_count;
+        for (let i = 0; i < 3; i++) $('box' + i).setAttribute('opacity', n > i ? '1' : '0');
+        const tg = $('cost-tag');
+        if (T.cost_tag) { tg.setAttribute('opacity', '1'); tg.setAttribute('transform', `translate(2,${-(Math.max(n, 1) - 1) * 76 - 62})`); fit($('cost-tag-t'), T.cost_tag, 21, 80); }
+        else tg.setAttribute('opacity', '0');
+      } else if (dr === 'phone' && T.phone) {
+        const P = T.phone, vib = P.buzz ? Math.sin(t * 48) * 5 : 0;
+        $('phone').setAttribute('transform', `translate(${(562 + vib).toFixed(1)},932) rotate(${(vib * 0.6).toFixed(1)} 47 79)`);
+        $('ph-scr').setAttribute('fill', PHONE[P.tone || 'neutral']); $('ph-ico').textContent = P.ico || ''; $('ph-lbl').textContent = P.lbl || '';
+        const ro = P.buzz ? (0.4 + 0.6 * Math.abs(Math.sin(t * 14))).toFixed(2) : '0';
+        $('ph-r1').setAttribute('opacity', ro); $('ph-r2').setAttribute('opacity', ro);
+      }
     }
 
     // tarjetas + switches
@@ -209,9 +266,30 @@ window.renderFrame = function (f, opts) {
       el.style.display = 'flex'; el.classList.toggle('on', t >= s.t_on);
     });
 
-    // camara
-    const dur = Math.max(0.5, T.t1 - T.t0);
-    camS = lerp(T.cam[0], T.cam[1], (t - T.t0) / Math.min(dur, 8));
+    // camara (retrocompatible con T.cam; nuevo modo con T.shot + T.cam_move)
+    const dur = Math.max(0.5, T.t1 - T.t0), q = t - T.t0, mv = T.cam_move || 'auto';
+    if (T.shot) {
+      const b = shotTarget(T.shot), p = clamp(q / Math.min(dur, 6), 0, 1);
+      camX = b.x; camY = b.y; camS = b.s; camR = b.r;
+      if (mv === 'pull_out') {
+        const end = T.shot === 'closeup_main' ? shotTarget('medium') : { x: b.x, y: b.y, s: Math.max(1.0, b.s - 0.14), r: b.r };
+        const ep = easeOutCubic(p);
+        camX = lerp(b.x, end.x, ep); camY = lerp(b.y, end.y, ep); camS = lerp(b.s, end.s, ep);
+      } else if (mv === 'push_in' || mv === 'auto') {
+        camS = lerp(b.s, b.s + 0.06, p);
+      } else if (mv === 'whip_pan' && q < 0.28) {
+        const ep = easeOutCubic(q / 0.28);
+        camX = lerp(680 + b.x, b.x, ep); camBlur = 8 * (1 - q / 0.28);
+      } else if (mv === 'shake' && q < 0.75) {
+        const amp = 1 - q / 0.75;
+        camX += Math.sin(t * 54) * 11 * amp; camY += Math.cos(t * 42) * 7 * amp; camR += Math.sin(t * 36) * 1.2 * amp;
+      } else if (mv === 'cut' && q < 0.12) {
+        camS = lerp(b.s + 0.04, b.s, easeOutCubic(q / 0.12));
+        if (q < 0.08) flash.style.opacity = String((0.22 * (1 - q / 0.08)).toFixed(3));
+      }
+    } else {
+      camS = lerp(T.cam[0], T.cam[1], q / Math.min(dur, 8));
+    }
   } else {
     $('scene-cta').classList.add('active'); warm = false;
     const cs = D.cta_start, kw = D.cta.keyword, typedEl = $('cta-typed'), heart = $('cta-heart');
@@ -226,9 +304,9 @@ window.renderFrame = function (f, opts) {
       $('cta-btn').style.transform = `scale(${t > done + 1.0 ? (1 + 0.025 * Math.sin((t - done - 1.0) * 6.5)).toFixed(4) : 1})`;
     }
   }
-  const cam = $('camera-world');
+  const cam = $('cam-stage');
   if (opts.nocam) { cam.style.transform = 'none'; cam.style.filter = 'none'; }
-  else { cam.style.transform = `translate3d(${camX.toFixed(1)}px,0,0) scale(${camS.toFixed(4)})`; cam.style.filter = camBlur > 0.2 ? `blur(${camBlur.toFixed(1)}px)` : 'none'; }
+  else { cam.style.transform = `translate3d(${camX.toFixed(1)}px,${camY.toFixed(1)}px,0) scale(${camS.toFixed(4)}) rotate(${camR.toFixed(2)}deg)`; cam.style.filter = camBlur > 0.2 ? `blur(${camBlur.toFixed(1)}px)` : 'none'; }
   renderSubs(t, warm);
 };
 </script>
