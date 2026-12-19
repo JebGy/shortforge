@@ -8,6 +8,7 @@ STICKY = ("mood", "wall", "desk_left", "desk_right_count", "badge", "wall_state"
           "phone", "cost_tag", "main_face")
 SHOTS = ("wide", "medium", "closeup_main", "closeup_advisor", "closeup_prop", "dutch_tense", "hero_ui")
 CAM_MOVES = ("auto", "static", "push_in", "pull_out", "whip_pan", "shake", "cut")
+ANIMS = ("auto", "idle", "walk_side", "head_hold", "shock_jump", "point_up", "check_phone", "carry_box", "present_open", "shrug")
 
 
 def norm(s):
@@ -173,9 +174,21 @@ def compile_timeline(spec, tokens, dur):
         cam_move = ts.get("cam_move", "auto")
         if cam_move not in CAM_MOVES:
             W.append(f"toma[{i}] cam_move '{cam_move}' desconocido -> auto"); cam_move = "auto"
+        raw_anim = ts.get("anim", ts.get("pose", "auto"))
+        if isinstance(raw_anim, str):
+            if raw_anim not in ANIMS:
+                W.append(f"toma[{i}] anim '{raw_anim}' desconocida -> auto"); raw_anim = "auto"
+            anims = [[t0, raw_anim]]
+        else:
+            anims = []
+            for o, an in raw_anim:
+                if an not in ANIMS:
+                    W.append(f"toma[{i}] anim '{an}' desconocida -> idle"); an = "idle"
+                anims.append([t0 + float(o), an])
         tomas.append({
             "i": i, "t0": t0, "t1": None, "mood": mood, "wall": snap["wall"], "red_pulse": bool(ts.get("red_pulse", False)),
-            "faces": faces, "advisor_in": bool(snap["advisor_in"]), "advisor_tab": snap["advisor_tab"],
+            "faces": faces, "anims": anims, "talk_demo": bool(ts.get("talk_demo", False)),
+            "advisor_in": bool(snap["advisor_in"]), "advisor_tab": snap["advisor_tab"],
             "desk_left": snap["desk_left"], "desk_tone": ts.get("desk_tone") or ("bad" if mood == "tense" else "ok"),
             "desk_right_count": int(snap["desk_right_count"]), "badge": snap["badge"], "wall_state": snap["wall_state"],
             "phone": snap["phone"], "cost_tag": snap["cost_tag"], "timer": copy.deepcopy(timer),

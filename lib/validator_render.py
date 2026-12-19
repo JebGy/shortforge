@@ -11,7 +11,7 @@ EVAL_JS = """() => {
    const r = rect(el); r.id = el.id; r.text = (el.textContent || '').trim().slice(0, 30);
    r.overflow = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1; out.cards.push(r);
  });
- ['char-main', 'char-advisor', 'cd-char'].forEach(id => { const el = document.getElementById(id); if (!el) return;
+ ['char-main', 'char-advisor', 'cd-char', 'st-char', 'st-adv'].forEach(id => { const el = document.getElementById(id); if (!el) return;
    const grp = el.closest('.prefab-group'); if (grp && getComputedStyle(grp).display === 'none') return;
    if (parseFloat(el.getAttribute('opacity') || '1') < 0.5) return; const r = rect(el); r.id = id; out.chars.push(r); });
  const sb = document.getElementById('subtitle-box'); if (sb && sb.textContent.trim()) out.sub = rect(sb);
@@ -93,9 +93,14 @@ def render_frames(html_path, frames_dir, total, workers=4):
 
 
 def mux(frames_dir, audio_m4a, out_mp4):
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "30", "-i", os.path.join(frames_dir, "f_%05d.jpg"), "-i", audio_m4a,
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest",
-                    "-movflags", "+faststart", out_mp4], check=True)
+    if audio_m4a:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "30", "-i", os.path.join(frames_dir, "f_%05d.jpg"), "-i", audio_m4a,
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest",
+                        "-movflags", "+faststart", out_mp4], check=True)
+    else:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "30", "-i", os.path.join(frames_dir, "f_%05d.jpg"),
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-an",
+                        "-movflags", "+faststart", out_mp4], check=True)
 
 
 def probe(mp4):

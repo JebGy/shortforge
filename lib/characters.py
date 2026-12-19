@@ -1,12 +1,12 @@
-"""ApexVideoEngine - personajes SVG parametrizables (cara unificada shock|stress|happy)."""
+"""ApexVideoEngine - personajes SVG articulados con extremidades (cara unificada shock|stress|happy)."""
 
 SKIN = "#efb385"
 
 PRESETS = {
-    "dueno":   dict(body="apron",  shirt="#fefefe", apron="#0f766e", hair="#334155", mustache=True,  hat=None,   bob=False),
-    "duena":   dict(body="collar", shirt="#2563eb", apron=None,      hair="#271c16", mustache=False, hat=None,   bob=True),
-    "pollero": dict(body="apron",  shirt="#fefefe", apron="#dc2626", hair="#334155", mustache=False, hat="chef", bob=False),
-    "cajero":  dict(body="collar", shirt="#1e3a8a", apron=None,      hair="#1c1917", mustache=False, hat=None,   bob=False),
+    "dueno":   dict(body="apron",  shirt="#fefefe", apron="#0f766e", hair="#334155", pants="#1e293b", mustache=True,  hat=None,   bob=False),
+    "duena":   dict(body="collar", shirt="#2563eb", apron=None,      hair="#271c16", pants="#1e293b", mustache=False, hat=None,   bob=True),
+    "pollero": dict(body="apron",  shirt="#fefefe", apron="#dc2626", hair="#334155", pants="#1f2937", mustache=False, hat="chef", bob=False),
+    "cajero":  dict(body="collar", shirt="#1e3a8a", apron=None,      hair="#1c1917", pants="#0f172a", mustache=False, hat=None,   bob=False),
 }
 
 
@@ -16,19 +16,71 @@ def _shade(hexcol, f=0.72):
     return "#%02x%02x%02x" % (int(r * f), int(g * f), int(b * f))
 
 
-def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1.0):
+def _legs_svg(prefix, pants="#1e293b"):
+    shoe = "#27272a"
+    sole = "#e2e8f0"
+    shin_col = _shade(pants, 0.88)
+    parts = [
+        f'<ellipse id="{prefix}-shadow" cx="0" cy="434" rx="112" ry="19" fill="#131313" opacity="0.20"/>',
+    ]
+    for side, hx in (("l", -52), ("r", 52)):
+        parts.append(
+            f'<g id="{prefix}-leg-{side}" transform="translate({hx},250)">'
+            f'<rect x="-24" y="-8" width="48" height="100" rx="22" fill="{pants}" stroke="#131313" stroke-width="8"/>'
+            f'<g id="{prefix}-shin-{side}" transform="translate(0,82)">'
+            f'<rect x="-21" y="-10" width="42" height="92" rx="19" fill="{shin_col}" stroke="#131313" stroke-width="8"/>'
+            f'<path d="M-28 80 Q-28 58 0 58 Q30 58 36 78 Q36 94 26 94 L-26 94 Q-32 94 -28 80 Z" fill="{shoe}" stroke="#131313" stroke-width="7" stroke-linejoin="round"/>'
+            f'<line x1="-22" y1="87" x2="28" y2="87" stroke="{sole}" stroke-width="4" stroke-linecap="round"/>'
+            f'</g></g>'
+        )
+    return "\n".join(parts)
+
+
+def _arm_svg(prefix, side, sx, sleeve, skin):
+    return (
+        f'<g id="{prefix}-arm-{side}" transform="translate({sx},66)">'
+        f'<rect x="-24" y="-22" width="48" height="106" rx="24" fill="{_shade(sleeve, 0.94)}" stroke="#131313" stroke-width="8"/>'
+        f'<g id="{prefix}-fore-{side}" transform="translate(0,74)">'
+        f'<rect x="-19" y="-16" width="38" height="90" rx="19" fill="{skin}" stroke="#131313" stroke-width="7"/>'
+        f'<circle cx="0" cy="72" r="21" fill="{skin}" stroke="#131313" stroke-width="7"/>'
+        f'</g></g>'
+    )
+
+
+def _props_svg(prefix):
+    return (
+        f'<g id="{prefix}-prop-phone" transform="translate(-14,96)" opacity="0">'
+        f'<rect x="0" y="0" width="60" height="96" rx="12" fill="#0f172a" stroke="#131313" stroke-width="6"/>'
+        f'<rect x="7" y="11" width="46" height="72" rx="6" fill="#38bdf8"/>'
+        f'<rect x="13" y="22" width="34" height="10" rx="4" fill="#fefefe" opacity="0.9"/>'
+        f'<rect x="13" y="38" width="24" height="8" rx="4" fill="#cdff2a"/>'
+        f'<rect x="13" y="54" width="34" height="18" rx="5" fill="#0ea5e9"/>'
+        f'</g>'
+        f'<g id="{prefix}-prop-box" transform="translate(-68,94)" opacity="0">'
+        f'<rect x="0" y="0" width="136" height="110" rx="12" fill="#d97706" stroke="#131313" stroke-width="7"/>'
+        f'<line x1="0" y1="30" x2="136" y2="30" stroke="#131313" stroke-width="6"/>'
+        f'<rect x="50" y="0" width="36" height="30" fill="#fde68a" stroke="#131313" stroke-width="4"/>'
+        f'<rect x="42" y="52" width="52" height="28" rx="5" fill="#fef3c7" stroke="#131313" stroke-width="4"/>'
+        f'</g>'
+    )
+
+
+def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1.0, full_body=True):
     p = dict(PRESETS.get(opts.get("preset", "dueno"), PRESETS["dueno"]))
-    for k in ("shirt", "apron", "hair", "mustache", "hat", "body", "skin", "hat_color", "bob"):
+    for k in ("shirt", "apron", "hair", "pants", "mustache", "hat", "body", "skin", "hat_color", "bob"):
         if k in opts:
             p[k] = opts[k]
     if "cap" in opts:
         p["hat"] = "cap"; p["hat_color"] = opts["cap"]
-    skin = p.get("skin", SKIN); hair = p["hair"]; shirt = p["shirt"]
+    skin = p.get("skin", SKIN); hair = p["hair"]; shirt = p["shirt"]; pants = p.get("pants", "#1e293b")
     hat = p.get("hat"); hat_color = p.get("hat_color", "#fefefe")
     tr = f"translate({x},{y})" + (f" scale({scale})" if scale != 1.0 else "")
-    s = [f'<g id="{group_id}" transform="{tr}">']
-    if p.get("bob"):
-        s.append(f'<rect x="-102" y="-120" width="204" height="122" rx="50" fill="{hair}" stroke="#131313" stroke-width="8"/>')
+    s = [f'<g id="{group_id}" transform="{tr}" data-rig="{face_prefix}">']
+    s.append(f'<g id="{face_prefix}-root">')
+    if full_body:
+        s.append(_legs_svg(face_prefix, pants))
+    s.append(f'<g id="{face_prefix}-upper">')
+    # Torso
     if p.get("body", "apron") == "apron":
         apron = p.get("apron") or "#0f766e"
         s.append(f'<rect x="-116" y="22" width="232" height="250" rx="44" fill="{shirt}" stroke="#131313" stroke-width="9"/>')
@@ -39,6 +91,10 @@ def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1
         s.append('<polygon points="-38,22 38,22 0,98" fill="#fefefe" stroke="#131313" stroke-width="6"/>')
         if not p.get("bob"):
             s.append(f'<rect x="38" y="88" width="44" height="50" rx="8" fill="{_shade(shirt)}" stroke="#131313" stroke-width="5"/>')
+    # Cabeza articulada
+    s.append(f'<g id="{face_prefix}-head">')
+    if p.get("bob"):
+        s.append(f'<rect x="-102" y="-120" width="204" height="122" rx="50" fill="{hair}" stroke="#131313" stroke-width="8"/>')
     s.append(f'<circle cx="-90" cy="-64" r="20" fill="{skin}" stroke="#131313" stroke-width="8"/>')
     s.append(f'<circle cx="90" cy="-64" r="20" fill="{skin}" stroke="#131313" stroke-width="8"/>')
     s.append(f'<circle cx="0" cy="-68" r="88" fill="{skin}" stroke="#131313" stroke-width="9"/>')
@@ -52,9 +108,9 @@ def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1
         s.append(f'<path d="M-88 -84 Q-68 -172 0 -168 Q68 -172 88 -84 Q42 -120 0 -114 Q-42 -120 -88 -84 Z" fill="{hair}" stroke="#131313" stroke-width="8"/>')
     s.append('<ellipse cx="-50" cy="-42" rx="16" ry="9" fill="#f87171" opacity="0.42"/>')
     s.append('<ellipse cx="50" cy="-42" rx="16" ry="9" fill="#f87171" opacity="0.42"/>')
-    # --- caras
+    # Caras
     s.append(f'''<g id="{face_prefix}-shock"><circle cx="-32" cy="-76" r="17" fill="#fefefe" stroke="#131313" stroke-width="6"/><circle cx="-32" cy="-76" r="7" fill="#131313"/>
-<circle cx="32" cy="-76" r="17" fill="#fefefe" stroke="#131313" stroke-width="6"/><circle cx="32" cy="-76" r="7" fill="#131313"/><ellipse cx="0" cy="-24" rx="18" ry="20" fill="#131313"/></g>''')
+<circle cx="32" cy="-76" r="17" fill="#fefefe" stroke="#131313" stroke-width="6"/><circle cx="32" cy="-76" r="7" fill="#131313"/><ellipse id="{face_prefix}-m-shock" cx="0" cy="-24" rx="18" ry="20" fill="#131313"/></g>''')
     s.append(f'''<g id="{face_prefix}-stress" opacity="0"><path d="M-44 -86 L-20 -74 L-44 -62" fill="none" stroke="#131313" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M44 -86 L20 -74 L44 -62" fill="none" stroke="#131313" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M-26 -22 Q0 -38 26 -22" fill="none" stroke="#131313" stroke-width="8" stroke-linecap="round"/>
@@ -63,30 +119,66 @@ def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1
     s.append(f'''<g id="{face_prefix}-happy" opacity="0"><path d="M-42 -78 Q-30 -92 -18 -78" fill="none" stroke="#131313" stroke-width="8" stroke-linecap="round"/>
 <path d="M18 -78 Q30 -92 42 -78" fill="none" stroke="#131313" stroke-width="8" stroke-linecap="round"/>
 <path d="M-24 -30 Q0 -8 24 -30 Z" fill="#131313" stroke="#131313" stroke-width="5"/></g>''')
+    # Parpadeo deterministico (cubre ojos en shock)
+    s.append(
+        f'<g id="{face_prefix}-blink" opacity="0">'
+        f'<circle cx="-32" cy="-76" r="19" fill="{skin}"/>'
+        f'<circle cx="32" cy="-76" r="19" fill="{skin}"/>'
+        f'<path d="M-48 -76 Q-32 -68 -16 -76" fill="none" stroke="#131313" stroke-width="7" stroke-linecap="round"/>'
+        f'<path d="M16 -76 Q32 -68 48 -76" fill="none" stroke="#131313" stroke-width="7" stroke-linecap="round"/>'
+        f'</g>'
+    )
+    # Boca hablada (talk_lip) - activa cuando habla en shock o happy
+    s.append(
+        f'<ellipse id="{face_prefix}-talk" cx="0" cy="-24" rx="14" ry="8" fill="#131313" stroke="#131313" stroke-width="4" opacity="0"/>'
+    )
     if p.get("mustache"):
         s.append(f'<path d="M-24 -48 Q-11 -56 0 -50 Q11 -56 24 -48" fill="none" stroke="{hair}" stroke-width="7" stroke-linecap="round"/>')
-    s.append("</g>")
+    s.append("</g>")  # /head
+    # Props en manos (visibles segun pose)
+    s.append(_props_svg(face_prefix))
+    # Brazos articulados
+    s.append(_arm_svg(face_prefix, "l", -110, shirt, skin))
+    s.append(_arm_svg(face_prefix, "r", 110, shirt, skin))
+    s.append("</g></g></g>")  # /upper /root /group_id
     return "\n".join(s)
 
 
-def advisor_char(x=815, y=825, group_id="char-advisor", tab_id="adv-tab-txt", scale=1.0, opacity=0):
+def advisor_char(x=815, y=825, group_id="char-advisor", tab_id="adv-tab-txt", scale=1.0, opacity=0, full_body=True):
+    pre = "adv" if group_id == "char-advisor" else ("stadv" if group_id == "st-adv" else "cladv")
+    skin = "#e6b085"
+    jacket = "#0a2e0e"
     tr = f"translate({x},{y})" + (f" scale({scale})" if scale != 1.0 else "")
-    return f'''<g id="{group_id}" transform="{tr}" opacity="{opacity}">
-<rect x="-112" y="20" width="224" height="245" rx="44" fill="#0a2e0e" stroke="#131313" stroke-width="9"/>
+    legs = _legs_svg(pre, "#18181b") if full_body else ""
+    return f'''<g id="{group_id}" transform="{tr}" opacity="{opacity}" data-adv-rig="{pre}">
+<g id="{pre}-root">
+{legs}
+<g id="{pre}-upper">
+<rect x="-112" y="20" width="224" height="245" rx="44" fill="{jacket}" stroke="#131313" stroke-width="9"/>
 <polygon points="-32,20 32,20 0,88" fill="#cdff2a" stroke="#131313" stroke-width="5"/>
 <rect x="42" y="88" width="28" height="28" rx="4" fill="#fefefe" stroke="#131313" stroke-width="4"/>
 <rect x="44" y="90" width="12" height="12" fill="#cdff2a"/>
-<circle cx="-86" cy="-64" r="19" fill="#e6b085" stroke="#131313" stroke-width="8"/>
-<circle cx="86" cy="-64" r="19" fill="#e6b085" stroke="#131313" stroke-width="8"/>
-<circle cx="0" cy="-68" r="84" fill="#e6b085" stroke="#131313" stroke-width="9"/>
+<g id="{pre}-head">
+<circle cx="-86" cy="-64" r="19" fill="{skin}" stroke="#131313" stroke-width="8"/>
+<circle cx="86" cy="-64" r="19" fill="{skin}" stroke="#131313" stroke-width="8"/>
+<circle cx="0" cy="-68" r="84" fill="{skin}" stroke="#131313" stroke-width="9"/>
 <path d="M-82 -86 Q-62 -160 0 -156 Q62 -160 82 -86 Q34 -120 0 -114 Q-36 -120 -82 -86 Z" fill="#1f1612" stroke="#131313" stroke-width="8"/>
 <rect x="-54" y="-88" width="42" height="32" rx="10" fill="rgba(255,255,255,0.22)" stroke="#131313" stroke-width="6"/>
 <rect x="12" y="-88" width="42" height="32" rx="10" fill="rgba(255,255,255,0.22)" stroke="#131313" stroke-width="6"/>
 <line x1="-12" y1="-74" x2="12" y2="-74" stroke="#131313" stroke-width="6"/>
 <circle cx="-33" cy="-72" r="6" fill="#131313"/><circle cx="33" cy="-72" r="6" fill="#131313"/>
+<g id="{pre}-blink" opacity="0">
+<rect x="-48" y="-82" width="30" height="20" rx="6" fill="{skin}"/>
+<rect x="18" y="-82" width="30" height="20" rx="6" fill="{skin}"/>
+<line x1="-45" y1="-72" x2="-21" y2="-72" stroke="#131313" stroke-width="5" stroke-linecap="round"/>
+<line x1="21" y1="-72" x2="45" y2="-72" stroke="#131313" stroke-width="5" stroke-linecap="round"/>
+</g>
 <path d="M-24 -36 Q0 -14 24 -36" fill="none" stroke="#131313" stroke-width="7" stroke-linecap="round"/>
+</g>
+{_arm_svg(pre, "l", -106, jacket, skin)}
+{_arm_svg(pre, "r", 106, jacket, skin)}
 <g transform="translate(-145,115)"><rect x="0" y="0" width="220" height="135" rx="18" fill="#131313" stroke="#cdff2a" stroke-width="6"/>
 <text x="110" y="45" font-family="Space Grotesk" font-size="24" font-weight="700" fill="#cdff2a" text-anchor="middle">Apex Balance</text>
 <rect x="16" y="64" width="188" height="44" rx="10" fill="#0a2e0e" stroke="#27c93f" stroke-width="3"/>
 <text id="{tab_id}" x="110" y="93" font-family="JetBrains Mono" font-size="19" font-weight="700" fill="#fefefe" text-anchor="middle">APEX BALANCE ✓</text></g>
-</g>'''
+</g></g></g>'''

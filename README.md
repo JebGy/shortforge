@@ -68,18 +68,16 @@ shortforge/
 ├── lib/
 │   ├── __init__.py
 │   ├── audio_pipeline.py       # Whisper cacheado, síntesis de música/SFX, VAD ducking y mezcla
-│   ├── characters.py           # Generador SVG del personaje principal (presets) y asesor
+│   ├── characters.py           # Rig SVG articulado con extremidades, parpadeo, talk_lip y props
+│   ├── prefabs.py              # Registro, selector por intent y 6 prefabs de escena SVG
 │   ├── props_scenes.py         # Fondos, header, widgets, pared izquierda y mostrador SVG
-│   ├── scene_builder.py        # Ensamblaje de SVG + CTA HTML en templates/short_base.html
-│   ├── timeline.py             # Tokenización, alineación Whisper, subtítulos y compilador de tomas
+│   ├── scene_builder.py        # Ensamblaje de SVG + HUD + CTA en templates/short_base.html
+│   ├── timeline.py             # Alineación Whisper, subtítulos, tomas, animaciones y cámara
 │   └── validator_render.py     # Check geométrico, render paralelo (Playwright), mux y QA sheet
 ├── templates/
-│   └── short_base.html         # Runtime visual 1080x1920 (CSS, cámara, animaciones, subtítulos)
-└── specs/
-    ├── creditos.json
-    ├── minimarket.json
-    ├── precio.json
-    └── yape.json
+│   └── short_base.html         # Runtime 1080x1920 (prefabs, cámara, rig articulado, subtítulos)
+├── specs/                      # 10 specs de ejemplo (incluye demo_anims.json sin audio)
+└── web/                        # Landing desplegable (Vite + React + Tailwind v4 + Motion)
 ```
 
 ---
@@ -111,6 +109,9 @@ python build_short.py --spec specs/minimarket.json --audio ruta/locucion.mp3 --c
 
 # Procesar en lote todos los .json de una carpeta (cada spec debe incluir "audio")
 python build_short.py --batch specs
+
+# Probar animaciones sin audio ni Whisper (usa demo_anims.json y exporta MP4 mudo)
+python build_short.py --spec specs/demo_anims.json --silent --dur 20 --previews
 ```
 
 ### Flags disponibles
@@ -120,6 +121,8 @@ python build_short.py --batch specs
 | `--spec <ruta.json>` | Ruta al archivo de especificación del video. |
 | `--audio <ruta.mp3>` | Ruta al audio de voz (sobreescribe `spec["audio"]`). |
 | `--batch <carpeta>` | Procesa en orden alfabético todos los `*.json` dentro de la carpeta indicada. |
+| `--silent` | Omite Whisper y la mezcla de audio; distribuye el guion sobre `--dur` (o `spec["duration"]`) y exporta un MP4 sin pista de audio (`-an`). |
+| `--dur <segundos>` | Duración del video en modo `--silent` (default: `spec["duration"]` o `18.0`). |
 | `--check-only` | Ejecuta Whisper, compilación, mezcla de audio y check geométrico, sin renderizar frames ni MP4. |
 | `--force` | Continúa al render aunque `check_geometry` reporte `OVERLAP`, `OUT_OF_BOUNDS` o `TEXT_OVERFLOW`. |
 | `--previews` | Guarda capturas JPEG de cada frame validado por geometría en `<work>/preview/`. |
@@ -155,7 +158,7 @@ python build_short.py --batch specs
 
 | Campo | Valores / Estructura | Default | Descripción |
 | :--- | :--- | :--- | :--- |
-| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` | `"counter"` | Prefab base de escena (puede cambiar dinámicamente por toma). |
+| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` \| `"studio"` | `"counter"` | Prefab base de escena (puede cambiar dinámicamente por toma). `studio` muestra cuerpo entero con piso en perspectiva. |
 | `header` | `string` | `""` | Letrero superior izquierdo (si está vacío no se dibuja). |
 | `header_bg` | hex color | `"#1e293b"` | Color de fondo del letrero superior. |
 | `header_fg` | hex color | `"#cdff2a"` | Color del texto del letrero superior. |
@@ -166,20 +169,23 @@ python build_short.py --batch specs
 
 ---
 
-### `characters` (Personajes SVG)
+### `characters` (Personajes SVG articulados)
 
+Todos los personajes (`main` y `advisor`) incluyen **extremidades articuladas** (brazos con hombro/codo/mano, piernas con cadera/rodilla/zapatilla, sombra en piso), **respiración (`idle_breathe`)**, **parpadeo determinístico (`idle_blink`)**, **balanceo sutil (`micro_sway`)**, **boca hablada sincronizada (`talk_lip`)** y **props en mano** (`phone`, `box`).
+
+- **`full_body`:** activo automáticamente en `counter` (piernas tras mostrador) y `studio` (cuerpo entero visible); desactivado en `call_live` y `split_screen` (ventanas recortadas).
 - **`main`**: acepta un `preset` base y sobreescritura por atributo. Si está presente `advisor`, `main` se posiciona en `x=430`; si no, centrado en `x=540`.
 
-| Preset | `body` | `shirt` | `apron` | `hair` | `mustache` | `hat` | `bob` |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `dueno` *(default)* | `apron` | `#fefefe` | `#0f766e` | `#334155` | `true` | `null` | `false` |
-| `duena` | `collar` | `#2563eb` | `null` | `#271c16` | `false` | `null` | `true` |
-| `pollero` | `apron` | `#fefefe` | `#dc2626` | `#334155` | `false` | `"chef"` | `false` |
-| `cajero` | `collar` | `#1e3a8a` | `null` | `#1c1917` | `false` | `null` | `false` |
+| Preset | `body` | `shirt` | `apron` | `hair` | `pants` | `mustache` | `hat` | `bob` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `dueno` *(default)* | `apron` | `#fefefe` | `#0f766e` | `#334155` | `#1e293b` | `true` | `null` | `false` |
+| `duena` | `collar` | `#2563eb` | `null` | `#271c16` | `#1e293b` | `false` | `null` | `true` |
+| `pollero` | `apron` | `#fefefe` | `#dc2626` | `#334155` | `#1f2937` | `false` | `"chef"` | `false` |
+| `cajero` | `collar` | `#1e3a8a` | `null` | `#1c1917` | `#0f172a` | `false` | `null` | `false` |
 
-Atributos personalizables en `characters.main`: `preset`, `body` (`"apron"` \| `"collar"`), `shirt`, `apron`, `hair`, `skin`, `mustache` (`bool`), `bob` (`bool`), `hat` (`"chef"` \| `"cap"` \| `null`), `hat_color`, `cap` (atajo: establece `hat="cap"` y `hat_color=<valor>`).
+Atributos personalizables en `characters.main`: `preset`, `body` (`"apron"` \| `"collar"`), `shirt`, `apron`, `hair`, `pants`, `skin`, `mustache` (`bool`), `bob` (`bool`), `hat` (`"chef"` \| `"cap"` \| `null`), `hat_color`, `cap` (atajo: establece `hat="cap"` y `hat_color=<valor>`).
 
-- **`advisor`**: incluir `"advisor": {}` (o `{"preset": "asesor_apexcorp"}`) habilita al personaje asesor con tablet en escena; su entrada se controla por toma con `advisor_in: true`.
+- **`advisor`**: incluir `"advisor": {}` (o `{"preset": "asesor_apexcorp"}`) habilita al personaje asesor con tablet en escena; respira, parpadea de forma desfasada y saluda con el brazo al entrar (`advisor_in: true`).
 
 ---
 
@@ -214,8 +220,10 @@ Si no se especifican en una toma, **se heredan automáticamente de la toma anter
 
 | Campo | Valores / Estructura | Descripción |
 | :--- | :--- | :--- |
-| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` | Cambia el escenario activo de la toma (se hereda a las siguientes si no cambia). |
-| `intent` | `"store"` \| `"chaos"` \| `"call"` \| `"ui"` \| `"compare"` | Selector automático de prefab cuando no se indica `prefab` explícito. |
+| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` \| `"studio"` | Cambia el escenario activo de la toma (se hereda a las siguientes si no cambia). |
+| `intent` | `"store"` \| `"chaos"` \| `"call"` \| `"ui"` \| `"compare"` \| `"studio"` | Selector automático de prefab cuando no se indica `prefab` explícito. |
+| `anim` *(alias `pose`)* | `"auto"` \| `"idle"` \| `"walk_side"` \| `"head_hold"` \| `"shock_jump"` \| `"point_up"` \| `"check_phone"` \| `"carry_box"` \| `"present_open"` \| `"shrug"` o `[[offset, "anim"], ...]` | Animación corporal del personaje principal (`"auto"` elige según `main_face` y `advisor_in`). |
+| `talk_demo` | `bool` | Activa `talk_lip` manualmente durante la toma (útil en previews `--silent`). |
 | `shot` | `"wide"` \| `"medium"` \| `"closeup_main"` \| `"closeup_advisor"` \| `"closeup_prop"` \| `"dutch_tense"` \| `"hero_ui"` | Encuadre/plano de cámara aplicado únicamente al mundo SVG (`#cam-stage`), manteniendo UI y subtítulos fijos. |
 | `cam_move` | `"auto"` \| `"static"` \| `"push_in"` \| `"pull_out"` \| `"whip_pan"` \| `"shake"` \| `"cut"` | Movimiento o transición de cámara durante la toma. |
 | `chaos` / `call` / `ui` / `split` | objetos de texto | Sobreescriben etiquetas de cada prefab (`chaos`: `{t1, t2}`; `call`: `{live, adv_tab, status}`; `ui`: `{badge, mods, total, pay, btn, msg, sub}`; `split`: `{top, top_sub, bot, bot_sub}`). |
@@ -280,16 +288,16 @@ Cuando se alcanza la palabra de inicio del CTA, ocurre un flash blanco, entra la
 
 ## Ejemplos incluidos
 
-En `specs/` hay cuatro guiones listos como referencia de cada combinación de escenario y props:
-- `specs/minimarket.json`: `shelf` + `pos` + `boxes` + `cost_tag` + `dueno`.
-- `specs/creditos.json`: `files` + `laptop` + `phone` (con `buzz` y `phone_buzz`).
-- `specs/precio.json`: `files` + `laptop` + `phone` + `right_widget: "badge"`.
-- `specs/yape.json`: `files` + `pos` + `phone`.
+En `specs/` hay 10 guiones listos como referencia:
+- `specs/demo_anims.json`: demo sin audio del rig articulado (Tanda 1) en el prefab `studio` mostrando todas las poses.
+- `specs/minimarket.json`, `specs/creditos.json`, `specs/precio.json`, `specs/yape.json`: casos clásicos en `counter`.
+- `specs/asesor.json`, `specs/botica.json`, `specs/gastos.json`, `specs/gym.json`, `specs/pedido.json`: escenarios adicionales con prefabs múltiples (`chaos_desk`, `call_live`, `ui_focus`, `split_screen`).
 
-Para probar cualquiera con un audio propio:
+Para probar cualquiera con un audio propio (o en modo silencioso):
 
 ```bash
 python build_short.py --spec specs/minimarket.json --audio mi_locucion.mp3 --check-only
+python build_short.py --spec specs/demo_anims.json --silent --dur 20
 ```
 
 ---

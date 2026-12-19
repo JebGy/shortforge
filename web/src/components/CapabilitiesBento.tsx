@@ -127,15 +127,16 @@ export function CapabilitiesBento() {
                 className="text-accent-text-light dark:text-accent"
               />
               <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-ink-light dark:text-ink-dark">
-                Personajes y utilería parametrizables
+                Rig articulado y 6 prefabs de escena
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-light dark:text-muted-dark">
-                Cuatro presets base (dueno, duena, pollero, cajero), asesor
-                opcional, 12 estilos de tarjetas, switches y mostradores
-                configurables desde JSON.
+                Extremidades con respiración, parpadeo, talk_lip y 9 poses
+                (walk_side, head_hold, shock_jump, point_up, check_phone,
+                carry_box, present_open, shrug) combinadas con 6 prefabs y
+                planos de cámara.
               </p>
               <p className="mt-5 font-mono text-xs text-muted-light dark:text-muted-dark">
-                shelf, branches, files, oven, pos, laptop, boxes, phone, plate
+                counter, chaos_desk, call_live, ui_focus, split_screen, studio
               </p>
             </div>
             <div className="sm:col-span-5">
@@ -160,19 +161,19 @@ export function CapabilitiesBento() {
                 className="text-accent-text-light dark:text-accent"
               />
               <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-ink-light dark:text-ink-dark">
-                Hoja de contacto QA en cada build
+                Hoja QA 6x4 y modo --silent
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-light dark:text-muted-dark">
                 Al terminar el muxing, ffmpeg exporta una grilla 6x4 con 24
-                capturas repartidas en todo el video. Revisas ritmo, subtítulos
-                y transiciones en un vistazo.
+                capturas repartidas en todo el video. También puedes previsualizar
+                animaciones sin audio ni Whisper con --silent --dur.
               </p>
             </div>
             <div className="lg:col-span-7">
               <div className="overflow-hidden rounded-2xl border border-border-light dark:border-border-dark">
                 <img
-                  src="/assets/qa-minimarket.webp"
-                  alt="Grilla QA 6x4 generada automáticamente por ShortForge para BalanceMinimarket"
+                  src="/assets/qa-rig.webp"
+                  alt="Grilla QA 6x4 generada en modo silencioso mostrando las 9 poses del rig articulado"
                   className="aspect-[16/9] w-full object-cover object-top"
                 />
               </div>

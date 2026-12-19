@@ -14,35 +14,35 @@ export interface HeroStageFrame {
 export const HERO_FRAMES: HeroStageFrame[] = [
   {
     id: 'solucion',
-    label: 'Solución',
-    image: '/assets/frame-warm.webp',
-    alt: 'Escena cálida generada por ShortForge con personaje principal y asesor',
-    caption: 'mood: "uplift" y asesor activo en escena',
-    meta: 'toma 4 / 1080x1920',
-  },
-  {
-    id: 'tension',
-    label: 'Tensión',
-    image: '/assets/frame-cold.webp',
-    alt: 'Escena fría generada por ShortForge mostrando cambio de expresión a shock',
-    caption: 'wall: "cold" con etiqueta cost_tag activa',
-    meta: 'toma 2 / 1080x1920',
-  },
-  {
-    id: 'alerta',
-    label: 'Alerta',
-    image: '/assets/frame-stress.webp',
-    alt: 'Escena de alerta con estantería atenuada y rostro estresado',
-    caption: 'wall_state dim_rows y pulso rojo de alerta',
-    meta: 'toma 3 / 1080x1920',
+    label: 'Asesor',
+    image: '/assets/rig-present.webp',
+    alt: 'Personaje articulado con brazos abiertos y asesor saludando en piso de estudio',
+    caption: 'anim: "present_open" + advisor saludando',
+    meta: 'studio / 1080x1920',
   },
   {
     id: 'calma',
-    label: 'Tarjetas',
-    image: '/assets/frame-cards.webp',
-    alt: 'Escena final con tres tarjetas apiladas y tres cajas sobre el mostrador',
-    caption: 'cards apiladas con auto-layout y desk_right_count: 3',
-    meta: 'toma 5 / 1080x1920',
+    label: 'Caminar',
+    image: '/assets/rig-walk.webp',
+    alt: 'Personaje de cuerpo entero realizando ciclo de caminata lateral con piernas articuladas',
+    caption: 'anim: "walk_side" con piernas y sombra',
+    meta: 'studio / 1080x1920',
+  },
+  {
+    id: 'alerta',
+    label: 'Estrés',
+    image: '/assets/rig-head-hold.webp',
+    alt: 'Personaje con manos en las sienes, rostro estresado y fondo frío',
+    caption: 'anim: "head_hold" y wall: "cold"',
+    meta: 'studio / 1080x1920',
+  },
+  {
+    id: 'tension',
+    label: 'Celular',
+    image: '/assets/rig-phone.webp',
+    alt: 'Personaje sosteniendo un smartphone frente al pecho mirando hacia abajo',
+    caption: 'anim: "check_phone" con prop en mano',
+    meta: 'studio / 1080x1920',
   },
 ];
 
@@ -83,14 +83,14 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   {
     id: 'compile',
     label: 'Compilar',
-    module: 'lib/timeline.py + lib/scene_builder.py',
-    title: 'De spec declarativo a un único HTML',
+    module: 'lib/prefabs.py + lib/timeline.py + lib/scene_builder.py',
+    title: '6 prefabs, cámara y rig articulado en HTML',
     summary:
-      'Resuelve tomas, propiedades heredables entre escenas, tarjetas, switches, segmentos musicales y genera scene.html gobernado por renderFrame(f).',
-    log: `[2/5] TIMELINE_OK (7 tomas, 12 cards, 0 switches, cta@32.40s)`,
-    image: '/assets/frame-cards.webp',
-    imageAlt: 'Toma compilada con tarjetas de estilo neon_solid, green_check y green_neon',
-    imageCaption: 'Auto-layout vertical entre 268px y 544px con ajuste de fuente por longitud.',
+      'Resuelve tomas, selector de prefab por intent, planos de cámara, poses del rig con extremidades y genera scene.html gobernado por renderFrame(f).',
+    log: `[2/5] TIMELINE_OK (9 tomas, 9 cards, 0 switches, cta@18.00s)`,
+    image: '/assets/qa-rig.webp',
+    imageAlt: 'Hoja QA mostrando las 9 animaciones del rig articulado en prefab studio',
+    imageCaption: 'Respiración, parpadeo, talk_lip y 9 poses compiladas de forma determinística.',
   },
   {
     id: 'mix',
@@ -134,8 +134,9 @@ export const SPEC_SECTIONS = [
   {
     id: 'stage',
     label: 'stage',
-    description: 'Header, widget superior derecho, pared izquierda y props del mostrador.',
+    description: 'Prefab base (6 disponibles), header, widget superior y props del mostrador.',
     code: `"stage": {
+  "prefab": "counter",
   "header": "MINIMARKET",
   "header_bg": "#0f766e",
   "header_fg": "#fef08a",
@@ -148,7 +149,7 @@ export const SPEC_SECTIONS = [
   {
     id: 'characters',
     label: 'characters',
-    description: '4 presets SVG (dueno, duena, pollero, cajero), overrides y asesor.',
+    description: '4 presets SVG articulados con extremidades, parpadeo, talk_lip y asesor.',
     code: `"characters": {
   "main": {
     "preset": "dueno",
@@ -163,19 +164,20 @@ export const SPEC_SECTIONS = [
   {
     id: 'tomas',
     label: 'tomas[]',
-    description: 'Ancladas a oraciones o frases exactas con estado heredable y SFX por palabra.',
+    description: 'Prefab por intent, plano de cámara, pose corporal (anim) y SFX por palabra.',
     code: `{
   "at_sentence": 2,
+  "prefab": "studio",
+  "shot": "medium",
+  "cam_move": "push_in",
   "mood": "tense",
   "wall": "cold",
-  "main_face": "shock",
-  "desk_left": ["PRECIO VIEJO"],
-  "cost_tag": "+S/ ↑",
+  "main_face": "stress",
+  "anim": "head_hold",
   "cards": [
-    { "text": "PROVEEDOR SUBIÓ EL PRECIO", "style": "red_dark", "delay": 0.2 },
-    { "text": "SEGUÍA COBRANDO IGUAL", "style": "amber_dark", "at_word": "cobrando" }
+    { "text": "PROVEEDOR SUBIÓ EL PRECIO", "style": "red_dark", "delay": 0.2 }
   ],
-  "sfx": [{ "at_word": "cobrando", "type": "error_buzz" }]
+  "sfx": [{ "at_word": "precio", "type": "error_buzz" }]
 }`,
   },
   {
@@ -193,34 +195,34 @@ export const SPEC_SECTIONS = [
 
 export const GALLERY_FRAMES = [
   {
-    src: '/assets/frame-cold.webp',
-    alt: 'Escena en mood tense con fondo frío y personaje sorprendido',
-    title: 'Mood frío con cost_tag',
-    meta: 'specs/minimarket.json',
+    src: '/assets/rig-walk.webp',
+    alt: 'Personaje de cuerpo entero caminando con piernas y brazos alternados',
+    title: 'Caminata lateral',
+    meta: 'anim: "walk_side"',
   },
   {
-    src: '/assets/frame-stress.webp',
-    alt: 'Estantería parcialmente atenuada y expresión de estrés',
-    title: 'Alerta y stock bajo',
-    meta: 'dim_rows: [1, 2]',
+    src: '/assets/rig-head-hold.webp',
+    alt: 'Personaje estresado sosteniéndose la cabeza con fondo frío',
+    title: 'Manos a la cabeza',
+    meta: 'anim: "head_hold"',
   },
   {
-    src: '/assets/frame-warm.webp',
-    alt: 'Personaje principal y asesor con tablet en fondo cálido',
-    title: 'Entrada del asesor',
-    meta: 'advisor_in: true',
+    src: '/assets/rig-phone.webp',
+    alt: 'Personaje sosteniendo un celular brillante frente al torso',
+    title: 'Revisión de celular',
+    meta: 'anim: "check_phone"',
   },
   {
-    src: '/assets/frame-cards.webp',
-    alt: 'Tres tarjetas apiladas con colores de confirmación y tres cajas',
-    title: 'Cierre de beneficios',
-    meta: 'desk_right_count: 3',
+    src: '/assets/rig-present.webp',
+    alt: 'Personaje principal con brazos abiertos junto al asesor saludando',
+    title: 'Presentación con asesor',
+    meta: 'anim: "present_open"',
   },
   {
     src: '/assets/frame-ui.webp',
     alt: 'Escena con switches interactivos y panel UI del punto de venta',
-    title: 'Switches y vista UI',
-    meta: 'switches[] + badge',
+    title: 'Prefab ui_focus',
+    meta: 'prefab: "ui_focus"',
   },
   {
     src: '/assets/frame-cta.webp',
@@ -232,16 +234,16 @@ export const GALLERY_FRAMES = [
 
 export const ROADMAP_ITEMS = [
   {
-    title: 'Prefabs de escena 2D',
+    title: 'Tanda 2: exteriores y planos nuevos',
     detail:
-      'Separar la composición de mostrador actual para elegir por toma entre comparativas antes y después, tipografía cinética o vistas de producto.',
-    status: 'En diseño',
+      'Nuevos prefabs street_walk (calle con parallax), warehouse_aisle, phone_macro, customer_line y two_shot_talk con cámara tracking_side y over_shoulder.',
+    status: 'Siguiente',
   },
   {
-    title: 'Animación viva de personajes',
+    title: 'Tanda 3: escenas de detalle y ritmo',
     detail:
-      'Agregar movimiento idle sutil, parpadeo periódico, entradas escalonadas de tarjetas y transiciones con corte o wipe al compás del SFX.',
-    status: 'Próximo',
+      'Prefabs store_front, backoffice_night, receipt_zoom, delivery_route y kinetic_minimal, más transiciones focus_rack y wipe_transition.',
+    status: 'Planeado',
   },
   {
     title: 'Escenas 3D con Three.js',
@@ -256,7 +258,10 @@ cd shortforge
 pip install -r requirements.txt
 playwright install chromium
 
-python build_short.py \\
-  --spec specs/minimarket.json \\
-  --audio locucion.mp3 \\
-  --check-only`;
+# Render con voz real
+python build_short.py --spec specs/minimarket.json \\
+  --audio locucion.mp3 --check-only
+
+# Demo de animaciones sin audio
+python build_short.py --spec specs/demo_anims.json \\
+  --silent --dur 20 --previews`;

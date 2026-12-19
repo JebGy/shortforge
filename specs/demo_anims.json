@@ -1,0 +1,82 @@
+{
+  "out_dir": "DemoAnims",
+  "filename": "demo-anims-rig.mp4",
+  "duration": 20.0,
+  "stage": {
+    "prefab": "studio",
+    "header": "RIG TANDA 1",
+    "header_bg": "#131318",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge"
+  },
+  "characters": {
+    "main": { "preset": "dueno" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "IDLE.",
+    "WALK_SIDE.",
+    "SHOCK_JUMP.",
+    "HEAD_HOLD.",
+    "SHRUG.",
+    "POINT_UP.",
+    "CHECK_PHONE.",
+    "CARRY_BOX.",
+    "PRESENT_OPEN.",
+    "fin"
+  ],
+  "tomas": [
+    {
+      "t_start": 0.0, "prefab": "studio", "wall": "warm", "main_face": "shock", "anim": "idle", "talk_demo": true,
+      "badge": { "ico": "🧍", "lbl": "IDLE", "tone": "ok" }, "cam_move": "static",
+      "cards": [{ "text": "IDLE: RESPIRA + PARPADEA + HABLA", "style": "dark_white", "delay": 0.1 }]
+    },
+    {
+      "t_start": 2.2, "wall": "warm", "main_face": "happy", "anim": "walk_side",
+      "badge": { "ico": "🚶", "lbl": "WALK", "tone": "ok" }, "cam_move": "static",
+      "cards": [{ "text": "WALK_SIDE: CAMINATA LATERAL", "style": "green_neon", "delay": 0.1 }]
+    },
+    {
+      "t_start": 4.6, "wall": "warm", "main_face": "shock", "anim": "shock_jump",
+      "badge": { "ico": "⚡", "lbl": "SHOCK", "tone": "bad" }, "cam_move": "static",
+      "cards": [{ "text": "SHOCK_JUMP: SALTO DE IMPACTO", "style": "red_alert", "delay": 0.1 }]
+    },
+    {
+      "t_start": 6.6, "wall": "cold", "red_pulse": true, "main_face": "stress", "anim": "head_hold",
+      "badge": { "ico": "😰", "lbl": "STRESS", "tone": "bad" }, "cam_move": "static",
+      "cards": [{ "text": "HEAD_HOLD: MANOS A LA CABEZA", "style": "red_solid", "delay": 0.1 }]
+    },
+    {
+      "t_start": 8.8, "wall": "cold", "main_face": "shock", "anim": "shrug",
+      "badge": { "ico": "🤷", "lbl": "SHRUG", "tone": "neutral" }, "cam_move": "static",
+      "cards": [{ "text": "SHRUG: ENCOGERSE DE HOMBROS", "style": "amber_dark", "delay": 0.1 }]
+    },
+    {
+      "t_start": 10.8, "wall": "warm", "main_face": "happy", "anim": "point_up",
+      "badge": { "ico": "☝️", "lbl": "POINT", "tone": "ok" }, "cam_move": "static",
+      "cards": [{ "text": "POINT_UP: SENALAR TARJETAS", "style": "neon_solid", "delay": 0.1 }]
+    },
+    {
+      "t_start": 12.8, "wall": "warm", "main_face": "shock", "anim": "check_phone",
+      "badge": { "ico": "📱", "lbl": "PHONE", "tone": "neutral" }, "cam_move": "static",
+      "cards": [{ "text": "CHECK_PHONE: REVISAR CELULAR", "style": "purple", "delay": 0.1 }]
+    },
+    {
+      "t_start": 14.8, "wall": "warm", "main_face": "happy", "anim": "carry_box",
+      "badge": { "ico": "📦", "lbl": "BOX", "tone": "ok" }, "cam_move": "static",
+      "cards": [{ "text": "CARRY_BOX: CARGAR CAJA", "style": "dark_gold", "delay": 0.1 }]
+    },
+    {
+      "t_start": 16.8, "wall": "warm", "main_face": "happy", "anim": "present_open", "advisor_in": true, "advisor_tab": "TANDA 1 OK ✓",
+      "badge": { "ico": "✓", "lbl": "LISTO", "tone": "ok" }, "cam_move": "static",
+      "cards": [{ "text": "PRESENT_OPEN + ASESOR SALUDANDO", "style": "green_check", "delay": 0.1 }]
+    }
+  ],
+  "cta": {
+    "start_word": "fin",
+    "keyword": "RIG OK",
+    "pill": "SHORTFORGE · TANDA 1",
+    "subtitle": "Extremidades + animaciones base sin audio",
+    "button": "Listo para Tanda 2 →"
+  }
+}

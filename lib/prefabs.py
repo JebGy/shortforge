@@ -2,7 +2,7 @@
 from . import characters as ch
 from . import props_scenes as ps
 
-PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen")
+PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio")
 
 INTENT_MAP = {
     "store": "counter",
@@ -23,6 +23,9 @@ INTENT_MAP = {
     "compare": "split_screen",
     "before_after": "split_screen",
     "split": "split_screen",
+    "studio": "studio",
+    "full_body": "studio",
+    "showcase": "studio",
 }
 
 
@@ -100,7 +103,7 @@ def render_call_live(stage, main_opts):
         '<clipPath id="cl-top-clip"><rect x="96" y="588" width="888" height="414" rx="22"/></clipPath>',
         '<rect x="96" y="588" width="888" height="414" rx="22" fill="#0a2e0e" stroke="#cdff2a" stroke-width="6"/>',
         '<g clip-path="url(#cl-top-clip)">',
-        ch.advisor_char(540, 775, group_id="cl-adv", tab_id="cl-adv-tab", scale=1.08, opacity=1),
+        ch.advisor_char(540, 775, group_id="cl-adv", tab_id="cl-adv-tab", scale=1.08, opacity=1, full_body=False),
         "</g>",
         '<rect x="116" y="606" width="268" height="46" rx="23" fill="#131318" stroke="#cdff2a" stroke-width="3"/>',
         '<circle cx="140" cy="629" r="8" fill="#27c93f"/>',
@@ -109,7 +112,7 @@ def render_call_live(stage, main_opts):
         '<clipPath id="cl-bot-clip"><rect x="96" y="1024" width="888" height="418" rx="22"/></clipPath>',
         '<rect x="96" y="1024" width="888" height="418" rx="22" fill="#fef3c7" stroke="#131313" stroke-width="6"/>',
         '<g clip-path="url(#cl-bot-clip)">',
-        ch.main_char(main_opts, 540, 1215, group_id="cl-char", face_prefix="clm", scale=1.04),
+        ch.main_char(main_opts, 540, 1215, group_id="cl-char", face_prefix="clm", scale=1.04, full_body=False),
         "</g>",
         '<rect x="116" y="1364" width="848" height="68" rx="16" fill="#131318" stroke="#cdff2a" stroke-width="4"/>',
         '<text id="cl-status" x="540" y="1408" font-family="JetBrains Mono" font-size="25" font-weight="800" fill="#cdff2a" text-anchor="middle">1. NEGOCIO ✓   2. MÓDULOS ✓   3. EN VIVO</text>',
@@ -181,8 +184,37 @@ def render_split_screen(stage, main_opts):
         '<clipPath id="sp-bot-clip"><rect x="690" y="1062" width="286" height="360" rx="20"/></clipPath>',
         '<rect x="690" y="1062" width="286" height="360" rx="20" fill="#fef3c7" stroke="#27c93f" stroke-width="5"/>',
         '<g clip-path="url(#sp-bot-clip)">',
-        ch.main_char(main_opts, 833, 1265, group_id="sp-char", face_prefix="spm", scale=0.92),
+        ch.main_char(main_opts, 833, 1265, group_id="sp-char", face_prefix="spm", scale=0.92, full_body=False),
         "</g>",
+        "</g>",
+    ])
+
+
+def render_studio(stage, main_opts, has_advisor):
+    mx = 420 if has_advisor else 540
+    return "\n".join([
+        '<g id="prefab-studio" class="prefab-group" style="display:none">',
+        # Piso limpio de estudio con marcas sutiles de perspectiva para mostrar caminata y sombra
+        '<rect x="-460" y="1210" width="2000" height="1030" fill="#e2e8f0" stroke="#131313" stroke-width="8"/>',
+        '<rect x="-460" y="1210" width="2000" height="22" fill="#cbd5e1"/>',
+        '<g id="studio-grid" stroke="#94a3b8" stroke-width="5" opacity="0.45">'
+        '<line x1="-200" y1="1275" x2="1280" y2="1275"/>'
+        '<line x1="-200" y1="1365" x2="1280" y2="1365"/>'
+        '<line x1="120" y1="1210" x2="-40" y2="1520"/>'
+        '<line x1="390" y1="1210" x2="310" y2="1520"/>'
+        '<line x1="690" y1="1210" x2="770" y2="1520"/>'
+        '<line x1="960" y1="1210" x2="1120" y2="1520"/>'
+        '</g>',
+        # Marca de piso movil para percibir avance al caminar
+        '<g id="studio-ticks" fill="#64748b" opacity="0.55">'
+        '<rect x="60" y="1296" width="84" height="12" rx="6"/>'
+        '<rect x="340" y="1296" width="84" height="12" rx="6"/>'
+        '<rect x="620" y="1296" width="84" height="12" rx="6"/>'
+        '<rect x="900" y="1296" width="84" height="12" rx="6"/>'
+        '<rect x="1180" y="1296" width="84" height="12" rx="6"/>'
+        '</g>',
+        ch.main_char(main_opts, mx, 855, group_id="st-char", face_prefix="stm", scale=1.08, full_body=True),
+        ch.advisor_char(815, 890, group_id="st-adv", tab_id="st-adv-tab", scale=1.0, opacity=0, full_body=True) if has_advisor else "",
         "</g>",
     ])
 
@@ -198,4 +230,6 @@ def render_prefab(name, stage, main_opts, main_x, has_advisor):
         return render_ui_focus(stage)
     if name == "split_screen":
         return render_split_screen(stage, main_opts)
+    if name == "studio":
+        return render_studio(stage, main_opts, has_advisor)
     return ""

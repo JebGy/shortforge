@@ -28,15 +28,15 @@ export function ProblemSection() {
             <div className="overflow-hidden rounded-2xl border border-border-light bg-[#141619] p-6 dark:border-border-dark">
               <div className="mx-auto max-w-[260px] overflow-hidden rounded-2xl border border-[#262b31]">
                 <img
-                  src="/assets/frame-cold.webp"
-                  alt="Mismo personaje en estado de tensión y fondo frío"
+                  src="/assets/rig-head-hold.webp"
+                  alt="Personaje articulado con manos en la cabeza en fondo frío"
                   className="aspect-[9/16] w-full object-cover"
                 />
               </div>
             </div>
             <figcaption className="mt-3 text-sm text-muted-light dark:text-muted-dark">
-              Un cambio de estado en JSON altera fondo, rostro, pantalla y
-              música al instante.
+              Una sola línea cambia fondo, emoción, pose corporal y música sin
+              volver a generar vectores.
             </figcaption>
           </motion.figure>
 
@@ -50,15 +50,15 @@ export function ProblemSection() {
             <div className="overflow-hidden rounded-2xl border border-border-light bg-subtle-light p-6 dark:border-border-dark dark:bg-subtle-dark">
               <div className="mx-auto max-w-[260px] overflow-hidden rounded-2xl border border-border-light dark:border-border-dark">
                 <img
-                  src="/assets/frame-warm.webp"
-                  alt="Mismo personaje acompañado del asesor en fondo cálido"
+                  src="/assets/rig-present.webp"
+                  alt="Mismo personaje articulado con brazos abiertos y asesor saludando"
                   className="aspect-[9/16] w-full object-cover"
                 />
               </div>
             </div>
             <figcaption className="mt-3 text-sm text-muted-light dark:text-muted-dark">
-              Los mismos vectores se reutilizan en lotes completos mediante
-              build_short.py --batch.
+              El rig incluye respiración, parpadeo, talk_lip y props en mano por
+              defecto en todos los presets.
             </figcaption>
           </motion.figure>
         </div>

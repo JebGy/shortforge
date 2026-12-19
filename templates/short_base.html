@@ -106,12 +106,178 @@ function fit(el, text, maxSize, maxW) {
   el.setAttribute('font-size', Math.max(12, Math.min(maxSize, Math.floor(maxW / (n * 0.62)))));
 }
 function setFace(face) {
-  ['m-', 'cdm-', 'clm-', 'spm-'].forEach(pre => {
+  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-'].forEach(pre => {
     ['shock', 'stress', 'happy'].forEach(k => {
       const e = $(pre + k);
       if (e) e.setAttribute('opacity', k === face ? '1' : '0');
     });
   });
+}
+function isBlink(t, phase) {
+  const period = 3.3, c = (t + phase) % period;
+  return c > period - 0.14;
+}
+function resolveAnim(T, face, t) {
+  const arr = T.anims || [[T.t0, 'auto']];
+  let cur = arr[0][1], tStart = arr[0][0];
+  for (let i = 0; i < arr.length; i++) {
+    if (t >= arr[i][0]) { cur = arr[i][1]; tStart = arr[i][0]; }
+  }
+  if (cur === 'auto') {
+    if (face === 'shock' && (t - tStart) < 0.75) cur = 'shock_jump';
+    else if (face === 'stress') cur = 'head_hold';
+    else if (T.advisor_in && face === 'happy') cur = 'present_open';
+    else cur = 'idle';
+  }
+  return { name: cur, q: Math.max(0, t - tStart) };
+}
+function setElRot(id, tx, ty, deg) {
+  const el = $(id);
+  if (el) el.setAttribute('transform', `translate(${tx},${ty}) rotate(${deg.toFixed(1)})`);
+}
+function animateMainRig(pre, anim, face, t, talking, isStudio) {
+  if (!$(pre + '-root')) return;
+  const a = anim.name, q = anim.q;
+  const breathe = Math.sin(t * 2.4);
+  const sway = Math.sin(t * 1.35) * 1.3;
+  let rootX = 0, rootY = 0, rootR = sway * 0.45;
+  let upperY = breathe * 3.0, upperSX = 1 + breathe * 0.008, upperSY = 1 - breathe * 0.009;
+  let headY = breathe * 1.5, headR = Math.sin(t * 1.1) * 1.8;
+  let aL = 10, fL = -14, aR = -10, fR = 14;
+  let lL = 0, sL = 0, lR = 0, sR = 0;
+  let showPhone = 0, showBox = 0;
+
+  if (a === 'walk_side') {
+    const w = t * 8.4;
+    lL = Math.sin(w) * 28; sL = Math.max(0, -Math.cos(w)) * 30;
+    lR = -Math.sin(w) * 28; sR = Math.max(0, Math.cos(w)) * 30;
+    aL = -Math.sin(w) * 28; fL = -24 + Math.sin(w) * 12;
+    aR = Math.sin(w) * 28; fR = 24 + Math.sin(w) * 12;
+    rootY = -Math.abs(Math.sin(w)) * 18;
+    rootR = 4.5 + Math.sin(w * 2) * 1.1;
+    headR = -2 + Math.sin(w) * 2.5;
+    upperY = Math.sin(w * 2) * 2;
+  } else if (a === 'head_hold') {
+    const tr = Math.sin(t * 22) * 2.2;
+    aL = 160 + tr; fL = 44;
+    aR = -160 - tr; fR = -44;
+    headR = Math.sin(t * 14) * 5.0;
+    headY = 6 + Math.abs(Math.sin(t * 7)) * 3;
+    upperY = 5;
+  } else if (a === 'shock_jump') {
+    const p = clamp(q / 0.46, 0, 1);
+    const hop = Math.sin(Math.PI * p);
+    rootY = -hop * 58;
+    const sq = p < 0.14 ? (1 - p / 0.14) : (p > 0.85 ? (p - 0.85) / 0.15 : 0);
+    upperSY = 1 - sq * 0.06 + hop * 0.04;
+    upperSX = 1 + sq * 0.05 - hop * 0.03;
+    const w = Math.sin(t * 18) * 6;
+    aL = 128 + w; fL = 22;
+    aR = -128 - w; fR = -22;
+    headY = -4 * hop;
+    lL = 12 * hop; sL = -16 * hop;
+    lR = -12 * hop; sR = 16 * hop;
+  } else if (a === 'point_up') {
+    const bob = Math.sin(t * 6.5) * 6;
+    aR = -132 + bob; fR = -28;
+    aL = 18; fL = -26;
+    headR = 6 + Math.sin(t * 3.2) * 2;
+    headY = -3;
+  } else if (a === 'check_phone') {
+    showPhone = 1;
+    aR = -14; fR = 98 + Math.sin(t * 5) * 2;
+    aL = 18; fL = -82;
+    headR = 6; headY = 9;
+    upperY = 3 + Math.sin(t * 2.2) * 2;
+  } else if (a === 'carry_box') {
+    showBox = 1;
+    const w = t * 5.2;
+    aL = 12; fL = -98;
+    aR = -12; fR = 98;
+    rootY = -Math.abs(Math.sin(w)) * 10;
+    rootR = Math.sin(w) * 2.2;
+    lL = Math.sin(w) * 16; sL = Math.max(0, -Math.cos(w)) * 16;
+    lR = -Math.sin(w) * 16; sR = Math.max(0, Math.cos(w)) * 16;
+    headY = 4 + Math.abs(Math.sin(w)) * 2;
+  } else if (a === 'present_open') {
+    const w = Math.sin(t * 3.6) * 5;
+    aL = 54 + w; fL = 46;
+    aR = -54 - w; fR = -46;
+    upperY = -3 + breathe * 3.5;
+    headR = Math.sin(t * 2.8) * 3;
+  } else if (a === 'shrug') {
+    const s = Math.sin(t * 4.5) * 4;
+    aL = 32; fL = 88 + s;
+    aR = -32; fR = -88 - s;
+    upperY = -12 + Math.sin(t * 3.8) * 2;
+    headR = 9; headY = 5;
+  } else {
+    // idle natural
+    aL = 10 + breathe * 2.8; fL = -14 - breathe * 2;
+    aR = -10 - breathe * 2.8; fR = 14 + breathe * 2;
+  }
+
+  // Entrada sutil al cambiar de pose dentro de un clip
+  const root = $(pre + '-root');
+  if (root) root.setAttribute('transform', `translate(${rootX.toFixed(1)},${rootY.toFixed(1)}) rotate(${rootR.toFixed(2)} 0 260)`);
+  const upper = $(pre + '-upper');
+  if (upper) upper.setAttribute('transform', `translate(0,${(260 + upperY).toFixed(1)}) scale(${upperSX.toFixed(4)},${upperSY.toFixed(4)}) translate(0,-260)`);
+  const head = $(pre + '-head');
+  if (head) head.setAttribute('transform', `translate(0,${headY.toFixed(1)}) rotate(${headR.toFixed(2)} 0 12)`);
+
+  setElRot(pre + '-arm-l', -110, 66, aL); setElRot(pre + '-fore-l', 0, 74, fL);
+  setElRot(pre + '-arm-r', 110, 66, aR); setElRot(pre + '-fore-r', 0, 74, fR);
+  setElRot(pre + '-leg-l', -52, 250, lL); setElRot(pre + '-shin-l', 0, 82, sL);
+  setElRot(pre + '-leg-r', 52, 250, lR); setElRot(pre + '-shin-r', 0, 82, sR);
+
+  const ph = $(pre + '-prop-phone'); if (ph) ph.setAttribute('opacity', String(showPhone));
+  const bx = $(pre + '-prop-box'); if (bx) bx.setAttribute('opacity', String(showBox));
+  const sh = $(pre + '-shadow');
+  if (sh) {
+    const sScale = clamp(1 - Math.abs(rootY) / 140, 0.58, 1);
+    sh.setAttribute('transform', `translate(0,434) scale(${sScale.toFixed(3)},${sScale.toFixed(3)}) translate(0,-434)`);
+  }
+
+  // Parpadeo deterministico (solo en cara shock; stress/happy ya tienen ojos cerrados)
+  const bl = $(pre + '-blink');
+  if (bl) bl.setAttribute('opacity', face === 'shock' && isBlink(t, 0.4) ? '1' : '0');
+
+  // talk_lip sincronizado a subtitulos activos (o talk_demo en previews sin audio)
+  const tk = $(pre + '-talk');
+  const mSh = $(pre + '-m-shock');
+  if (tk) {
+    if (talking) {
+      const open = 5 + 11 * Math.abs(Math.sin(t * 22));
+      tk.setAttribute('ry', open.toFixed(1));
+      tk.setAttribute('opacity', '1');
+      if (mSh) mSh.setAttribute('opacity', '0');
+    } else {
+      tk.setAttribute('opacity', '0');
+      if (mSh) mSh.setAttribute('opacity', '1');
+    }
+  }
+  if (isStudio && a === 'walk_side') {
+    const tkEl = $('studio-ticks');
+    if (tkEl) tkEl.setAttribute('transform', `translate(${(-((t * 210) % 280)).toFixed(1)},0)`);
+  } else if (isStudio) {
+    const tkEl = $('studio-ticks');
+    if (tkEl) tkEl.setAttribute('transform', 'translate(0,0)');
+  }
+}
+function animateAdvisorRig(pre, t, enterQ) {
+  if (!$(pre + '-root')) return;
+  const br = Math.sin(t * 2.2 + 0.9);
+  const waving = enterQ >= 0 && enterQ < 1.35;
+  const aR = waving ? -135 + Math.sin(t * 16) * 20 : -18 - br * 3;
+  const fR = waving ? -24 + Math.sin(t * 16) * 14 : 26;
+  const upper = $(pre + '-upper');
+  if (upper) upper.setAttribute('transform', `translate(0,${(260 + br * 2.6).toFixed(1)}) scale(${(1 + br * 0.006).toFixed(4)},${(1 - br * 0.007).toFixed(4)}) translate(0,-260)`);
+  const head = $(pre + '-head');
+  if (head) head.setAttribute('transform', `translate(0,${(br * 1.4).toFixed(1)}) rotate(${(Math.sin(t * 1.8) * 2.2).toFixed(2)} 0 12)`);
+  setElRot(pre + '-arm-l', -106, 66, 16); setElRot(pre + '-fore-l', 0, 74, -84);
+  setElRot(pre + '-arm-r', 106, 66, aR); setElRot(pre + '-fore-r', 0, 74, fR);
+  const bl = $(pre + '-blink');
+  if (bl) bl.setAttribute('opacity', isBlink(t, 1.9) ? '1' : '0');
 }
 function shotTarget(shot) {
   const mx = D.main_x || 430;
@@ -198,6 +364,42 @@ window.renderFrame = function (f, opts) {
     $('wall').setAttribute('fill', warm ? 'url(#wallWarm)' : 'url(#wallCold)');
     $('red-wash').setAttribute('opacity', T.red_pulse ? (0.16 + 0.12 * Math.sin(t * 14)).toFixed(3) : '0');
     let face = T.faces[0][1]; T.faces.forEach(p => { if (t >= p[0]) face = p[1]; }); setFace(face);
+    const activeSub = D.subs.find(c => t >= c.start && t <= c.end);
+    const isTalking = Boolean(T.talk_demo) || Boolean(activeSub && activeSub.words.some(w => t >= w.s && t <= w.e + 0.04));
+    const anim = resolveAnim(T, face, t);
+    const advEnterQ = t - D.advisor_enter;
+
+    if (pf === 'counter') {
+      animateMainRig('m', anim, face, t, isTalking, false);
+      if (D.has_advisor && T.advisor_in) animateAdvisorRig('adv', t, advEnterQ);
+    } else if (pf === 'chaos_desk') {
+      animateMainRig('cdm', anim, face, t, isTalking, false);
+    } else if (pf === 'call_live') {
+      animateMainRig('clm', anim, face, t, isTalking, false);
+      animateAdvisorRig('cladv', t, t - T.t0);
+    } else if (pf === 'split_screen') {
+      animateMainRig('spm', anim, face, t, isTalking, false);
+    } else if (pf === 'studio') {
+      const sch = $('st-char'), sadv = $('st-adv');
+      const hasAdvOn = Boolean(D.has_advisor && T.advisor_in);
+      if (sch && D.has_advisor) {
+        const sp = hasAdvOn ? clamp(advEnterQ / 0.45, 0, 1) : 0;
+        const cx = hasAdvOn ? lerp(540, 325, easeOutCubic(sp)) : 540;
+        sch.setAttribute('transform', `translate(${cx.toFixed(1)},855) scale(1.08)`);
+      }
+      animateMainRig('stm', anim, face, t, isTalking, true);
+      if (sadv) {
+        if (hasAdvOn) {
+          const p = clamp(advEnterQ / 0.55, 0, 1);
+          sadv.setAttribute('opacity', '1');
+          sadv.setAttribute('transform', `translate(${lerp(1240, 815, easeOutCubic(p)).toFixed(1)},890)`);
+          const tab = $('st-adv-tab'); if (tab) tab.textContent = T.advisor_tab || 'APEX BALANCE ✓';
+          animateAdvisorRig('stadv', t, advEnterQ);
+        } else {
+          sadv.setAttribute('opacity', '0');
+        }
+      }
+    }
 
     // widget derecho
     const rw = D.stage.right_widget;

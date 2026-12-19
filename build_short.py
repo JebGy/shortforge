@@ -18,27 +18,37 @@ except Exception:
 from lib import audio_pipeline as ap, timeline as tl, scene_builder as sb, validator_render as vr  # noqa: E402
 
 
-def build(spec_path, audio_arg=None, check_only=False, force=False, keep_frames=False, previews=False):
+def build(spec_path, audio_arg=None, check_only=False, force=False, keep_frames=False, previews=False, silent=False, dur_arg=None):
     spec = json.load(open(spec_path, encoding="utf-8"))
-    audio = audio_arg or spec.get("audio")
-    if not audio:
-        raise SystemExit("ERROR: falta --audio o spec['audio']")
-    audio = audio if os.path.isabs(audio) else os.path.abspath(audio)
-    if not os.path.exists(audio):
-        raise SystemExit(f"ERROR: audio no existe: {audio}")
     out_dir = os.path.join(ROOT, spec["out_dir"]); work = os.path.join(out_dir, "_engine")
     os.makedirs(work, exist_ok=True)
     stem = os.path.splitext(spec.get("filename", "video.mp4"))[0]
     out_mp4 = os.path.join(out_dir, spec.get("filename", "video.mp4"))
-    dur = ap.probe_duration(audio)
 
-    # 1) Whisper + alineacion con el guion canonico
-    words, model, cached, secs = ap.transcribe(audio, work, spec.get("whisper_model", "small"))
-    tokens = tl.tokenize(spec["canonical_script"])
-    matched, interp = tl.align(tokens, words, dur)
-    print(f"[1/5] WHISPER_OK ({model}, {'cache' if cached else f'{secs:.1f}s'}) -> {matched}/{len(tokens)} words matched (interpolated={interp})")
-    if matched < 0.6 * len(tokens):
-        print("  WARN: menos de 60% de coincidencia; revisa que canonical_script sea el texto realmente hablado")
+    if silent:
+        dur = float(dur_arg or spec.get("duration", 18.0))
+        tokens = tl.tokenize(spec["canonical_script"])
+        n = max(1, len(tokens))
+        span = dur / n
+        for i, tok in enumerate(tokens):
+            tok["s"] = round(i * span, 3)
+            tok["e"] = round((i + 1) * span, 3)
+        print(f"[1/5] SILENT_MODE (sin audio, dur={dur:.2f}s, {len(tokens)} tokens)")
+    else:
+        audio = audio_arg or spec.get("audio")
+        if not audio:
+            raise SystemExit("ERROR: falta --audio o spec['audio']")
+        audio = audio if os.path.isabs(audio) else os.path.abspath(audio)
+        if not os.path.exists(audio):
+            raise SystemExit(f"ERROR: audio no existe: {audio}")
+        dur = ap.probe_duration(audio)
+        # 1) Whisper + alineacion con el guion canonico
+        words, model, cached, secs = ap.transcribe(audio, work, spec.get("whisper_model", "small"))
+        tokens = tl.tokenize(spec["canonical_script"])
+        matched, interp = tl.align(tokens, words, dur)
+        print(f"[1/5] WHISPER_OK ({model}, {'cache' if cached else f'{secs:.1f}s'}) -> {matched}/{len(tokens)} words matched (interpolated={interp})")
+        if matched < 0.6 * len(tokens):
+            print("  WARN: menos de 60% de coincidencia; revisa que canonical_script sea el texto realmente hablado")
 
     # 2) timeline
     data, sfx, segs, geo, warns = tl.compile_timeline(spec, tokens, dur)
@@ -49,10 +59,14 @@ def build(spec_path, audio_arg=None, check_only=False, force=False, keep_frames=
         print("  WARN:", w)
 
     # 3) audio
-    m = ap.build_mix(audio, work, segs, sfx)
-    print(f"[3/5] AUDIO_OK (dur={m['dur']:.2f}s, peak={m['peak']:.2f}, clip={m['clip']}, max_silence={m['max_silence']:.2f}s)")
-    if m["clip"] > 0 or m["peak"] >= 0.99:
-        print("  WARN: audio al limite (peak/clip)")
+    if silent:
+        m = {"m4a": None}
+        print("[3/5] AUDIO_SKIP (modo silencioso)")
+    else:
+        m = ap.build_mix(audio, work, segs, sfx)
+        print(f"[3/5] AUDIO_OK (dur={m['dur']:.2f}s, peak={m['peak']:.2f}, clip={m['clip']}, max_silence={m['max_silence']:.2f}s)")
+        if m["clip"] > 0 or m["peak"] >= 0.99:
+            print("  WARN: audio al limite (peak/clip)")
 
     # 4) geometria
     issues = vr.check_geometry(html_path, geo, os.path.join(work, "preview") if previews else None)
@@ -87,13 +101,14 @@ def main():
     ap_.add_argument("--spec"); ap_.add_argument("--audio"); ap_.add_argument("--batch")
     ap_.add_argument("--check-only", action="store_true"); ap_.add_argument("--force", action="store_true")
     ap_.add_argument("--keep-frames", action="store_true"); ap_.add_argument("--previews", action="store_true")
+    ap_.add_argument("--silent", action="store_true"); ap_.add_argument("--dur", type=float)
     a = ap_.parse_args()
     if a.batch:
         rc = 0
         for sp in sorted(glob.glob(os.path.join(a.batch, "*.json"))):
             print(f"\n=== {os.path.basename(sp)} ===")
             try:
-                rc |= build(sp, None, a.check_only, a.force, a.keep_frames, a.previews)
+                rc |= build(sp, None, a.check_only, a.force, a.keep_frames, a.previews, a.silent, a.dur)
             except SystemExit as e:
                 print(e); rc |= 1
             except Exception as e:
@@ -101,7 +116,7 @@ def main():
         sys.exit(rc)
     if not a.spec:
         ap_.error("usa --spec o --batch")
-    sys.exit(build(a.spec, a.audio, a.check_only, a.force, a.keep_frames, a.previews))
+    sys.exit(build(a.spec, a.audio, a.check_only, a.force, a.keep_frames, a.previews, a.silent, a.dur))
 
 
 if __name__ == "__main__":
