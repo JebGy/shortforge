@@ -2,7 +2,7 @@
 from . import characters as ch
 from . import props_scenes as ps
 
-PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio")
+PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop")
 
 INTENT_MAP = {
     "store": "counter",
@@ -26,6 +26,10 @@ INTENT_MAP = {
     "studio": "studio",
     "full_body": "studio",
     "showcase": "studio",
+    "road": "road_stop",
+    "truck": "road_stop",
+    "police": "road_stop",
+    "route": "road_stop",
 }
 
 
@@ -219,6 +223,101 @@ def render_studio(stage, main_opts, has_advisor):
     ])
 
 
+def render_road_stop(stage, main_opts):
+    # Ventana de cabina con Lucho manejando (mini char sincronizado con setFace)
+    driver = ch.main_char(main_opts, 452, 992, group_id="rs-driver", face_prefix="rsm", scale=0.46, full_body=False)
+    wheel = (
+        '<circle cx="0" cy="0" r="46" fill="#0f172a" stroke="#131313" stroke-width="8"/>'
+        '<circle cx="0" cy="0" r="22" fill="#94a3b8" stroke="#131313" stroke-width="5"/>'
+        '<line x1="-20" y1="0" x2="20" y2="0" stroke="#131313" stroke-width="5"/>'
+        '<line x1="0" y1="-20" x2="0" y2="20" stroke="#131313" stroke-width="5"/>'
+    )
+    return "\n".join([
+        '<g id="prefab-road_stop" class="prefab-group" style="display:none">',
+        # Horizonte / cerros en parallax
+        '<g id="rs-hills" opacity="0.55">'
+        '<path d="M-400 1090 Q-180 880 80 1090 T560 1090 T1040 1090 T1520 1090 Z" fill="#0f766e" stroke="#131313" stroke-width="6"/>'
+        '<path d="M-240 1090 Q40 940 320 1090 T880 1090 T1440 1090 Z" fill="#115e59" stroke="#131313" stroke-width="5"/>'
+        '</g>',
+        # Carretera amplia
+        '<rect x="-460" y="1085" width="2000" height="12" fill="#f59e0b" stroke="#131313" stroke-width="4"/>',
+        '<rect x="-460" y="1097" width="2000" height="1140" fill="#1e293b" stroke="#131313" stroke-width="8"/>',
+        '<g id="rs-dashes" fill="#fef08a">'
+        '<rect x="-260" y="1225" width="140" height="18" rx="8"/><rect x="40" y="1225" width="140" height="18" rx="8"/>'
+        '<rect x="340" y="1225" width="140" height="18" rx="8"/><rect x="640" y="1225" width="140" height="18" rx="8"/>'
+        '<rect x="940" y="1225" width="140" height="18" rx="8"/><rect x="1240" y="1225" width="140" height="18" rx="8"/>'
+        '</g>',
+        # Furgon de reparto con cajas visibles
+        '<g id="rs-truck">',
+        '<ellipse cx="345" cy="1238" rx="245" ry="22" fill="#09090b" opacity="0.45"/>',
+        # Tolva con ventanilla abierta mostrando cajas de mercaderia
+        '<rect x="85" y="885" width="320" height="260" rx="24" fill="#f59e0b" stroke="#131313" stroke-width="9"/>',
+        '<rect x="108" y="908" width="274" height="162" rx="14" fill="#fef3c7" stroke="#131313" stroke-width="6"/>',
+        '<g id="rs-cargo">'
+        '<rect x="126" y="982" width="76" height="72" rx="8" fill="#d97706" stroke="#131313" stroke-width="5"/><line x1="126" y1="1004" x2="202" y2="1004" stroke="#131313" stroke-width="4"/>'
+        '<rect x="212" y="974" width="78" height="80" rx="8" fill="#b45309" stroke="#131313" stroke-width="5"/><line x1="212" y1="998" x2="290" y2="998" stroke="#131313" stroke-width="4"/>'
+        '<rect x="298" y="990" width="68" height="64" rx="8" fill="#d97706" stroke="#131313" stroke-width="5"/>'
+        '<rect x="164" y="920" width="74" height="62" rx="8" fill="#f59e0b" stroke="#131313" stroke-width="5"/>'
+        '</g>',
+        # Cartel lateral en tolva
+        '<rect x="116" y="1082" width="258" height="44" rx="10" fill="#131318" stroke="#cdff2a" stroke-width="4"/>',
+        '<text id="rs-truck-msg" x="245" y="1112" font-family="JetBrains Mono" font-size="20" font-weight="800" fill="#cdff2a" text-anchor="middle">MERCADERÍA</text>',
+        # Cabina delantera con ventana abierta
+        '<path d="M405 928 H522 Q575 928 598 1004 L608 1145 H405 Z" fill="#facc15" stroke="#131313" stroke-width="9" stroke-linejoin="round"/>',
+        '<clipPath id="rs-win-clip"><path d="M420 946 H518 Q556 946 572 1018 H420 Z"/></clipPath>',
+        '<path d="M420 946 H518 Q556 946 572 1018 H420 Z" fill="#bae6fd" stroke="#131313" stroke-width="6"/>',
+        '<g clip-path="url(#rs-win-clip)">', driver, '</g>',
+        '<rect x="425" y="1058" width="44" height="12" rx="6" fill="#131313"/>',
+        '<rect x="594" y="1074" width="22" height="32" rx="6" fill="#fef08a" stroke="#131313" stroke-width="5"/>',
+        # Llantas giratorias
+        f'<g id="rs-w1" transform="translate(185,1178)">{wheel}</g>',
+        f'<g id="rs-w2" transform="translate(515,1178)">{wheel}</g>',
+        '</g>',
+        # Policia / Control en ruta (derecha)
+        '<g id="rs-cop" transform="translate(835,965)" opacity="0">',
+        '<ellipse cx="0" cy="285" rx="88" ry="16" fill="#09090b" opacity="0.45"/>',
+        # Poste con circulina policial detras/al lado del control
+        '<rect x="82" y="-120" width="14" height="395" rx="6" fill="#475569" stroke="#131313" stroke-width="5"/>',
+        '<rect x="54" y="-146" width="70" height="34" rx="10" fill="#0f172a" stroke="#131313" stroke-width="5"/>',
+        '<circle id="rs-siren-r" cx="72" cy="-129" r="11" fill="#ef4444"/>',
+        '<circle id="rs-siren-b" cx="106" cy="-129" r="11" fill="#3b82f6"/>',
+        # Piernas policiales
+        '<rect x="-42" y="135" width="36" height="145" rx="14" fill="#1e3a8a" stroke="#131313" stroke-width="7"/>',
+        '<rect x="6" y="135" width="36" height="145" rx="14" fill="#1e3a8a" stroke="#131313" stroke-width="7"/>',
+        '<rect x="-48" y="264" width="44" height="22" rx="8" fill="#0f172a" stroke="#131313" stroke-width="5"/>',
+        '<rect x="4" y="264" width="44" height="22" rx="8" fill="#0f172a" stroke="#131313" stroke-width="5"/>',
+        # Torso uniforme + chaleco reflectivo neon
+        '<rect x="-64" y="-2" width="128" height="150" rx="28" fill="#1e3a8a" stroke="#131313" stroke-width="8"/>',
+        '<rect x="-52" y="14" width="104" height="118" rx="16" fill="#cdff2a" stroke="#131313" stroke-width="6"/>',
+        '<rect x="-52" y="64" width="104" height="16" fill="#0f172a" opacity="0.25"/>',
+        # Brazo izquierdo levantado con paleta ALTO / PASE
+        '<g id="rs-cop-arm" transform="translate(-62,22) rotate(42)">',
+        '<rect x="-18" y="-110" width="34" height="118" rx="16" fill="#1e3a8a" stroke="#131313" stroke-width="7"/>',
+        '<rect x="-4" y="-182" width="12" height="72" rx="4" fill="#475569" stroke="#131313" stroke-width="4"/>',
+        '<circle id="rs-sign-bg" cx="2" cy="-206" r="40" fill="#dc2626" stroke="#131313" stroke-width="6"/>',
+        '<text id="rs-sign-txt" x="2" y="-198" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#fefefe" text-anchor="middle">ALTO</text>',
+        '</g>',
+        # Brazo derecho en cintura
+        '<rect x="60" y="18" width="32" height="96" rx="16" fill="#1e3a8a" stroke="#131313" stroke-width="7"/>',
+        # Cabeza + gorra policial + lentes oscuros
+        '<circle cx="0" cy="-64" r="64" fill="#efb385" stroke="#131313" stroke-width="8"/>',
+        '<path d="M-64 -92 Q-64 -148 0 -148 Q64 -148 64 -92 Z" fill="#1e3a8a" stroke="#131313" stroke-width="7"/>',
+        '<rect x="-72" y="-96" width="144" height="18" rx="6" fill="#0f172a" stroke="#131313" stroke-width="5"/>',
+        '<circle cx="0" cy="-118" r="10" fill="#facc15" stroke="#131313" stroke-width="3"/>',
+        '<rect x="-42" y="-78" width="34" height="22" rx="6" fill="#0f172a" stroke="#131313" stroke-width="4"/>',
+        '<rect x="8" y="-78" width="34" height="22" rx="6" fill="#0f172a" stroke="#131313" stroke-width="4"/>',
+        '<line x1="-8" y1="-68" x2="8" y2="-68" stroke="#131313" stroke-width="4"/>',
+        '<path d="M-18 -34 H18" stroke="#131313" stroke-width="6" stroke-linecap="round"/>',
+        # Globo de dialogo sobre el policia
+        '<g id="rs-cop-bubble" transform="translate(-85,-340)">',
+        '<rect id="rs-bub-bg" x="-110" y="0" width="310" height="82" rx="22" fill="#450a0a" stroke="#ef4444" stroke-width="6"/>',
+        '<text id="rs-cop-txt" x="45" y="51" font-family="Space Grotesk" font-size="30" font-weight="700" fill="#fefefe" text-anchor="middle">🚨 ¿SU GUÍA?</text>',
+        '</g>',
+        '</g>',
+        "</g>",
+    ])
+
+
 def render_prefab(name, stage, main_opts, main_x, has_advisor):
     if name == "counter":
         return render_counter(stage, main_opts, main_x, has_advisor)
@@ -232,4 +331,6 @@ def render_prefab(name, stage, main_opts, main_x, has_advisor):
         return render_split_screen(stage, main_opts)
     if name == "studio":
         return render_studio(stage, main_opts, has_advisor)
+    if name == "road_stop":
+        return render_road_stop(stage, main_opts)
     return ""

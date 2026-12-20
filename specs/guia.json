@@ -1,0 +1,116 @@
+{
+  "out_dir": "BalanceGuia",
+  "filename": "balance-guia-engine.mp4",
+  "audio": "samples/guia.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "road_stop",
+    "header": "🚚 GUÍA EN RUTA",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge"
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#f59e0b", "apron": "#1e293b" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Basta un viaje sin guía de remisión para que te paren en ruta y pierdas la ganancia del mes.",
+    "Quédate y mira cómo despachar sin miedo a ningún operativo.",
+    "Lucho mandó su furgón lleno de cajas diciendo: tranquilo, es cerquita, nadie nos para.",
+    "Tres cuadras después lo paró el control: buenas, ¿su guía? Y el chofer solo sudó frío.",
+    "Por suerte llamó a los asesores de ApexCorp y pasó a Apex Balance Corporativo.",
+    "Ahora emite su guía electrónica ante SUNAT con chofer, placa y ruta antes que arranque el camión.",
+    "Síguenos para más, comenta GUIA y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "road_stop", "shot": "wide", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": [[0, "happy"], [2.4, "shock"]], "anim": "idle",
+      "badge": { "ico": "🚚", "lbl": "EN RUTA", "tone": "warn" },
+      "road": { "mode": "driving", "msg": "SIN GUÍA ❌" },
+      "cards": [
+        { "text": "🚚 UN VIAJE SIN GUÍA DE REMISIÓN", "style": "dark_gold", "delay": 0.1 },
+        { "text": "💸 PIERDES LA GANANCIA DEL MES", "style": "red_alert", "at_word": "pierdas" }
+      ],
+      "sfx": [{ "at_word": "pierdas", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "happy",
+      "anim": [[0, "walk_side"], [1.1, "point_up"]],
+      "badge": { "ico": "🛡️", "lbl": "SIN MIEDO", "tone": "ok" },
+      "cards": [
+        { "text": "🛡️ DESPACHA SIN MIEDO A OPERATIVOS", "style": "green_neon", "at_word": "despachar" }
+      ],
+      "sfx": [{ "at_word": "operativo", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 2, "prefab": "road_stop", "shot": "medium", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "happy", "anim": "idle",
+      "badge": { "ico": "📦", "lbl": "CONFIADO", "tone": "warn" },
+      "road": { "mode": "driving", "msg": "ES CERQUITA 😎" },
+      "cards": [
+        { "text": "📦 FURGÓN LLENO DE MERCADERÍA", "style": "amber_dark", "delay": 0.1 },
+        { "text": "😏 \"TRANQUILO, ES CERQUITA...\"", "style": "dark_white", "at_word": "cerquita" }
+      ],
+      "sfx": [{ "at_word": "cajas", "type": "pop" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "road_stop", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": [[0, "shock"], [1.9, "stress"]], "anim": "idle",
+      "badge": { "ico": "🚓", "lbl": "¡ALTO!", "tone": "bad" },
+      "road": { "mode": "stopped", "msg": "SIN GUÍA ❌", "cop_msg": "🚨 ¿SU GUÍA?" },
+      "cards": [
+        { "text": "🚓 CONTROL EN RUTA: \"¡ALTO!\"", "style": "red_solid", "delay": 0.1 },
+        { "text": "😰 \"¿SU GUÍA?\" → SUDÓ FRÍO", "style": "red_dark", "at_word": "frío" }
+      ],
+      "sfx": [{ "at_word": "paró", "type": "error_buzz" }, { "at_word": "frío", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy", "anim": "idle",
+      "badge": { "ico": "✅", "lbl": "CORP.", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "GUÍAS SUNAT ✓", "status": "1. FLOTA ✓   2. PLAN CORP. ✓   3. EN VIVO" },
+      "cards": [
+        { "text": "👋 ASESORES DE APEXCORP", "style": "neon_solid", "at_word": "asesores" },
+        { "text": "✓ APEX BALANCE CORPORATIVO", "style": "green_neon", "at_word": "corporativo" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "corporativo", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "intent": "ui", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "📄", "lbl": "SUNAT ✓", "tone": "ok" },
+      "ui": {
+        "badge": "PLAN CORPORATIVO",
+        "mods": "GUÍA SUNAT ✓  RUTA ✓",
+        "total": "GRE OK ✓",
+        "pay": "CHOFER + PLACA + RUTA",
+        "btn": "EMITIR GUÍA ✓",
+        "msg": "✓ GUÍA ELECTRÓNICA ANTE SUNAT",
+        "sub": "LISTA ANTES QUE ARRANQUE EL CAMIÓN"
+      },
+      "switches": [
+        { "label": "CHOFER Y PLACA", "on_at": 0.5 },
+        { "label": "GUÍA SUNAT ✓", "on_at": 2.0 }
+      ],
+      "cards": [
+        { "text": "📄 GUÍA SUNAT ANTES DE ARRANCAR ✓", "style": "ok_solid", "at_word": "arranque" }
+      ],
+      "sfx": [{ "at_word": "placa", "type": "chime_up", "step": 2 }, { "at_word": "camión", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "road_stop", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy", "anim": "idle",
+      "badge": { "ico": "✅", "lbl": "PASE", "tone": "ok" },
+      "road": { "mode": "pass", "msg": "GUÍA SUNAT ✓", "cop_msg": "✅ GUÍA OK · PASE" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "GUIA",
+    "pill": "ASESORES APEXCORP · PLAN CORPORATIVO",
+    "subtitle": "Guía de Remisión SUNAT · Chofer, placa y ruta · Demo 30 min"
+  }
+}

@@ -158,7 +158,7 @@ python build_short.py --spec specs/demo_anims.json --silent --dur 20 --previews
 
 | Campo | Valores / Estructura | Default | Descripción |
 | :--- | :--- | :--- | :--- |
-| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` \| `"studio"` | `"counter"` | Prefab base de escena (puede cambiar dinámicamente por toma). `studio` muestra cuerpo entero con piso en perspectiva. |
+| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` \| `"studio"` \| `"road_stop"` | `"counter"` | Prefab base de escena (puede cambiar dinámicamente por toma). `studio` muestra cuerpo entero; `road_stop` anima un furgón en ruta y control policial. |
 | `header` | `string` | `""` | Letrero superior izquierdo (si está vacío no se dibuja). |
 | `header_bg` | hex color | `"#1e293b"` | Color de fondo del letrero superior. |
 | `header_fg` | hex color | `"#cdff2a"` | Color del texto del letrero superior. |
@@ -220,13 +220,13 @@ Si no se especifican en una toma, **se heredan automáticamente de la toma anter
 
 | Campo | Valores / Estructura | Descripción |
 | :--- | :--- | :--- |
-| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` \| `"studio"` | Cambia el escenario activo de la toma (se hereda a las siguientes si no cambia). |
-| `intent` | `"store"` \| `"chaos"` \| `"call"` \| `"ui"` \| `"compare"` \| `"studio"` | Selector automático de prefab cuando no se indica `prefab` explícito. |
+| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` \| `"studio"` \| `"road_stop"` | Cambia el escenario activo de la toma (se hereda a las siguientes si no cambia). |
+| `intent` | `"store"` \| `"chaos"` \| `"call"` \| `"ui"` \| `"compare"` \| `"studio"` \| `"road"` | Selector automático de prefab cuando no se indica `prefab` explícito. |
 | `anim` *(alias `pose`)* | `"auto"` \| `"idle"` \| `"walk_side"` \| `"head_hold"` \| `"shock_jump"` \| `"point_up"` \| `"check_phone"` \| `"carry_box"` \| `"present_open"` \| `"shrug"` o `[[offset, "anim"], ...]` | Animación corporal del personaje principal (`"auto"` elige según `main_face` y `advisor_in`). |
 | `talk_demo` | `bool` | Activa `talk_lip` manualmente durante la toma (útil en previews `--silent`). |
 | `shot` | `"wide"` \| `"medium"` \| `"closeup_main"` \| `"closeup_advisor"` \| `"closeup_prop"` \| `"dutch_tense"` \| `"hero_ui"` | Encuadre/plano de cámara aplicado únicamente al mundo SVG (`#cam-stage`), manteniendo UI y subtítulos fijos. |
 | `cam_move` | `"auto"` \| `"static"` \| `"push_in"` \| `"pull_out"` \| `"whip_pan"` \| `"shake"` \| `"cut"` | Movimiento o transición de cámara durante la toma. |
-| `chaos` / `call` / `ui` / `split` | objetos de texto | Sobreescriben etiquetas de cada prefab (`chaos`: `{t1, t2}`; `call`: `{live, adv_tab, status}`; `ui`: `{badge, mods, total, pay, btn, msg, sub}`; `split`: `{top, top_sub, bot, bot_sub}`). |
+| `chaos` / `call` / `ui` / `split` / `road` | objetos de texto | Sobreescriben etiquetas/estado de cada prefab (`chaos`: `{t1, t2}`; `call`: `{live, adv_tab, status}`; `ui`: `{badge, mods, total, pay, btn, msg, sub}`; `split`: `{top, top_sub, bot, bot_sub}`; `road`: `{mode: "driving|stopped|pass", msg, cop_msg}`). |
 | `red_pulse` | `bool` | Activa un pulso rojo de alerta sobre el fondo durante la toma. |
 | `desk_tone` | `"ok"` \| `"bad"` \| `"neutral"` | Color de texto/pantalla en `desk_left` (por defecto `"bad"` si `mood == "tense"`, si no `"ok"`). |
 | `timer` | `{ "delay": 0, "over": 1.5, "to": 3.0 }` | Configura el conteo progresivo de `right_widget: "timer"`. |

@@ -1,0 +1,112 @@
+{
+  "out_dir": "BalanceTurno",
+  "filename": "balance-turno-engine.mp4",
+  "audio": "samples/turno.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "studio",
+    "header": "🕒 CAMBIO DE TURNO",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "clock"
+  },
+  "characters": {
+    "main": { "preset": "duena", "shirt": "#be123c", "pants": "#1e293b" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "¿Cuál es la diferencia entre pelear por descuadres de turno y cuadrar en 2 minutos?",
+    "Quédate y mira cómo evitar culpas cruzadas en tu caja.",
+    "En la tienda de Sofía, el turno tarde abrió sobre el mismo cajón y al cierre faltaban 60 soles.",
+    "Uno culpaba al otro y nadie sabía en qué turno desapareció la plata.",
+    "Por suerte llamó a los asesores de ApexCorp y pasó a Apex Balance.",
+    "Ahora el cajero de la mañana cierra su turno con su nombre y monto exacto antes que abra la tarde.",
+    "Síguenos para más, comenta TURNO y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "split_screen", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "clean", "wall": "warm", "main_face": "shock",
+      "split": {
+        "top": "PELEA EN CAMBIO DE TURNO ❌",
+        "top_sub": "¿QUIÉN DESCUADRÓ LA CAJA?",
+        "bot": "CUADRE EN 2 MINUTOS ✓",
+        "bot_sub": "CADA CAJERO SU PROPIO TURNO"
+      },
+      "cards": [
+        { "text": "⚖️ DOS FORMAS DE CAMBIAR TURNO", "style": "dark_gold", "delay": 0.1 }
+      ],
+      "sfx": [{ "at_word": "pelear", "type": "pop" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "happy",
+      "anim": [[0, "walk_side"], [1.2, "point_up"]],
+      "cards": [
+        { "text": "🤝 CERO CULPAS CRUZADAS EN CAJA", "style": "green_neon", "at_word": "culpas" }
+      ],
+      "sfx": [{ "at_word": "culpas", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 2, "prefab": "studio", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "main_face": [[0, "stress"], [2.6, "shock"]],
+      "anim": [[0, "check_phone"], [2.6, "shock_jump"]],
+      "cards": [
+        { "text": "🔄 MISMO CAJÓN SIN CERRAR", "style": "amber_dark", "delay": 0.1 },
+        { "text": "💸 AL CIERRE FALTAN S/ 60 ❌", "style": "red_solid", "at_word": "faltaban" }
+      ],
+      "sfx": [{ "at_word": "60", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "studio", "shot": "medium", "cam_move": "shake",
+      "red_pulse": true, "main_face": "stress",
+      "anim": [[0, "shrug"], [1.5, "head_hold"]],
+      "cards": [
+        { "text": "👉 UNO CULPABA AL OTRO", "style": "red_dark", "delay": 0.1 },
+        { "text": "❓ ¿EN QUÉ TURNO FALTÓ LA PLATA?", "style": "red_alert", "at_word": "desapareció" }
+      ],
+      "sfx": [{ "at_word": "plata", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "TURNOS CAJA ✓", "status": "1. MAÑANA ✓   2. TARDE ✓   3. EN VIVO" },
+      "cards": [
+        { "text": "👋 ASESORES DE APEXCORP", "style": "neon_solid", "at_word": "asesores" },
+        { "text": "✓ PASÓ A APEX BALANCE", "style": "green_neon", "at_word": "balance" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "balance", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "intent": "ui", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "ui": {
+        "badge": "1 TURNO A LA VEZ ✓",
+        "mods": "MAÑANA ✓   TARDE ✓",
+        "total": "CUADRE OK",
+        "pay": "NOMBRE + HORA EXACTA ✓",
+        "btn": "CERRAR TURNO ✓",
+        "msg": "✓ CIERRA UNO ANTES QUE ABRA EL OTRO",
+        "sub": "CADA CAJERO SU MONTO Y NOMBRE"
+      },
+      "switches": [
+        { "label": "CIERRA MAÑANA", "on_at": 0.5 },
+        { "label": "ABRE TARDE ✓", "on_at": 2.2 }
+      ],
+      "cards": [
+        { "text": "🧾 CIERRE EXACTO ANTES DEL SIGUIENTE ✓", "style": "ok_solid", "at_word": "nombre" }
+      ],
+      "sfx": [{ "at_word": "monto", "type": "chime_up", "step": 2 }, { "at_word": "tarde", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "main_face": "happy", "anim": "present_open", "advisor_in": true, "advisor_tab": "TURNOS OK ✓",
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "TURNO",
+    "pill": "ASESORES APEXCORP · TURNOS DE CAJA",
+    "subtitle": "Cierre con nombre y hora · Cero culpas cruzadas · Demo 30 min"
+  }
+}

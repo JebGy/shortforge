@@ -106,7 +106,7 @@ function fit(el, text, maxSize, maxW) {
   el.setAttribute('font-size', Math.max(12, Math.min(maxSize, Math.floor(maxW / (n * 0.62)))));
 }
 function setFace(face) {
-  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-'].forEach(pre => {
+  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-'].forEach(pre => {
     ['shock', 'stress', 'happy'].forEach(k => {
       const e = $(pre + k);
       if (e) e.setAttribute('opacity', k === face ? '1' : '0');
@@ -319,6 +319,48 @@ function updatePrefabState(pf, T, t) {
     if (sp.top_sub && $('sp-top-sub')) $('sp-top-sub').textContent = sp.top_sub;
     if (sp.bot && $('sp-bot-txt')) $('sp-bot-txt').textContent = sp.bot;
     if (sp.bot_sub && $('sp-bot-sub')) $('sp-bot-sub').textContent = sp.bot_sub;
+  } else if (pf === 'road_stop') {
+    const rd = pd.road || {};
+    const mode = rd.mode || 'driving';
+    const q = t - T.t0;
+    const rolling = mode !== 'stopped';
+    const speed = mode === 'pass' ? 320 : 420;
+    const dashX = rolling ? -((t * speed) % 300) : 0;
+    const hillX = rolling ? -((t * 45) % 480) : 0;
+    if ($('rs-dashes')) $('rs-dashes').setAttribute('transform', `translate(${dashX.toFixed(1)},0)`);
+    if ($('rs-hills')) $('rs-hills').setAttribute('transform', `translate(${hillX.toFixed(1)},0)`);
+    const bounceY = rolling ? Math.sin(t * 24) * 4.5 : (q < 0.25 ? Math.sin(q * 26) * 5 * (1 - q / 0.25) : 0);
+    const tilt = (!rolling && q < 0.3) ? Math.sin(q * 20) * 1.8 * (1 - q / 0.3) : 0;
+    const truckX = mode === 'pass' ? lerp(0, 75, clamp(q / 1.4, 0, 1)) : 0;
+    if ($('rs-truck')) $('rs-truck').setAttribute('transform', `translate(${truckX.toFixed(1)},${bounceY.toFixed(1)}) rotate(${tilt.toFixed(2)} 350 1160)`);
+    if ($('rs-cargo')) $('rs-cargo').setAttribute('transform', `translate(0,${(rolling ? Math.sin(t * 24 + 0.8) * 3 : 0).toFixed(1)})`);
+    const wRot = rolling ? (t * 460) % 360 : 0;
+    if ($('rs-w1')) $('rs-w1').setAttribute('transform', `translate(185,1178) rotate(${wRot.toFixed(1)})`);
+    if ($('rs-w2')) $('rs-w2').setAttribute('transform', `translate(515,1178) rotate(${wRot.toFixed(1)})`);
+    if ($('rs-truck-msg') && rd.msg) $('rs-truck-msg').textContent = rd.msg;
+    const cop = $('rs-cop');
+    if (cop) {
+      if (mode === 'driving') {
+        cop.setAttribute('opacity', '0');
+      } else {
+        const cx = mode === 'stopped' ? lerp(1180, 835, easeOutCubic(clamp(q / 0.45, 0, 1))) : 860;
+        cop.setAttribute('opacity', '1');
+        cop.setAttribute('transform', `translate(${cx.toFixed(1)},965)`);
+        const isPass = mode === 'pass';
+        const armDeg = isPass ? -36 : -14 + Math.sin(t * 10) * 4;
+        if ($('rs-cop-arm')) $('rs-cop-arm').setAttribute('transform', `translate(-62,22) rotate(${armDeg.toFixed(1)})`);
+        if ($('rs-sign-bg')) $('rs-sign-bg').setAttribute('fill', isPass ? '#16a34a' : '#dc2626');
+        if ($('rs-sign-txt')) $('rs-sign-txt').textContent = isPass ? 'PASE' : 'ALTO';
+        const blink = Math.sin(t * 18) > 0;
+        if ($('rs-siren-r')) $('rs-siren-r').setAttribute('opacity', isPass ? '0.2' : (blink ? '1' : '0.2'));
+        if ($('rs-siren-b')) $('rs-siren-b').setAttribute('opacity', isPass ? '0.2' : (blink ? '0.2' : '1'));
+        if ($('rs-bub-bg')) {
+          $('rs-bub-bg').setAttribute('fill', isPass ? '#0a2e0e' : '#450a0a');
+          $('rs-bub-bg').setAttribute('stroke', isPass ? '#cdff2a' : '#ef4444');
+        }
+        if ($('rs-cop-txt')) $('rs-cop-txt').textContent = rd.cop_msg || (isPass ? '✅ GUÍA OK · PASE' : '🚨 ¿SU GUÍA?');
+      }
+    }
   }
 }
 function setBranches(mode) {
@@ -379,6 +421,8 @@ window.renderFrame = function (f, opts) {
       animateAdvisorRig('cladv', t, t - T.t0);
     } else if (pf === 'split_screen') {
       animateMainRig('spm', anim, face, t, isTalking, false);
+    } else if (pf === 'road_stop') {
+      animateMainRig('rsm', anim, face, t, isTalking, false);
     } else if (pf === 'studio') {
       const sch = $('st-char'), sadv = $('st-adv');
       const hasAdvOn = Boolean(D.has_advisor && T.advisor_in);
