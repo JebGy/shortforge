@@ -106,7 +106,7 @@ function fit(el, text, maxSize, maxW) {
   el.setAttribute('font-size', Math.max(12, Math.min(maxSize, Math.floor(maxW / (n * 0.62)))));
 }
 function setFace(face) {
-  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-'].forEach(pre => {
+  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-'].forEach(pre => {
     ['shock', 'stress', 'happy'].forEach(k => {
       const e = $(pre + k);
       if (e) e.setAttribute('opacity', k === face ? '1' : '0');
@@ -361,6 +361,28 @@ function updatePrefabState(pf, T, t) {
         if ($('rs-cop-txt')) $('rs-cop-txt').textContent = rd.cop_msg || (isPass ? '✅ GUÍA OK · PASE' : '🚨 ¿SU GUÍA?');
       }
     }
+  } else if (pf === 'workshop_crane') {
+    const ws = pd.workshop || {};
+    const mode = ws.mode || 'broken';
+    const fixed = mode === 'fixed';
+    if ($('wc-smoke')) {
+      const sy = Math.sin(t * 9) * 8;
+      $('wc-smoke').setAttribute('opacity', fixed ? '0' : (0.65 + 0.25 * Math.sin(t * 6)).toFixed(2));
+      $('wc-smoke').setAttribute('transform', `translate(${(Math.sin(t * 4) * 5).toFixed(1)},${sy.toFixed(1)})`);
+    }
+    if ($('wc-hood')) $('wc-hood').setAttribute('transform', fixed ? 'rotate(0 412 1032)' : 'rotate(46 412 1032)');
+    if ($('wc-hook')) $('wc-hook').setAttribute('transform', `translate(144,-234) rotate(${(fixed ? Math.sin(t * 2.5) * 4 : Math.sin(t * 8) * 1.5).toFixed(2)} 0 0)`);
+    if ($('wc-wrench')) {
+      const wr = 52 + Math.sin(t * 14) * 20;
+      $('wc-wrench').setAttribute('opacity', mode === 'repair' ? '1' : '0');
+      $('wc-wrench').setAttribute('transform', `translate(335,1012) rotate(${wr.toFixed(1)})`);
+    }
+    if ($('wc-crane-txt') && ws.tag) $('wc-crane-txt').textContent = ws.tag;
+    if ($('wc-pill-bg')) {
+      $('wc-pill-bg').setAttribute('fill', fixed ? '#0a2e0e' : '#450a0a');
+      $('wc-pill-bg').setAttribute('stroke', fixed ? '#cdff2a' : '#ef4444');
+    }
+    if ($('wc-pill-txt')) $('wc-pill-txt').textContent = ws.pill || (fixed ? '✅ GRÚA OPERATIVA' : '🚨 GRÚA VARADA');
   }
 }
 function setBranches(mode) {
@@ -423,6 +445,8 @@ window.renderFrame = function (f, opts) {
       animateMainRig('spm', anim, face, t, isTalking, false);
     } else if (pf === 'road_stop') {
       animateMainRig('rsm', anim, face, t, isTalking, false);
+    } else if (pf === 'workshop_crane') {
+      animateMainRig('wcm', anim, face, t, isTalking, false);
     } else if (pf === 'studio') {
       const sch = $('st-char'), sadv = $('st-adv');
       const hasAdvOn = Boolean(D.has_advisor && T.advisor_in);

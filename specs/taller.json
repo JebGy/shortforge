@@ -1,0 +1,116 @@
+{
+  "out_dir": "BalanceTaller",
+  "filename": "balance-taller-engine.mp4",
+  "audio": "samples/taller.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "workshop_crane",
+    "header": "🏗️ TALLER Y FLOTA",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge"
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#1d4ed8", "apron": "#1e3a8a", "cap": "#facc15" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "¿Sabías que un camión grúa parado en obra te cuesta el doble cuando no llevas cuentas?",
+    "Quédate y mira cómo controlar cada hora, repuesto y taller sin papeles perdidos.",
+    "El camión grúa de Jorge se plantó en plena obra y entró urgente al taller.",
+    "Entre repuestos del almacén, facturas de taller externo y horas paradas, gastaron miles sin saber cuánto costó la máquina.",
+    "Por suerte llamó a los asesores de ApexCorp y pasó a Apex Balance.",
+    "Ahora controla horómetro, órdenes de trabajo, repuestos y talleres externos para saber el costo real por máquina.",
+    "Síguenos para más, comenta TALLER y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "workshop_crane", "shot": "wide", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": [[0, "shock"], [2.2, "stress"]], "anim": "idle",
+      "badge": { "ico": "🏗️", "lbl": "GRÚA #04", "tone": "warn" },
+      "workshop": { "mode": "broken", "tag": "GRÚA #04", "pill": "🚨 GRÚA VARADA" },
+      "cards": [
+        { "text": "🏗️ CAMIÓN GRÚA PARADO EN OBRA", "style": "dark_gold", "delay": 0.1 },
+        { "text": "💸 CUESTA EL DOBLE SIN CUENTAS", "style": "red_alert", "at_word": "doble" }
+      ],
+      "sfx": [{ "at_word": "doble", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "happy",
+      "anim": [[0, "walk_side"], [1.0, "point_up"]],
+      "badge": { "ico": "📋", "lbl": "CONTROL", "tone": "ok" },
+      "cards": [
+        { "text": "📋 HORAS, REPUESTOS Y TALLER AL DÍA", "style": "green_neon", "at_word": "controlar" }
+      ],
+      "sfx": [{ "at_word": "perdidos", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 2, "prefab": "workshop_crane", "shot": "medium", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "stress", "anim": "idle",
+      "badge": { "ico": "🔧", "lbl": "TALLER", "tone": "warn" },
+      "workshop": { "mode": "repair", "tag": "EN TALLER", "pill": "🔧 EN REPARACIÓN" },
+      "cards": [
+        { "text": "🚧 PLANTADA EN PLENA OBRA", "style": "amber_dark", "delay": 0.1 },
+        { "text": "🔧 ENTRÓ URGENTE AL TALLER", "style": "dark_white", "at_word": "taller" }
+      ],
+      "sfx": [{ "at_word": "taller", "type": "pop" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "workshop_crane", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress", "anim": "head_hold",
+      "badge": { "ico": "💸", "lbl": "COSTO ?", "tone": "bad" },
+      "workshop": { "mode": "broken", "tag": "COSTO ???", "pill": "💸 GASTO SIN CONTROL" },
+      "cards": [
+        { "text": "🔩 REPUESTOS + TALLERES EXTERNOS", "style": "red_dark", "delay": 0.1 },
+        { "text": "❓ SIN SABER CUÁNTO COSTÓ", "style": "red_solid", "at_word": "máquina" }
+      ],
+      "sfx": [{ "at_word": "miles", "type": "error_buzz" }, { "at_word": "máquina", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✅", "lbl": "ACTIVO", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "FLOTA Y OT ✓", "status": "1. EQUIPOS ✓   2. OTs ✓   3. EN VIVO" },
+      "cards": [
+        { "text": "👋 ASESORES DE APEXCORP", "style": "neon_solid", "at_word": "asesores" },
+        { "text": "✓ PASÓ A APEX BALANCE", "style": "green_neon", "at_word": "balance" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "balance", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "intent": "ui", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "⚙️", "lbl": "OT OK ✓", "tone": "ok" },
+      "ui": {
+        "badge": "MANTENIMIENTO ✓",
+        "mods": "HORÓM. ✓  OT ✓  COSTOS",
+        "total": "GRÚA #04",
+        "pay": "REPUESTOS + TALLERES ✓",
+        "btn": "CERRAR OT ✓",
+        "msg": "✓ COSTO REAL POR CADA MÁQUINA",
+        "sub": "HORÓMETRO · ÓRDENES · ALMACÉN"
+      },
+      "switches": [
+        { "label": "HORÓMETRO Y OT", "on_at": 0.5 },
+        { "label": "COSTO REAL ✓", "on_at": 2.2 }
+      ],
+      "cards": [
+        { "text": "⚙️ REPUESTOS + TALLERES POR MÁQUINA ✓", "style": "ok_solid", "at_word": "máquina" }
+      ],
+      "sfx": [{ "at_word": "repuestos", "type": "chime_up", "step": 2 }, { "at_word": "máquina", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "workshop_crane", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy", "anim": "present_open",
+      "badge": { "ico": "✅", "lbl": "LISTA", "tone": "ok" },
+      "workshop": { "mode": "fixed", "tag": "OT OK ✓", "pill": "✅ GRÚA OPERATIVA" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "TALLER",
+    "pill": "ASESORES APEXCORP · FLOTA Y TALLER",
+    "subtitle": "Horómetro · Órdenes de trabajo · Costo real por máquina"
+  }
+}

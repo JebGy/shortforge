@@ -2,7 +2,7 @@
 from . import characters as ch
 from . import props_scenes as ps
 
-PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop")
+PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane")
 
 INTENT_MAP = {
     "store": "counter",
@@ -30,6 +30,10 @@ INTENT_MAP = {
     "truck": "road_stop",
     "police": "road_stop",
     "route": "road_stop",
+    "workshop": "workshop_crane",
+    "crane": "workshop_crane",
+    "mechanic": "workshop_crane",
+    "taller": "workshop_crane",
 }
 
 
@@ -318,6 +322,83 @@ def render_road_stop(stage, main_opts):
     ])
 
 
+def render_workshop_crane(stage, main_opts):
+    mech_opts = dict(main_opts)
+    mech_opts.setdefault("preset", "dueno")
+    mech_opts.setdefault("shirt", "#1d4ed8")
+    mech_opts.setdefault("apron", "#1e3a8a")
+    mech_opts.setdefault("cap", "#facc15")
+    mech = ch.main_char(mech_opts, 248, 860, group_id="wc-mech", face_prefix="wcm", scale=0.86, full_body=True)
+    wheel = (
+        '<circle cx="0" cy="0" r="46" fill="#0f172a" stroke="#131313" stroke-width="8"/>'
+        '<circle cx="0" cy="0" r="22" fill="#94a3b8" stroke="#131313" stroke-width="5"/>'
+        '<circle cx="0" cy="0" r="7" fill="#131313"/>'
+    )
+    return "\n".join([
+        '<g id="prefab-workshop_crane" class="prefab-group" style="display:none">',
+        # Tablero de herramientas en pared del taller
+        '<g transform="translate(72,620)"><rect width="190" height="170" rx="16" fill="#334155" stroke="#131313" stroke-width="7"/>'
+        '<rect x="14" y="14" width="162" height="142" rx="10" fill="#1e293b"/>'
+        '<rect x="34" y="34" width="16" height="96" rx="6" fill="#cbd5e1" stroke="#131313" stroke-width="4"/>'
+        '<circle cx="42" cy="36" r="14" fill="#cbd5e1" stroke="#131313" stroke-width="4"/>'
+        '<rect x="84" y="38" width="14" height="88" rx="4" fill="#f59e0b" stroke="#131313" stroke-width="4"/>'
+        '<rect x="87" y="96" width="8" height="36" fill="#94a3b8"/>'
+        '<rect x="128" y="36" width="26" height="62" rx="6" fill="#ef4444" stroke="#131313" stroke-width="4"/>'
+        '<rect x="128" y="106" width="26" height="24" rx="5" fill="#cdff2a" stroke="#131313" stroke-width="4"/></g>',
+        # Piso de concreto + franja de seguridad de taller
+        '<rect x="-460" y="1192" width="2000" height="22" fill="#facc15" stroke="#131313" stroke-width="6"/>',
+        '<rect x="-460" y="1214" width="2000" height="1040" fill="#334155" stroke="#131313" stroke-width="8"/>',
+        # Camion Grua (centro-derecha)
+        '<g id="wc-crane">',
+        '<ellipse cx="705" cy="1238" rx="285" ry="22" fill="#09090b" opacity="0.40"/>',
+        # Brazo articulado de grua hidraulica + gancho
+        '<g id="wc-boom" transform="translate(650,965)">'
+        '<rect x="-32" y="-26" width="64" height="68" rx="10" fill="#dc2626" stroke="#131313" stroke-width="7"/>'
+        '<g transform="rotate(-32)">'
+        '<rect x="-20" y="-275" width="44" height="285" rx="14" fill="#f59e0b" stroke="#131313" stroke-width="8"/>'
+        '<line x1="0" y1="-245" x2="0" y2="-35" stroke="#fef08a" stroke-width="6" stroke-dasharray="18 14"/>'
+        '</g>'
+        '<g id="wc-hook" transform="translate(144,-234)">'
+        '<line x1="0" y1="0" x2="0" y2="105" stroke="#131313" stroke-width="7"/>'
+        '<rect x="-22" y="98" width="44" height="30" rx="8" fill="#facc15" stroke="#131313" stroke-width="5"/>'
+        '<path d="M-4 128 Q-18 156 8 162 Q24 162 20 146" fill="none" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>'
+        '</g></g>',
+        # Plataforma y chasis pesado
+        '<rect x="520" y="995" width="445" height="120" rx="18" fill="#ea580c" stroke="#131313" stroke-width="9"/>',
+        '<rect x="546" y="1020" width="230" height="58" rx="10" fill="#131318" stroke="#cdff2a" stroke-width="4"/>',
+        '<text id="wc-crane-txt" x="661" y="1057" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">GRÚA #04</text>',
+        # Cabina delantera izquierda con trompa de motor y capo abierto
+        '<path d="M362 1032 H404 L434 925 H535 V1115 H362 Z" fill="#facc15" stroke="#131313" stroke-width="9" stroke-linejoin="round"/>',
+        '<polygon points="442,944 518,944 518,1008 424,1008" fill="#bae6fd" stroke="#131313" stroke-width="5"/>',
+        '<rect x="354" y="1064" width="20" height="30" rx="5" fill="#fef08a" stroke="#131313" stroke-width="4"/>',
+        # Capo delantero sobre la trompa (hinge derecho en 408,1032)
+        '<path id="wc-hood" d="M360 1032 L412 1032" stroke="#131313" stroke-width="11" stroke-linecap="round"/>',
+        # Humo de averia saliendo de la trompa/motor
+        '<g id="wc-smoke" opacity="1">'
+        '<circle cx="375" cy="988" r="22" fill="#94a3b8" stroke="#475569" stroke-width="4" opacity="0.75"/>'
+        '<circle cx="395" cy="946" r="28" fill="#cbd5e1" stroke="#475569" stroke-width="4" opacity="0.7"/>'
+        '<circle cx="372" cy="900" r="20" fill="#e2e8f0" stroke="#475569" stroke-width="4" opacity="0.6"/>'
+        '</g>',
+        # 3 Llantas de camion
+        f'<g transform="translate(470,1148)">{wheel}</g>',
+        f'<g transform="translate(765,1148)">{wheel}</g>',
+        f'<g transform="translate(888,1148)">{wheel}</g>',
+        '</g>',
+        # Cartel flotante estado maquina sobre la cabina
+        '<g id="wc-status-pill" transform="translate(525,620)">'
+        '<rect id="wc-pill-bg" x="0" y="0" width="380" height="78" rx="22" fill="#450a0a" stroke="#ef4444" stroke-width="6"/>'
+        '<text id="wc-pill-txt" x="190" y="49" font-family="Space Grotesk" font-size="30" font-weight="700" fill="#fefefe" text-anchor="middle">🚨 GRÚA VARADA</text>'
+        '</g>',
+        # Mecanico a la izquierda junto al motor + llave inglesa (solo visible en modo repair)
+        mech,
+        '<g id="wc-wrench" transform="translate(335,1012)" opacity="0">'
+        '<rect x="-8" y="-68" width="16" height="84" rx="7" fill="#cbd5e1" stroke="#131313" stroke-width="5"/>'
+        '<path d="M-20 -72 A22 22 0 1 1 20 -72 L10 -56 L-10 -56 Z" fill="#e2e8f0" stroke="#131313" stroke-width="5"/>'
+        '</g>',
+        "</g>",
+    ])
+
+
 def render_prefab(name, stage, main_opts, main_x, has_advisor):
     if name == "counter":
         return render_counter(stage, main_opts, main_x, has_advisor)
@@ -333,4 +414,6 @@ def render_prefab(name, stage, main_opts, main_x, has_advisor):
         return render_studio(stage, main_opts, has_advisor)
     if name == "road_stop":
         return render_road_stop(stage, main_opts)
+    if name == "workshop_crane":
+        return render_workshop_crane(stage, main_opts)
     return ""
