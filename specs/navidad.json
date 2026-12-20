@@ -1,0 +1,115 @@
+{
+  "out_dir": "BalanceNavidad",
+  "filename": "balance-navidad-engine.mp4",
+  "audio": "samples/navidad.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "xmas_story",
+    "header": "🎄 VENTA NAVIDEÑA",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge"
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#16a34a", "apron": "#dc2626" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Imagina que entra Papá Noel a comprarte todo el almacén y pierdes la venta por no facturar al instante.",
+    "Quédate y mira cómo salvar la venta del año.",
+    "Santa bajó de su trineo por miles en insumos, pero el vendedor sacó papel o dijo: va a fin de mes.",
+    "Su Duende Contador revisó el celular: ¡Jefe, no figura en el SIRE, vámonos de acá!",
+    "Sin pensarlo, el dueño llamó a los asesores de ApexCorp y pasó a Apex Balance.",
+    "En 30 minutos emitió la factura aceptada por SUNAT al toque y cerró antes que despegue el trineo.",
+    "Síguenos para más, comenta NAVIDAD y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "xmas_story", "shot": "wide", "cam_move": "push_in",
+      "mood": "clean", "wall": "cold", "main_face": "shock",
+      "badge": { "ico": "🎅", "lbl": "PEDIDO", "tone": "warn" },
+      "xmas": { "mode": "sleigh", "ban": "🦌 TRINEO EN CAMINO A TU TIENDA" },
+      "cards": [
+        { "text": "🎅 SANTA COMPRA TODO TU ALMACÉN", "style": "dark_gold", "delay": 0.1 },
+        { "text": "❌ ¿PIERDES LA VENTA POR FACTURA?", "style": "red_alert", "at_word": "pierdes" }
+      ],
+      "sfx": [{ "at_word": "pierdes", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "happy",
+      "anim": [[0, "walk_side"], [0.9, "point_up"]],
+      "badge": { "ico": "🎁", "lbl": "SALVAR", "tone": "ok" },
+      "cards": [
+        { "text": "🎁 SALVA LA VENTA DEL AÑO EN 30 MIN", "style": "green_neon", "at_word": "salvar" }
+      ],
+      "sfx": [{ "at_word": "año", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 2, "prefab": "xmas_story", "shot": "medium", "cam_move": "push_in",
+      "mood": "tense", "wall": "warm", "main_face": "stress",
+      "badge": { "ico": "🧾", "lbl": "PAPEL ❌", "tone": "bad" },
+      "xmas": { "mode": "store", "d1": "PAPEL ❌", "d2": "A FIN DE MES" },
+      "cards": [
+        { "text": "💰 INSUMOS POR MILES DE SOLES", "style": "amber_dark", "delay": 0.1 },
+        { "text": "📄 TALONARIO O \"A FIN DE MES\"", "style": "red_dark", "at_word": "papel" }
+      ],
+      "sfx": [{ "at_word": "papel", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "xmas_story", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "🧝", "lbl": "SIRE ❌", "tone": "bad" },
+      "xmas": { "mode": "elf", "d1": "PAPEL ❌", "d2": "SIN SUNAT", "elf_msg": "📱 ¡NO SALE EN EL SIRE!" },
+      "cards": [
+        { "text": "🧝 DUENDE CONTADOR: \"¡VÁMONOS!\"", "style": "red_solid", "delay": 0.1 }
+      ],
+      "sfx": [{ "at_word": "sire", "type": "phone_buzz" }, { "at_word": "acá", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "📞", "lbl": "30 MIN", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "SUNAT AL TOQUE ✓", "status": "1. RUC ✓   2. FACTURA ✓   3. EN VIVO" },
+      "cards": [
+        { "text": "👋 ASESORES DE APEXCORP", "style": "neon_solid", "at_word": "asesores" },
+        { "text": "✓ PASÓ A APEX BALANCE", "style": "green_neon", "at_word": "balance" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "balance", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "intent": "ui", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "✅", "lbl": "ACEPTADA", "tone": "ok" },
+      "ui": {
+        "badge": "SUNAT AL INSTANTE ✓",
+        "mods": "FACTURA ✓  SIRE ✓",
+        "total": "S/ 15,000",
+        "pay": "XML + CDR + PDF ✓",
+        "btn": "ACEPTADA SUNAT ✓",
+        "msg": "✓ FACTURA VÁLIDA AL INSTANTE",
+        "sub": "VENTA NAVIDEÑA CERRADA A TIEMPO"
+      },
+      "switches": [
+        { "label": "RUC + FACTURA", "on_at": 0.4 },
+        { "label": "SUNAT OK ✓", "on_at": 1.6 }
+      ],
+      "cards": [
+        { "text": "🧾 ACEPTADA POR SUNAT AL TOQUE ✓", "style": "ok_solid", "at_word": "aceptada" }
+      ],
+      "sfx": [{ "at_word": "toque", "type": "chime_up", "step": 2 }, { "at_word": "trineo", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "xmas_story", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "cold", "main_face": "happy",
+      "badge": { "ico": "🎄", "lbl": "LISTO ✓", "tone": "ok" },
+      "xmas": { "mode": "takeoff", "ban": "✅ ¡JUGUETES LISTOS · FELIZ NAVIDAD!" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "NAVIDAD",
+    "pill": "ASESORES APEXCORP · FACTURA SUNAT",
+    "subtitle": "Aceptada al instante · XML y PDF · Demo gratis 30 min"
+  }
+}

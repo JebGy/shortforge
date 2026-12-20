@@ -11,9 +11,9 @@ EVAL_JS = """() => {
    const r = rect(el); r.id = el.id; r.text = (el.textContent || '').trim().slice(0, 30);
    r.overflow = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1; out.cards.push(r);
  });
- ['char-main', 'char-advisor', 'cd-char', 'st-char', 'st-adv', 'rs-cop', 'rs-cop-bubble', 'wc-mech', 'wc-status-pill'].forEach(id => { const el = document.getElementById(id); if (!el) return;
+ ['char-main', 'char-advisor', 'cd-char', 'st-char', 'st-adv', 'rs-cop', 'rs-cop-bubble', 'wc-mech', 'wc-status-pill', 'xs-elf-bub', 'xs-santa-store'].forEach(id => { const el = document.getElementById(id); if (!el) return;
    const grp = el.closest('.prefab-group'); if (grp && getComputedStyle(grp).display === 'none') return;
-   if (parseFloat(el.getAttribute('opacity') || '1') < 0.5) return; const r = rect(el); r.id = id; out.chars.push(r); });
+   if (parseFloat(el.getAttribute('opacity') || '1') < 0.5) return; const r = rect(el); if (r.r - r.l < 2 || r.b - r.t < 2) return; r.id = id; out.chars.push(r); });
  const sb = document.getElementById('subtitle-box'); if (sb && sb.textContent.trim()) out.sub = rect(sb);
  if (document.getElementById('scene-cta').classList.contains('active')) {
    ['cta-lockup', 'cta-input', 'cta-card', 'cta-btn', 'cta-url', 'cta-pill'].forEach(id => { const el = document.getElementById(id); if (el) { const r = rect(el); r.id = id; out.cta.push(r); } });

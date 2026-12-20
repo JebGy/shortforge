@@ -2,7 +2,7 @@
 from . import characters as ch
 from . import props_scenes as ps
 
-PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane")
+PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story")
 
 INTENT_MAP = {
     "store": "counter",
@@ -34,6 +34,10 @@ INTENT_MAP = {
     "crane": "workshop_crane",
     "mechanic": "workshop_crane",
     "taller": "workshop_crane",
+    "xmas": "xmas_story",
+    "santa": "xmas_story",
+    "navidad": "xmas_story",
+    "sleigh": "xmas_story",
 }
 
 
@@ -399,6 +403,159 @@ def render_workshop_crane(stage, main_opts):
     ])
 
 
+def _santa_svg(group_id, x, y, scale=0.86):
+    return (
+        f'<g id="{group_id}" transform="translate({x},{y}) scale({scale})">'
+        '<rect x="-106" y="20" width="212" height="238" rx="44" fill="#dc2626" stroke="#131313" stroke-width="9"/>'
+        '<rect x="-26" y="22" width="52" height="232" fill="#fefefe" stroke="#131313" stroke-width="5"/>'
+        '<rect x="-104" y="138" width="208" height="32" fill="#131313"/>'
+        '<rect x="-28" y="132" width="56" height="44" rx="8" fill="#facc15" stroke="#131313" stroke-width="6"/>'
+        '<circle cx="-84" cy="-64" r="19" fill="#efb385" stroke="#131313" stroke-width="8"/>'
+        '<circle cx="84" cy="-64" r="19" fill="#efb385" stroke="#131313" stroke-width="8"/>'
+        '<circle cx="0" cy="-68" r="84" fill="#efb385" stroke="#131313" stroke-width="9"/>'
+        # Barba blanca esponjosa + bigote
+        '<path d="M-82 -40 Q-90 48 0 64 Q90 48 82 -40 Q42 -18 0 -22 Q-42 -18 -82 -40 Z" fill="#fefefe" stroke="#131313" stroke-width="8"/>'
+        '<path d="M-38 -36 Q-14 -48 0 -38 Q14 -48 38 -36" fill="none" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round"/>'
+        # Ojos expresivos
+        '<circle cx="-30" cy="-78" r="14" fill="#fefefe" stroke="#131313" stroke-width="5"/><circle cx="-30" cy="-78" r="6" fill="#131313"/>'
+        '<circle cx="30" cy="-78" r="14" fill="#fefefe" stroke="#131313" stroke-width="5"/><circle cx="30" cy="-78" r="6" fill="#131313"/>'
+        # Gorro de Papa Noel
+        '<path d="M-84 -98 Q-45 -198 46 -184 L86 -112 Z" fill="#dc2626" stroke="#131313" stroke-width="8"/>'
+        '<rect x="-92" y="-114" width="184" height="32" rx="16" fill="#fefefe" stroke="#131313" stroke-width="7"/>'
+        '<circle cx="78" cy="-148" r="22" fill="#fefefe" stroke="#131313" stroke-width="7"/>'
+        '</g>'
+    )
+
+
+def _elf_svg(group_id, x, y, scale=0.78):
+    return (
+        f'<g id="{group_id}" transform="translate({x},{y}) scale({scale})">'
+        '<rect x="-86" y="24" width="172" height="218" rx="36" fill="#16a34a" stroke="#131313" stroke-width="9"/>'
+        '<polygon points="-38,24 0,68 38,24" fill="#dc2626" stroke="#131313" stroke-width="6"/>'
+        '<rect x="-84" y="132" width="168" height="26" fill="#131313"/>'
+        '<circle cx="-86" cy="-64" r="18" fill="#efb385" stroke="#131313" stroke-width="7"/>'
+        '<polygon points="-98,-72 -128,-90 -90,-48" fill="#efb385" stroke="#131313" stroke-width="6"/>'
+        '<polygon points="98,-72 128,-90 90,-48" fill="#efb385" stroke="#131313" stroke-width="6"/>'
+        '<circle cx="0" cy="-68" r="78" fill="#efb385" stroke="#131313" stroke-width="9"/>'
+        # Lentes de duende contador
+        '<rect x="-50" y="-86" width="38" height="28" rx="9" fill="#fefefe" opacity="0.6" stroke="#131313" stroke-width="5"/>'
+        '<rect x="12" y="-86" width="38" height="28" rx="9" fill="#fefefe" opacity="0.6" stroke="#131313" stroke-width="5"/>'
+        '<line x1="-12" y1="-72" x2="12" y2="-72" stroke="#131313" stroke-width="5"/>'
+        '<circle cx="-31" cy="-72" r="6" fill="#131313"/><circle cx="31" cy="-72" r="6" fill="#131313"/>'
+        '<path d="M-20 -30 Q0 -42 20 -30" fill="none" stroke="#131313" stroke-width="7" stroke-linecap="round"/>'
+        # Gorro verde con cascabel
+        '<path d="M-78 -98 L0 -204 L78 -98 Z" fill="#15803d" stroke="#131313" stroke-width="8" stroke-linejoin="round"/>'
+        '<rect x="-86" y="-114" width="172" height="28" rx="14" fill="#dc2626" stroke="#131313" stroke-width="7"/>'
+        '<circle cx="0" cy="-208" r="18" fill="#facc15" stroke="#131313" stroke-width="6"/>'
+        # Celular revisando SIRE en mano izquierda
+        '<rect x="-126" y="72" width="58" height="94" rx="12" fill="#0f172a" stroke="#131313" stroke-width="6"/>'
+        '<rect id="xs-elf-scr" x="-119" y="82" width="44" height="72" rx="6" fill="#ef4444"/>'
+        '</g>'
+    )
+
+
+def _reindeer_svg(rx, ry, rudolph=False):
+    nose = "#ef4444" if rudolph else "#131313"
+    return (
+        f'<g transform="translate({rx},{ry})">'
+        # Astas doradas
+        '<path d="M18 -56 L28 -108 M24 -84 L46 -94 M22 -74 L4 -88" stroke="#facc15" stroke-width="7" stroke-linecap="round"/>'
+        # Piernas galopando
+        '<rect x="-46" y="34" width="16" height="58" rx="7" transform="rotate(24 -38 34)" fill="#78350f" stroke="#131313" stroke-width="5"/>'
+        '<rect x="26" y="34" width="16" height="58" rx="7" transform="rotate(-28 34 34)" fill="#78350f" stroke="#131313" stroke-width="5"/>'
+        # Cuerpo + collar rojo cascabel
+        '<ellipse cx="-4" cy="12" rx="54" ry="34" fill="#92400e" stroke="#131313" stroke-width="7"/>'
+        '<rect x="18" y="-22" width="18" height="52" rx="8" fill="#dc2626" stroke="#131313" stroke-width="4"/>'
+        # Cabeza + hocico + nariz roja brillante
+        '<circle cx="44" cy="-34" r="30" fill="#b45309" stroke="#131313" stroke-width="7"/>'
+        '<circle cx="52" cy="-42" r="6" fill="#131313"/>'
+        f'<circle cx="74" cy="-30" r="11" fill="{nose}" stroke="#131313" stroke-width="4"/>'
+        '</g>'
+    )
+
+
+def render_xmas_story(stage, main_opts):
+    seller_opts = dict(main_opts); seller_opts.setdefault("preset", "dueno")
+    seller = ch.main_char(seller_opts, 235, 895, group_id="xs-seller", face_prefix="xsm", scale=0.80, full_body=False)
+    snow = "".join(
+        f'<circle cx="{85 + (i * 113) % 930}" cy="{180 + (i * 179) % 920}" r="{6 + (i % 3) * 3}" fill="#fefefe" opacity="0.82"/>'
+        for i in range(18)
+    )
+    return "\n".join([
+        '<g id="prefab-xmas_story" class="prefab-group" style="display:none">',
+        # --- SUBESCENA A: Noche navideña + Trineo + Renos + Tienda exterior
+        '<g id="xs-sleigh-view">',
+        '<rect x="-460" y="-460" width="2000" height="2840" fill="#0f172a"/>',
+        '<circle cx="880" cy="480" r="78" fill="#fef08a" opacity="0.9"/>',
+        f'<g id="xs-snow">{snow}</g>',
+        # Colinas nevadas + pinos
+        '<path d="M-400 1240 Q120 1120 640 1240 T1520 1240 V2200 H-400 Z" fill="#e2e8f0" stroke="#131313" stroke-width="8"/>',
+        '<polygon points="90,1180 155,980 220,1180" fill="#15803d" stroke="#131313" stroke-width="6"/>',
+        '<polygon points="180,1200 235,1030 290,1200" fill="#166534" stroke="#131313" stroke-width="6"/>',
+        # Tienda navideña a la derecha
+        '<g transform="translate(705,875)">'
+        '<rect x="0" y="50" width="305" height="290" rx="16" fill="#fef3c7" stroke="#131313" stroke-width="8"/>'
+        '<path d="M-18 56 L152 -28 L322 56 Z" fill="#dc2626" stroke="#131313" stroke-width="8" stroke-linejoin="round"/>'
+        '<rect x="34" y="138" width="128" height="106" rx="10" fill="#fde047" stroke="#131313" stroke-width="6"/>'
+        '<rect x="192" y="148" width="84" height="186" rx="8" fill="#7c2d12" stroke="#131313" stroke-width="6"/>'
+        '<rect x="52" y="68" width="200" height="48" rx="10" fill="#0a2e0e" stroke="#cdff2a" stroke-width="4"/>'
+        '<text x="152" y="100" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#cdff2a" text-anchor="middle">TIENDA 🎄</text>'
+        '</g>',
+        # Trineo + Saco + Papa Noel + 2 Renos volando
+        '<g id="xs-rig">',
+        # Riendas
+        '<line x1="295" y1="815" x2="590" y2="795" stroke="#facc15" stroke-width="5"/>',
+        _reindeer_svg(445, 815, rudolph=False),
+        _reindeer_svg(595, 795, rudolph=True),
+        # Saco gigante atras en el trineo
+        '<ellipse cx="145" cy="795" rx="68" ry="64" fill="#b45309" stroke="#131313" stroke-width="7"/>',
+        '<rect x="122" y="722" width="48" height="32" rx="6" fill="#2563eb" stroke="#131313" stroke-width="5"/>',
+        '<clipPath id="xs-sleigh-clip"><rect x="70" y="600" width="270" height="225"/></clipPath>',
+        f'<g clip-path="url(#xs-sleigh-clip)">{_santa_svg("xs-santa-sleigh", 232, 790, 0.56)}</g>',
+        # Cuerpo del trineo + patines dorados
+        '<path d="M72 805 H315 Q348 805 352 848 L334 892 H92 Z" fill="#dc2626" stroke="#131313" stroke-width="8" stroke-linejoin="round"/>',
+        '<path d="M68 914 H348 Q376 914 382 886" fill="none" stroke="#facc15" stroke-width="11" stroke-linecap="round"/>',
+        '</g>',
+        '<g id="xs-sleigh-banner" transform="translate(150,1275)">'
+        '<rect id="xs-ban-bg" x="0" y="0" width="780" height="82" rx="22" fill="#131318" stroke="#cdff2a" stroke-width="6"/>'
+        '<text id="xs-ban-txt" x="390" y="52" font-family="Space Grotesk" font-size="31" font-weight="700" fill="#cdff2a" text-anchor="middle">🎅 PAPÁ NOEL VA DE COMPRAS</text>'
+        '</g>',
+        '</g>',
+        # --- SUBESCENA B: Dentro de la tienda navideña (Vendedor + Santa + Duende Contador)
+        '<g id="xs-store-view" style="display:none">',
+        # Arbolito de Navidad esquina izquierda
+        '<g transform="translate(55,700)">'
+        '<polygon points="75,20 12,185 138,185" fill="#15803d" stroke="#131313" stroke-width="6"/>'
+        '<polygon points="75,105 4,295 146,295" fill="#166534" stroke="#131313" stroke-width="6"/>'
+        '<polygon points="75,195 -4,410 154,410" fill="#14532d" stroke="#131313" stroke-width="6"/>'
+        '<circle cx="75" cy="14" r="18" fill="#facc15" stroke="#131313" stroke-width="5"/>'
+        '<circle cx="52" cy="160" r="10" fill="#ef4444"/><circle cx="96" cy="245" r="10" fill="#cdff2a"/><circle cx="48" cy="340" r="10" fill="#facc15"/>'
+        '</g>',
+        seller,
+        # Mostrador navideño
+        '<rect x="-460" y="1085" width="2000" height="1140" fill="#7c2d12" stroke="#131313" stroke-width="9"/>',
+        '<rect x="-460" y="1085" width="2000" height="44" fill="#d97706" stroke="#131313" stroke-width="9"/>',
+        # Documento en mostrador (Papel tachado vs Factura SUNAT OK)
+        '<g id="xs-doc" transform="translate(135,980)">'
+        '<rect id="xs-doc-bg" x="0" y="0" width="210" height="96" rx="14" fill="#450a0a" stroke="#ef4444" stroke-width="6"/>'
+        '<text id="xs-doc-t1" x="105" y="44" font-family="JetBrains Mono" font-size="23" font-weight="800" fill="#fecaca" text-anchor="middle">PAPEL ❌</text>'
+        '<text id="xs-doc-t2" x="105" y="76" font-family="JetBrains Mono" font-size="18" font-weight="700" fill="#f87171" text-anchor="middle">A FIN DE MES</text>'
+        '</g>',
+        # Papa Noel comprador con saco gigante
+        '<ellipse cx="395" cy="1072" rx="62" ry="50" fill="#b45309" stroke="#131313" stroke-width="6"/>',
+        '<text x="395" y="1080" font-family="JetBrains Mono" font-size="20" font-weight="800" fill="#fef08a" text-anchor="middle">S/ 15K</text>',
+        _santa_svg("xs-santa-store", 560, 915, 0.84),
+        # Duende contador entrando por la derecha con celular
+        _elf_svg("xs-elf", 850, 935, 0.78),
+        '<g id="xs-elf-bub" transform="translate(570,605)">'
+        '<rect id="xs-eb-bg" x="0" y="0" width="445" height="86" rx="22" fill="#450a0a" stroke="#ef4444" stroke-width="6"/>'
+        '<text id="xs-eb-txt" x="222" y="54" font-family="Space Grotesk" font-size="29" font-weight="700" fill="#fefefe" text-anchor="middle">📱 ¡NO FIGURA EN EL SIRE!</text>'
+        '</g>',
+        '</g>',
+        "</g>",
+    ])
+
+
 def render_prefab(name, stage, main_opts, main_x, has_advisor):
     if name == "counter":
         return render_counter(stage, main_opts, main_x, has_advisor)
@@ -416,4 +573,6 @@ def render_prefab(name, stage, main_opts, main_x, has_advisor):
         return render_road_stop(stage, main_opts)
     if name == "workshop_crane":
         return render_workshop_crane(stage, main_opts)
+    if name == "xmas_story":
+        return render_xmas_story(stage, main_opts)
     return ""
