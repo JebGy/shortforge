@@ -158,7 +158,7 @@ python build_short.py --spec specs/demo_anims.json --silent --dur 20 --previews
 
 | Campo | Valores / Estructura | Default | Descripción |
 | :--- | :--- | :--- | :--- |
-| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` \| `"studio"` \| `"road_stop"` \| `"workshop_crane"` \| `"xmas_story"` | `"counter"` | Prefab base (`studio` = cuerpo entero; `road_stop` = camión + policía; `workshop_crane` = mecánico + grúa; `xmas_story` = Navidad: renos, trineo, tienda y duende). |
+| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` \| `"studio"` \| `"road_stop"` \| `"workshop_crane"` \| `"xmas_story"` \| `"gift_exchange"` | `"counter"` | Prefab base (`studio` = cuerpo entero; `road_stop` = camión + policía; `workshop_crane` = mecánico + grúa; `xmas_story` = trineo + duende; `gift_exchange` = cambios post-Navidad + Nota de Crédito + Kardex). |
 | `header` | `string` | `""` | Letrero superior izquierdo (si está vacío no se dibuja). |
 | `header_bg` | hex color | `"#1e293b"` | Color de fondo del letrero superior. |
 | `header_fg` | hex color | `"#cdff2a"` | Color del texto del letrero superior. |

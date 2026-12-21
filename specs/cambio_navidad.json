@@ -1,0 +1,107 @@
+{
+  "out_dir": "BalanceCambioNavidad",
+  "filename": "balance-cambio-navidad-engine.mp4",
+  "audio": "samples/cambio_navidad.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "gift_exchange",
+    "header": "🎄 CAMBIOS DIC 26",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge"
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#16a34a", "apron": "#dc2626", "hat": "santa" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "¿Qué pasa el 25 y 26 cuando vuelven a cambiarte el regalo porque no le quedó la talla y ya emitiste boleta?",
+    "Quédate, que un cambio mal hecho te descuadra la caja y todo el stock.",
+    "Llega el cliente con la caja navideña abierta: mi sobrino ya creció.",
+    "Si tachas tu cuaderno, descuadras tu inventario y sigues declarando una venta que se devolvió.",
+    "Por suerte, los asesores de ApexCorp activaron Apex Balance.",
+    "Emitieron la nota de crédito ante SUNAT en tres clics y esa talla regresó sola al Kardex.",
+    "Síguenos para más, comenta CAMBIO y ordena tus devoluciones en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "gift_exchange", "shot": "wide", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "shock",
+      "badge": { "ico": "🎁", "lbl": "25-26 DIC", "tone": "warn" },
+      "gift": { "mode": "calendar_hook" },
+      "cards": [
+        { "text": "🎄 ¿CAMBIOS EL 25 Y 26?", "style": "dark_gold", "delay": 0.1 },
+        { "text": "🧾 ¿Y SI YA EMITISTE BOLETA?", "style": "red_alert", "at_word": "boleta" }
+      ],
+      "sfx": [{ "at_word": "boleta", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "warm", "main_face": "stress",
+      "anim": [[0, "walk_side"], [1.0, "point_up"]],
+      "badge": { "ico": "⚠️", "lbl": "STOCK", "tone": "warn" },
+      "cards": [
+        { "text": "⚠️ UN MAL CAMBIO DESCUADRA TODO", "style": "amber_dark", "at_word": "descuadra" }
+      ],
+      "sfx": [{ "at_word": "descuadra", "type": "chime_up", "step": 0 }]
+    },
+    {
+      "at_sentence": 2, "prefab": "gift_exchange", "shot": "medium", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "shock",
+      "badge": { "ico": "👕", "lbl": "TALLA S", "tone": "warn" },
+      "gift": { "mode": "return_door", "bub": "😅 ¡MI SOBRINO YA CRECIÓ!" },
+      "cards": [
+        { "text": "🎁 REGALO QUE NO LE QUEDÓ", "style": "dark_white", "at_word": "abierta" }
+      ],
+      "sfx": [{ "at": 0.05, "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "gift_exchange", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "❌", "lbl": "SUNAT", "tone": "bad" },
+      "gift": { "mode": "panic_ledger" },
+      "cards": [
+        { "text": "📓 TACHAR ROMPE TU INVENTARIO", "style": "red_dark", "at_word": "tachas" },
+        { "text": "💸 DECLARAS VENTA DEVUELTA", "style": "red_solid", "at_word": "declarando" }
+      ],
+      "sfx": [{ "at_word": "tachas", "type": "error_buzz" }, { "at_word": "devolvió", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "📞", "lbl": "30 MIN", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "NOTAS CRÉDITO ✓", "status": "1. BOLETA ✓  2. NC SUNAT ✓  3. KARDEX +1" },
+      "cards": [
+        { "text": "👋 ASESORES DE APEXCORP", "style": "neon_solid", "at_word": "asesores" },
+        { "text": "✓ ACTIVARON APEX BALANCE", "style": "green_neon", "at_word": "balance" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "balance", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "prefab": "gift_exchange", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "✅", "lbl": "KARDEX +1", "tone": "ok" },
+      "gift": { "mode": "credit_sync" },
+      "switches": [
+        { "label": "NOTA CRÉDITO ✓", "on_at": 0.4 },
+        { "label": "KARDEX +1 ✓", "on_at": 1.8 }
+      ],
+      "cards": [
+        { "text": "🧾 SUNAT EN 3 CLICS + KARDEX +1", "style": "ok_solid", "at_word": "kardex" }
+      ],
+      "sfx": [{ "at_word": "sunat", "type": "chime_up", "step": 2 }, { "at_word": "kardex", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "gift_exchange", "shot": "medium", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "🎁", "lbl": "LISTO ✓", "tone": "ok" },
+      "gift": { "mode": "happy_swap", "bub": "🎉 ¡CAMBIO AL TOQUE, GRACIAS!" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "CAMBIO",
+    "pill": "ASESORES APEXCORP · NOTAS DE CRÉDITO",
+    "subtitle": "Nota de Crédito SUNAT · Retorno al Kardex · Demo 30 min"
+  }
+}

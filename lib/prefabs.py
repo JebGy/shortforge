@@ -2,7 +2,7 @@
 from . import characters as ch
 from . import props_scenes as ps
 
-PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story")
+PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange")
 
 INTENT_MAP = {
     "store": "counter",
@@ -38,6 +38,11 @@ INTENT_MAP = {
     "santa": "xmas_story",
     "navidad": "xmas_story",
     "sleigh": "xmas_story",
+    "gift": "gift_exchange",
+    "exchange": "gift_exchange",
+    "return": "gift_exchange",
+    "cambio": "gift_exchange",
+    "devolucion": "gift_exchange",
 }
 
 
@@ -556,6 +561,204 @@ def render_xmas_story(stage, main_opts):
     ])
 
 
+def _gift_client_svg(group_id, x, y, scale=0.84):
+    return (
+        f'<g id="{group_id}" transform="translate({x},{y}) scale({scale})">'
+        '<rect x="-88" y="24" width="176" height="225" rx="38" fill="#1d4ed8" stroke="#131313" stroke-width="9"/>'
+        '<path d="M-66 26 Q0 62 66 26 L56 64 Q0 92 -56 64 Z" fill="#dc2626" stroke="#131313" stroke-width="6"/>'
+        '<rect x="18" y="48" width="28" height="72" rx="8" fill="#b91c1c" stroke="#131313" stroke-width="5"/>'
+        '<circle cx="-86" cy="-64" r="19" fill="#efb385" stroke="#131313" stroke-width="7"/>'
+        '<circle cx="86" cy="-64" r="19" fill="#efb385" stroke="#131313" stroke-width="7"/>'
+        '<circle cx="0" cy="-68" r="82" fill="#efb385" stroke="#131313" stroke-width="9"/>'
+        '<path d="M-82 -88 Q-58 -164 0 -158 Q58 -164 82 -88 Q36 -118 0 -114 Q-36 -118 -82 -88 Z" fill="#1f1612" stroke="#131313" stroke-width="8"/>'
+        # Gorro navideno cliente
+        '<path d="M-76 -112 Q-26 -196 58 -178 L80 -116 Z" fill="#dc2626" stroke="#131313" stroke-width="7"/>'
+        '<rect x="-82" y="-124" width="164" height="26" rx="13" fill="#fefefe" stroke="#131313" stroke-width="6"/>'
+        '<circle cx="72" cy="-148" r="18" fill="#fefefe" stroke="#131313" stroke-width="6"/>'
+        # Cara incomoda vs feliz
+        '<g id="ge-cl-awkward">'
+        '<circle cx="-30" cy="-74" r="14" fill="#fefefe" stroke="#131313" stroke-width="5"/><circle cx="-26" cy="-74" r="6" fill="#131313"/>'
+        '<circle cx="30" cy="-74" r="14" fill="#fefefe" stroke="#131313" stroke-width="5"/><circle cx="34" cy="-74" r="6" fill="#131313"/>'
+        '<path d="M-24 -32 Q-10 -22 0 -32 Q10 -40 24 -30" fill="none" stroke="#131313" stroke-width="7" stroke-linecap="round"/>'
+        '<path d="M74 -102 Q86 -80 74 -72 Q62 -80 74 -102 Z" fill="#38bdf8" stroke="#131313" stroke-width="4"/>'
+        '</g>'
+        '<g id="ge-cl-happy" opacity="0">'
+        '<path d="M-40 -78 Q-28 -92 -16 -78" fill="none" stroke="#131313" stroke-width="7" stroke-linecap="round"/>'
+        '<path d="M16 -78 Q28 -92 40 -78" fill="none" stroke="#131313" stroke-width="7" stroke-linecap="round"/>'
+        '<path d="M-24 -34 Q0 -12 24 -34 Z" fill="#131313" stroke="#131313" stroke-width="5"/>'
+        '</g>'
+        # Brazos + chompa mini o caja nueva
+        '<g id="ge-cl-tiny">'
+        '<rect x="-152" y="42" width="128" height="114" rx="18" fill="#16a34a" stroke="#131313" stroke-width="7"/>'
+        '<rect x="-182" y="44" width="38" height="58" rx="12" fill="#15803d" stroke="#131313" stroke-width="6"/>'
+        '<rect x="-32" y="44" width="38" height="58" rx="12" fill="#15803d" stroke="#131313" stroke-width="6"/>'
+        '<text x="-88" y="108" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#fef08a" text-anchor="middle">TALLA S</text>'
+        '</g>'
+        '<g id="ge-cl-newbox" opacity="0" transform="translate(-156,66)">'
+        '<rect x="0" y="0" width="142" height="112" rx="14" fill="#16a34a" stroke="#131313" stroke-width="7"/>'
+        '<rect x="60" y="0" width="22" height="112" fill="#facc15" stroke="#131313" stroke-width="4"/>'
+        '<rect x="0" y="42" width="142" height="22" fill="#facc15" stroke="#131313" stroke-width="4"/>'
+        '<rect x="10" y="28" width="122" height="44" rx="8" fill="#0a2e0e" stroke="#cdff2a" stroke-width="4"/>'
+        '<text x="71" y="57" font-family="JetBrains Mono" font-size="18" font-weight="800" fill="#cdff2a" text-anchor="middle">XL · OK ✓</text>'
+        '</g>'
+        '</g>'
+    )
+
+
+def render_gift_exchange(stage, main_opts):
+    seller_opts = dict(main_opts); seller_opts.setdefault("preset", "dueno")
+    seller = ch.main_char(seller_opts, 0, 0, group_id="ge-seller", face_prefix="gem", scale=1.0, full_body=False)
+    lights = "".join(
+        f'<circle cx="{90 + i * 112}" cy="{572 + (i % 2) * 14}" r="11" fill="{("#ef4444", "#facc15", "#22c55e", "#38bdf8")[i % 4]}" stroke="#131313" stroke-width="4"/>'
+        for i in range(9)
+    )
+    return "\n".join([
+        '<g id="prefab-gift_exchange" class="prefab-group" style="display:none">',
+        # --- SUBESCENA A: Hook 25-26 dic + caja gigante vibrante + boleta
+        '<g id="ge-hook-view">',
+        '<path d="M40 562 Q540 598 1040 562" fill="none" stroke="#131313" stroke-width="5"/>',
+        lights,
+        # Arbolito navideno izquierda
+        '<g transform="translate(65,730)">'
+        '<polygon points="85,20 15,175 155,175" fill="#15803d" stroke="#131313" stroke-width="6"/>'
+        '<polygon points="85,95 6,285 164,285" fill="#166534" stroke="#131313" stroke-width="6"/>'
+        '<polygon points="85,180 -4,395 174,395" fill="#14532d" stroke="#131313" stroke-width="6"/>'
+        '<circle cx="85" cy="14" r="18" fill="#facc15" stroke="#131313" stroke-width="5"/>'
+        '<circle cx="62" cy="145" r="10" fill="#ef4444"/><circle cx="108" cy="230" r="10" fill="#cdff2a"/><circle cx="56" cy="330" r="10" fill="#facc15"/>'
+        '</g>',
+        # Calendario 25-26 derecha
+        '<g transform="translate(715,635)">'
+        '<rect x="0" y="0" width="280" height="205" rx="22" fill="#fefefe" stroke="#131313" stroke-width="8"/>'
+        '<rect x="0" y="0" width="280" height="62" rx="22" fill="#dc2626" stroke="#131313" stroke-width="8"/>'
+        '<text x="140" y="43" font-family="Space Grotesk" font-size="30" font-weight="800" fill="#fefefe" text-anchor="middle">DICIEMBRE</text>'
+        '<text x="140" y="132" font-family="JetBrains Mono" font-size="54" font-weight="800" fill="#131313" text-anchor="middle">25 - 26</text>'
+        '<text x="140" y="178" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#dc2626" text-anchor="middle">POST-NAVIDAD</text>'
+        '</g>',
+        # Mostrador base hook
+        '<rect x="-460" y="1125" width="2000" height="1100" fill="#7c2d12" stroke="#131313" stroke-width="9"/>',
+        '<rect x="-460" y="1125" width="2000" height="44" fill="#d97706" stroke="#131313" stroke-width="9"/>',
+        # Caja regalo gigante animada en centro
+        '<g id="ge-hook-box" transform="translate(530,965)">'
+        '<ellipse cx="0" cy="155" rx="195" ry="24" fill="#131313" opacity="0.22"/>'
+        '<rect x="-175" y="-130" width="350" height="270" rx="22" fill="#dc2626" stroke="#131313" stroke-width="9"/>'
+        '<rect x="-195" y="-158" width="390" height="62" rx="16" fill="#ef4444" stroke="#131313" stroke-width="9"/>'
+        '<rect x="-26" y="-158" width="52" height="298" fill="#facc15" stroke="#131313" stroke-width="6"/>'
+        '<rect x="-175" y="-20" width="350" height="46" fill="#facc15" stroke="#131313" stroke-width="6"/>'
+        '<path d="M-8 -158 C-76 -238 -116 -170 -20 -158 C-86 -170 -86 -246 -8 -158 Z" fill="#facc15" stroke="#131313" stroke-width="6"/>'
+        '<path d="M8 -158 C76 -238 116 -170 20 -158 C86 -170 86 -246 8 -158 Z" fill="#facc15" stroke="#131313" stroke-width="6"/>'
+        '<rect x="-112" y="18" width="224" height="64" rx="14" fill="#0f172a" stroke="#fef08a" stroke-width="5"/>'
+        '<text x="0" y="60" font-family="JetBrains Mono" font-size="30" font-weight="800" fill="#fef08a" text-anchor="middle">🎁 TALLA M</text>'
+        # Boleta colgando
+        '<g transform="translate(155,-45) rotate(8)">'
+        '<rect x="0" y="0" width="168" height="190" rx="12" fill="#fefefe" stroke="#131313" stroke-width="7"/>'
+        '<rect x="18" y="20" width="132" height="40" rx="8" fill="#0a2e0e"/>'
+        '<text x="84" y="47" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">BOLETA OK</text>'
+        '<line x1="22" y1="84" x2="146" y2="84" stroke="#94a3b8" stroke-width="6"/>'
+        '<line x1="22" y1="112" x2="122" y2="112" stroke="#94a3b8" stroke-width="6"/>'
+        '<text x="84" y="158" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#131313" text-anchor="middle">B001-0412</text>'
+        '</g></g></g>',
+        # --- SUBESCENA B: Puerta de regreso / Cambio feliz (fondo + cliente + caja abierta)
+        '<g id="ge-return-view" style="display:none">',
+        # Puerta tienda derecha con campanilla
+        '<g transform="translate(755,675)">'
+        '<rect x="0" y="0" width="245" height="425" rx="16" fill="#0f172a" stroke="#131313" stroke-width="8"/>'
+        '<rect x="22" y="26" width="201" height="235" rx="10" fill="#bae6fd" stroke="#131313" stroke-width="5"/>'
+        '<text x="122" y="148" font-family="Space Grotesk" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">ABIERTO 🎄</text>'
+        '<circle id="ge-door-bell" cx="122" cy="-10" r="22" fill="#facc15" stroke="#131313" stroke-width="6"/>'
+        '</g>',
+        '<rect x="-460" y="1095" width="2000" height="1130" fill="#7c2d12" stroke="#131313" stroke-width="9"/>',
+        '<rect x="-460" y="1095" width="2000" height="44" fill="#d97706" stroke="#131313" stroke-width="9"/>',
+        # Caja abierta sobre mostrador (en return_door)
+        '<g id="ge-open-box" transform="translate(365,980)">'
+        '<rect x="0" y="34" width="160" height="92" rx="12" fill="#dc2626" stroke="#131313" stroke-width="7"/>'
+        '<rect x="66" y="34" width="28" height="92" fill="#facc15" stroke="#131313" stroke-width="4"/>'
+        '<rect x="-12" y="10" width="168" height="30" rx="8" transform="rotate(-18 0 25)" fill="#ef4444" stroke="#131313" stroke-width="6"/>'
+        '</g>',
+        _gift_client_svg("ge-client", 730, 905, 0.86),
+        '<g id="ge-client-bub" transform="translate(505,580)">'
+        '<rect id="ge-cb-bg" x="0" y="0" width="505" height="84" rx="22" fill="#131318" stroke="#facc15" stroke-width="6"/>'
+        '<text id="ge-cb-txt" x="252" y="53" font-family="Space Grotesk" font-size="29" font-weight="700" fill="#fefefe" text-anchor="middle">😅 ¡MI SOBRINO YA CRECIÓ!</text>'
+        '</g></g>',
+        # --- SUBESCENA C: Panico con cuaderno tachado y tallas volando
+        '<g id="ge-panic-view" style="display:none">',
+        '<g transform="translate(80,665) rotate(-10)">'
+        '<rect width="165" height="190" rx="12" fill="#fef2f2" stroke="#131313" stroke-width="6"/>'
+        '<text x="82" y="75" font-family="JetBrains Mono" font-size="30" font-weight="800" fill="#dc2626" text-anchor="middle">TALLA S?</text>'
+        '<text x="82" y="135" font-family="JetBrains Mono" font-size="26" font-weight="800" fill="#dc2626" text-anchor="middle">STOCK ??</text></g>',
+        '<g transform="translate(825,660) rotate(11)">'
+        '<rect width="170" height="190" rx="12" fill="#fffbeb" stroke="#131313" stroke-width="6"/>'
+        '<text x="85" y="75" font-family="JetBrains Mono" font-size="30" font-weight="800" fill="#dc2626" text-anchor="middle">TALLA M?</text>'
+        '<text x="85" y="135" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#b91c1c" text-anchor="middle">SUNAT ??</text></g>',
+        '<rect x="-460" y="1075" width="2000" height="1150" fill="#1e293b" stroke="#131313" stroke-width="9"/>',
+        '<rect x="-460" y="1075" width="2000" height="44" fill="#334155" stroke="#131313" stroke-width="9"/>',
+        # Cuaderno tachado en primer plano izq
+        '<g transform="translate(105,895)">'
+        '<rect x="0" y="0" width="295" height="205" rx="16" fill="#fefefe" stroke="#131313" stroke-width="8"/>'
+        '<rect x="0" y="0" width="38" height="205" rx="10" fill="#dc2626" stroke="#131313" stroke-width="6"/>'
+        '<text x="166" y="64" font-family="JetBrains Mono" font-size="25" font-weight="800" fill="#131313" text-anchor="middle">BOLETA #041</text>'
+        '<line x1="58" y1="54" x2="275" y2="54" stroke="#dc2626" stroke-width="9"/>'
+        '<text x="166" y="122" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#dc2626" text-anchor="middle">TACHADO ❌</text>'
+        '<text x="166" y="168" font-family="JetBrains Mono" font-size="21" font-weight="700" fill="#b91c1c" text-anchor="middle">INVENTARIO ROTO</text>'
+        '</g>',
+        # Comprobante tributario rojo derecha
+        '<g transform="translate(715,915)">'
+        '<rect x="0" y="0" width="285" height="175" rx="18" fill="#450a0a" stroke="#ef4444" stroke-width="7"/>'
+        '<text x="142" y="66" font-family="JetBrains Mono" font-size="28" font-weight="800" fill="#fecaca" text-anchor="middle">SUNAT ❌</text>'
+        '<text x="142" y="114" font-family="JetBrains Mono" font-size="21" font-weight="700" fill="#f87171" text-anchor="middle">BOLETA SIGUE VIVA</text>'
+        '<text x="142" y="148" font-family="JetBrains Mono" font-size="19" font-weight="700" fill="#fca5a5" text-anchor="middle">PAGAS IMPUESTO DE MÁS</text>'
+        '</g></g>',
+        # --- Personaje vendedor compartido (movido via JS segun sub-escena, evitando IDs duplicados)
+        f'<g id="ge-seller-wrap" transform="translate(260,895) scale(0.84)">{seller}</g>',
+        # --- SUBESCENA D: UI /notas-credito + Estante Kardex +1 sincronizado
+        '<g id="ge-sync-view" style="display:none">',
+        # Panel izquierdo: /notas-credito
+        '<g id="ge-sync-ui" transform="translate(65,580)">'
+        '<rect x="0" y="0" width="555" height="760" rx="30" fill="#131318" stroke="#cdff2a" stroke-width="8"/>'
+        '<rect x="18" y="18" width="519" height="82" rx="20" fill="#0a2e0e"/>'
+        '<text x="277" y="70" font-family="Space Grotesk" font-size="29" font-weight="700" fill="#cdff2a" text-anchor="middle">Apex Balance · /notas-credito</text>'
+        '<rect x="28" y="124" width="499" height="104" rx="16" fill="#1e293b" stroke="#475569" stroke-width="4"/>'
+        '<text x="52" y="168" font-family="JetBrains Mono" font-size="22" font-weight="700" fill="#94a3b8">BOLETA AFECTADA</text>'
+        '<text x="52" y="208" font-family="JetBrains Mono" font-size="27" font-weight="800" fill="#fefefe">B001-0412 · S/ 120.00</text>'
+        '<rect x="28" y="250" width="499" height="104" rx="16" fill="#1e293b" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="52" y="294" font-family="JetBrains Mono" font-size="22" font-weight="700" fill="#94a3b8">MOTIVO CATÁLOGO 09</text>'
+        '<text x="52" y="334" font-family="Space Grotesk" font-size="26" font-weight="700" fill="#cdff2a">✓ 07 Devolución por ítem</text>'
+        '<rect x="28" y="376" width="499" height="114" rx="18" fill="#0f172a" stroke="#334155" stroke-width="4"/>'
+        '<text x="52" y="422" font-family="Space Grotesk" font-size="26" font-weight="700" fill="#fefefe">👕 Chompa Navidad · Talla M</text>'
+        '<text x="52" y="464" font-family="JetBrains Mono" font-size="23" font-weight="800" fill="#27c93f">RETORNA +1 AL KARDEX ✓</text>'
+        '<g id="ge-nc-btn" transform="translate(28,518)">'
+        '<rect x="0" y="0" width="499" height="92" rx="20" fill="#cdff2a" stroke="#131313" stroke-width="6"/>'
+        '<text x="249" y="57" font-family="Space Grotesk" font-size="31" font-weight="800" fill="#131313" text-anchor="middle">EMITIR NC ANTE SUNAT ✓</text>'
+        '</g>'
+        '<rect x="28" y="636" width="499" height="94" rx="16" fill="#0a2e0e" stroke="#27c93f" stroke-width="4"/>'
+        '<text id="ge-nc-status" x="277" y="693" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#cdff2a" text-anchor="middle">✓ ACEPTADA · XML + CDR OK</text>'
+        '</g>',
+        # Estante Kardex derecho
+        '<g id="ge-sync-shelf" transform="translate(650,580)">'
+        '<rect x="0" y="0" width="365" height="760" rx="28" fill="#1e293b" stroke="#131313" stroke-width="8"/>'
+        '<rect x="18" y="18" width="329" height="76" rx="16" fill="#0f172a"/>'
+        '<text x="182" y="66" font-family="Space Grotesk" font-size="28" font-weight="800" fill="#cdff2a" text-anchor="middle">📦 ESTANTE KARDEX</text>'
+        '<rect x="24" y="122" width="317" height="145" rx="16" fill="#334155" stroke="#475569" stroke-width="4"/>'
+        '<text x="48" y="182" font-family="Space Grotesk" font-size="28" font-weight="700" fill="#fefefe">TALLA S</text>'
+        '<text x="48" y="228" font-family="JetBrains Mono" font-size="24" font-weight="700" fill="#cbd5e1">STOCK: 4 UNDS</text>'
+        '<rect id="ge-m-slot" x="24" y="294" width="317" height="175" rx="18" fill="#0a2e0e" stroke="#cdff2a" stroke-width="6"/>'
+        '<text x="48" y="346" font-family="Space Grotesk" font-size="29" font-weight="800" fill="#fefefe">TALLA M</text>'
+        '<text id="ge-m-cnt" x="44" y="394" font-family="JetBrains Mono" font-size="25" font-weight="800" fill="#cdff2a">STOCK: 2 → 3</text>'
+        '<text x="48" y="438" font-family="JetBrains Mono" font-size="21" font-weight="800" fill="#27c93f">+1 AUTOMÁTICO</text>'
+        '<rect x="24" y="496" width="317" height="145" rx="16" fill="#334155" stroke="#475569" stroke-width="4"/>'
+        '<text x="48" y="556" font-family="Space Grotesk" font-size="28" font-weight="700" fill="#fefefe">TALLA XL</text>'
+        '<text x="48" y="602" font-family="JetBrains Mono" font-size="24" font-weight="700" fill="#cbd5e1">STOCK: 6 UNDS</text>'
+        '<rect x="24" y="664" width="317" height="68" rx="14" fill="#0a2e0e" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="182" y="707" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">SIN DESCUADRES ✓</text>'
+        # Caja M animada volando al estante
+        '<g id="ge-fly-box" transform="translate(-80,350)">'
+        '<rect x="0" y="0" width="96" height="82" rx="12" fill="#dc2626" stroke="#131313" stroke-width="6"/>'
+        '<rect x="38" y="0" width="20" height="82" fill="#facc15" stroke="#131313" stroke-width="3"/>'
+        '<text x="48" y="50" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#fefefe" text-anchor="middle">+1 M</text>'
+        '</g></g></g>',
+        "</g>",
+    ])
+
+
 def render_prefab(name, stage, main_opts, main_x, has_advisor):
     if name == "counter":
         return render_counter(stage, main_opts, main_x, has_advisor)
@@ -575,4 +778,6 @@ def render_prefab(name, stage, main_opts, main_x, has_advisor):
         return render_workshop_crane(stage, main_opts)
     if name == "xmas_story":
         return render_xmas_story(stage, main_opts)
+    if name == "gift_exchange":
+        return render_gift_exchange(stage, main_opts)
     return ""

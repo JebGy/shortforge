@@ -106,7 +106,7 @@ function fit(el, text, maxSize, maxW) {
   el.setAttribute('font-size', Math.max(12, Math.min(maxSize, Math.floor(maxW / (n * 0.62)))));
 }
 function setFace(face) {
-  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-', 'xsm-'].forEach(pre => {
+  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-', 'xsm-', 'gem-'].forEach(pre => {
     ['shock', 'stress', 'happy'].forEach(k => {
       const e = $(pre + k);
       if (e) e.setAttribute('opacity', k === face ? '1' : '0');
@@ -421,6 +421,55 @@ function updatePrefabState(pf, T, t) {
       }
       if ($('xs-eb-txt')) $('xs-eb-txt').textContent = xm.elf_msg || (ok ? '✅ ¡EN EL SIRE AL TOQUE!' : '📱 ¡NO FIGURA EN EL SIRE!');
     }
+  } else if (pf === 'gift_exchange') {
+    const gf = pd.gift || {};
+    const mode = gf.mode || 'calendar_hook';
+    const q = t - T.t0;
+    const isHook = mode === 'calendar_hook';
+    const isRet = mode === 'return_door' || mode === 'happy_swap';
+    const isPan = mode === 'panic_ledger';
+    const isSync = mode === 'credit_sync';
+    if ($('ge-hook-view')) $('ge-hook-view').style.display = isHook ? '' : 'none';
+    if ($('ge-return-view')) $('ge-return-view').style.display = isRet ? '' : 'none';
+    if ($('ge-panic-view')) $('ge-panic-view').style.display = isPan ? '' : 'none';
+    if ($('ge-sync-view')) $('ge-sync-view').style.display = isSync ? '' : 'none';
+    if ($('ge-seller-wrap')) {
+      $('ge-seller-wrap').style.display = (isRet || isPan) ? '' : 'none';
+      if (isPan) $('ge-seller-wrap').setAttribute('transform', 'translate(540,815) scale(0.96)');
+      else if (isRet) $('ge-seller-wrap').setAttribute('transform', 'translate(245,905) scale(0.84)');
+    }
+    if (isHook && $('ge-hook-box')) {
+      const wob = Math.sin(t * 13) * 3.2;
+      const hop = Math.abs(Math.sin(t * 6.5)) * 12;
+      $('ge-hook-box').setAttribute('transform', `translate(530,${(965 - hop).toFixed(1)}) rotate(${wob.toFixed(2)})`);
+    }
+    if (isRet) {
+      const happy = mode === 'happy_swap';
+      const clX = mode === 'return_door' ? lerp(955, 730, easeOutCubic(clamp(q / 0.55, 0, 1))) : 730;
+      if ($('ge-client')) $('ge-client').setAttribute('transform', `translate(${clX.toFixed(1)},905) scale(0.86)`);
+      if ($('ge-cl-awkward')) $('ge-cl-awkward').setAttribute('opacity', happy ? '0' : '1');
+      if ($('ge-cl-happy')) $('ge-cl-happy').setAttribute('opacity', happy ? '1' : '0');
+      if ($('ge-cl-tiny')) $('ge-cl-tiny').setAttribute('opacity', happy ? '0' : '1');
+      if ($('ge-cl-newbox')) $('ge-cl-newbox').setAttribute('opacity', happy ? '1' : '0');
+      if ($('ge-open-box')) $('ge-open-box').setAttribute('opacity', happy ? '0' : '1');
+      if ($('ge-door-bell')) $('ge-door-bell').setAttribute('transform', `rotate(${(Math.sin(t * 16) * 14).toFixed(1)} 122 -10)`);
+      if ($('ge-cb-bg')) $('ge-cb-bg').setAttribute('stroke', happy ? '#cdff2a' : '#facc15');
+      if ($('ge-cb-txt')) $('ge-cb-txt').textContent = gf.bub || (happy ? '🎉 ¡CAMBIO PERFECTO, GRACIAS!' : '😅 ¡MI SOBRINO YA CRECIÓ!');
+    }
+    if (isSync) {
+      const p = easeOutCubic(clamp((q - 0.35) / 1.15, 0, 1));
+      const bx = lerp(-65, 226, p);
+      const by = 338 - Math.sin(Math.PI * p) * 75;
+      if ($('ge-fly-box')) {
+        $('ge-fly-box').setAttribute('transform', `translate(${bx.toFixed(1)},${by.toFixed(1)}) rotate(${((1 - p) * -12).toFixed(1)})`);
+        $('ge-fly-box').setAttribute('opacity', p > 0.96 ? '0.92' : '1');
+      }
+      if ($('ge-m-cnt')) $('ge-m-cnt').textContent = p > 0.85 ? 'STOCK: 3 ✓' : 'STOCK: 2';
+      if ($('ge-nc-btn')) {
+        const s = 1 + 0.03 * Math.sin(t * 7);
+        $('ge-nc-btn').setAttribute('transform', `translate(28,518) translate(249,46) scale(${s.toFixed(3)}) translate(-249,-46)`);
+      }
+    }
   }
 }
 function setBranches(mode) {
@@ -487,6 +536,8 @@ window.renderFrame = function (f, opts) {
       animateMainRig('wcm', anim, face, t, isTalking, false);
     } else if (pf === 'xmas_story') {
       animateMainRig('xsm', anim, face, t, isTalking, false);
+    } else if (pf === 'gift_exchange') {
+      animateMainRig('gem', anim, face, t, isTalking, false);
     } else if (pf === 'studio') {
       const sch = $('st-char'), sadv = $('st-adv');
       const hasAdvOn = Boolean(D.has_advisor && T.advisor_in);

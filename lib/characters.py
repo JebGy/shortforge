@@ -104,6 +104,10 @@ def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1
     elif hat == "cap":
         s.append(f'<path d="M-88 -100 Q-90 -178 0 -178 Q90 -178 88 -100 Z" fill="{hat_color}" stroke="#131313" stroke-width="8"/>')
         s.append(f'<path d="M-92 -104 L92 -104 L108 -94 L-92 -94 Z" fill="{_shade(hat_color, 0.85)}" stroke="#131313" stroke-width="6"/>')
+    elif hat == "santa":
+        s.append('<path d="M-86 -102 Q-42 -204 52 -186 L88 -112 Z" fill="#dc2626" stroke="#131313" stroke-width="8"/>')
+        s.append('<rect x="-92" y="-116" width="184" height="30" rx="15" fill="#fefefe" stroke="#131313" stroke-width="7"/>')
+        s.append('<circle cx="80" cy="-150" r="21" fill="#fefefe" stroke="#131313" stroke-width="7"/>')
     else:
         s.append(f'<path d="M-88 -84 Q-68 -172 0 -168 Q68 -172 88 -84 Q42 -120 0 -114 Q-42 -120 -88 -84 Z" fill="{hair}" stroke="#131313" stroke-width="8"/>')
     s.append('<ellipse cx="-50" cy="-42" rx="16" ry="9" fill="#f87171" opacity="0.42"/>')
