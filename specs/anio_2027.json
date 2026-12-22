@@ -1,0 +1,116 @@
+{
+  "out_dir": "Balance2027",
+  "filename": "balance-2027-engine.mp4",
+  "audio": "samples/anio_2027.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "gift_exchange",
+    "header": "🎆 PROPÓSITO 2027",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge"
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "El único propósito de Año Nuevo que sí te va a dejar más plata y tiempo en enero.",
+    "Quédate, si ya te cansaste de vivir pegado al mostrador.",
+    "De nada sirve prometer viajes o gimnasio si no puedes salir dos horas porque tu tienda se desordena.",
+    "Para arrancar el 2027 libre, necesitas permisos por cajero, cierre de turno claro y seguimiento de envíos.",
+    "En 30 minutos, los asesores de ApexCorp te configuran Apex Balance en vivo según tu rubro.",
+    "Recupérate a ti mismo este Año Nuevo sin descuidar un solo sol.",
+    "Síguenos para más, comenta 2027 y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "gift_exchange", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "🎆", "lbl": "2027", "tone": "ok" },
+      "gift": {
+        "mode": "calendar_hook",
+        "cal_top": "AÑO NUEVO", "cal_big": "2027", "cal_sub": "META REAL",
+        "box": "⏳ TU TIEMPO", "tag_top": "ENERO OK ✓", "tag_bot": "MÁS PLATA"
+      },
+      "cards": [
+        { "text": "🎆 EL PROPÓSITO QUE SÍ DEJA PLATA", "style": "dark_gold", "at_word": "proposito" }
+      ],
+      "sfx": [{ "at_word": "enero", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "medium", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "main_face": "stress",
+      "anim": "head_hold",
+      "badge": { "ico": "😫", "lbl": "MOSTRADOR", "tone": "warn" },
+      "cards": [
+        { "text": "😫 ¿CANSADO DE VIVIR EN EL MOSTRADOR?", "style": "amber_dark", "at_word": "mostrador" }
+      ],
+      "sfx": [{ "at_word": "mostrador", "type": "thud" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "chaos_desk", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "⛓️", "lbl": "ATRAPADO", "tone": "bad" },
+      "chaos": { "t1": "GYM / VIAJES ❌", "t2": "TIENDA DESORDENADA" },
+      "cards": [
+        { "text": "⛓️ NO SALES 2 HORAS POR EL DESORDEN", "style": "red_solid", "at_word": "salir" }
+      ],
+      "sfx": [{ "at_word": "desordena", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "🔑", "lbl": "CONTROL", "tone": "ok" },
+      "ui": {
+        "badge": "2027 LIBRE ✓",
+        "mods": "CAJA ✓ ROLES ✓ TRACKING ✓",
+        "total": "ORDEN ✓",
+        "pay": "PERMISOS + TURNOS ✓",
+        "btn": "RASTREO TRACKING ✓",
+        "msg": "✓ TIENDA ORDENADA SIN TI EN CAJA",
+        "sub": "PERMISOS · TURNOS · SEGUIMIENTO"
+      },
+      "switches": [
+        { "label": "PERMISOS CAJERO ✓", "on_at": 0.3 },
+        { "label": "TURNOS + ENVÍOS ✓", "on_at": 1.6 }
+      ],
+      "cards": [
+        { "text": "🔑 PERMISOS, TURNOS Y RASTREO", "style": "ok_solid", "at_word": "seguimiento" }
+      ],
+      "sfx": [{ "at_word": "2027", "type": "chime_up", "step": 1 }, { "at_word": "envios", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 4, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "👋", "lbl": "30 MIN", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "SEGÚN TU RUBRO ✓", "status": "1. PERMISOS ✓  2. TURNOS ✓  3. EN VIVO" },
+      "cards": [
+        { "text": "👋 LISTO EN 30 MIN CON APEXCORP", "style": "neon_solid", "at_word": "asesores" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "rubro", "type": "chime_up", "step": 2 }]
+    },
+    {
+      "at_sentence": 5, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "advisor_in": true, "advisor_tab": "2027 LIBRE ✓",
+      "badge": { "ico": "🥂", "lbl": "LIBRE ✓", "tone": "ok" },
+      "cards": [
+        { "text": "🥂 RECUPERA TU TIEMPO ESTE 2027", "style": "green_neon", "at_word": "nuevo" }
+      ],
+      "sfx": [{ "at_word": "sol", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "advisor_in": true, "advisor_tab": "COMENTA 2027",
+      "badge": { "ico": "🚀", "lbl": "DEMO ✓", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "2027",
+    "pill": "ASESORES APEXCORP · AÑO NUEVO 2027",
+    "subtitle": "Permisos · Cierre por turno · Tracking en 30 min"
+  }
+}
