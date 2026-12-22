@@ -1,0 +1,126 @@
+{
+  "out_dir": "BalanceSorteoNavidad",
+  "filename": "balance-sorteo-navidad-engine.mp4",
+  "audio": "samples/sorteo_navidad.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "gift_exchange",
+    "header": "🎁 SORTEO NAVIDAD",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge"
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#16a34a", "apron": "#dc2626", "hat": "santa" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "¿Quieres un mes completo del Plan Pro de Apex Balance, con puesta en marcha incluida, totalmente gratis?",
+    "Este regalo de Navidad está valorizado en 429 soles y puede ser para tu negocio.",
+    "Te activamos 3 usuarios, 2 cajas en vivo, 1,200 comprobantes ante SUNAT, Kardex, compras y cobranzas.",
+    "Todo configurado con los asesores de ApexCorp para que arranques ordenado.",
+    "Requisito obligatorio: ser seguidor de esta cuenta y comentar de qué es tu negocio.",
+    "El comentario con más likes hasta este 24 de diciembre gana, y te escribimos por interno para activarlo.",
+    "Participa ya y conoce los planes en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "gift_exchange", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "🎁", "lbl": "GRATIS", "tone": "ok" },
+      "gift": {
+        "mode": "calendar_hook",
+        "cal_top": "NAVIDAD", "cal_big": "24 DIC", "cal_sub": "GRAN SORTEO",
+        "box": "🎁 PLAN PRO", "tag_top": "GRATIS ✓", "tag_bot": "VALOR S/429"
+      },
+      "cards": [
+        { "text": "🎄 SORTEO NAVIDAD · PLAN PRO", "style": "dark_gold", "delay": 0.1 },
+        { "text": "🎁 1 MES + SETUP GRATIS", "style": "green_neon", "at_word": "gratis" }
+      ],
+      "sfx": [{ "at_word": "gratis", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "medium", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "anim": [[0, "walk_side"], [0.8, "point_up"]],
+      "badge": { "ico": "💰", "lbl": "S/ 429", "tone": "ok" },
+      "cards": [
+        { "text": "💰 VALORIZADO EN S/ 429 GRATIS", "style": "neon_solid", "at_word": "429" }
+      ],
+      "sfx": [{ "at_word": "429", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 2, "intent": "ui", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "⚡", "lbl": "PLAN PRO", "tone": "ok" },
+      "ui": {
+        "badge": "PLAN PRO · GRATIS",
+        "mods": "KARDEX ✓  COMPRAS ✓  IA ✓",
+        "total": "S/ 0.00",
+        "pay": "3 USUARIOS · 2 POS ✓",
+        "btn": "1,200 SUNAT AL MES ✓",
+        "msg": "✓ 1 MES + PUESTA EN MARCHA",
+        "sub": "VALOR S/ 429 → S/ 0 EN ESTE SORTEO"
+      },
+      "switches": [
+        { "label": "3 USUARIOS + 2 POS", "on_at": 0.3 },
+        { "label": "SUNAT + KARDEX ✓", "on_at": 1.6 }
+      ],
+      "cards": [
+        { "text": "✅ TODO INCLUIDO EN PLAN PRO", "style": "ok_solid", "at_word": "cobranzas" }
+      ],
+      "sfx": [{ "at_word": "sunat", "type": "chime_up", "step": 2 }]
+    },
+    {
+      "at_sentence": 3, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "👋", "lbl": "EN VIVO", "tone": "ok" },
+      "call": { "live": "DEMO + SETUP · VIVO", "adv_tab": "PLAN PRO ✓", "status": "1. CUENTA ✓  2. MÓDULOS ✓  3. ORDENADO" },
+      "cards": [
+        { "text": "👋 ASESORES APEXCORP TE LO ACTIVAN", "style": "neon_solid", "at_word": "asesores" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "ordenado", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 4, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "happy",
+      "advisor_in": true, "advisor_tab": "SIGUE Y COMENTA",
+      "badge": { "ico": "🔒", "lbl": "REQUISITO", "tone": "warn" },
+      "follow_pill": true,
+      "cards": [
+        { "text": "1️⃣ REQUISITO: SER SEGUIDOR ✓", "style": "dark_gold", "at_word": "seguidor" },
+        { "text": "2️⃣ COMENTA DE QUÉ ES TU NEGOCIO", "style": "green_neon", "at_word": "comentar" }
+      ],
+      "sfx": [{ "at_word": "seguidor", "type": "pop" }]
+    },
+    {
+      "at_sentence": 5, "prefab": "gift_exchange", "shot": "medium", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "🏆", "lbl": "HASTA 24", "tone": "ok" },
+      "gift": {
+        "mode": "happy_swap",
+        "bub": "❤️ ¡SEGUIDOR + MÁS LIKES GANA!",
+        "newbox": "PRO · 1 MES"
+      },
+      "cards": [
+        { "text": "🏆 MÁS LIKES HASTA EL 24 · DM INTERNO", "style": "ok_solid", "at_word": "likes" }
+      ],
+      "sfx": [{ "at_word": "gana", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "advisor_in": true, "advisor_tab": "PARTICIPA YA 🎄",
+      "badge": { "ico": "🎄", "lbl": "SUERTE ✓", "tone": "ok" },
+      "cards": [
+        { "text": "🎁 PARTICIPA HOY HASTA EL 24 DIC", "style": "neon_solid", "delay": 0.05 }
+      ]
+    }
+  ],
+  "cta": {
+    "start_word": "balance",
+    "keyword": "TU RUBRO",
+    "pill": "SORTEO NAVIDAD · PLAN PRO (S/ 429)",
+    "subtitle": "Sigue la cuenta + comenta tu negocio hasta el 24 dic"
+  }
+}

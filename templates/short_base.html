@@ -442,6 +442,12 @@ function updatePrefabState(pf, T, t) {
       const wob = Math.sin(t * 13) * 3.2;
       const hop = Math.abs(Math.sin(t * 6.5)) * 12;
       $('ge-hook-box').setAttribute('transform', `translate(530,${(965 - hop).toFixed(1)}) rotate(${wob.toFixed(2)})`);
+      if ($('ge-cal-top')) $('ge-cal-top').textContent = gf.cal_top || 'DICIEMBRE';
+      if ($('ge-cal-big')) $('ge-cal-big').textContent = gf.cal_big || '25 - 26';
+      if ($('ge-cal-sub')) $('ge-cal-sub').textContent = gf.cal_sub || 'POST-NAVIDAD';
+      if ($('ge-box-lbl')) $('ge-box-lbl').textContent = gf.box || '🎁 TALLA M';
+      if ($('ge-tag-top')) $('ge-tag-top').textContent = gf.tag_top || 'BOLETA OK';
+      if ($('ge-tag-bot')) $('ge-tag-bot').textContent = gf.tag_bot || 'B001-0412';
     }
     if (isRet) {
       const happy = mode === 'happy_swap';
@@ -455,6 +461,7 @@ function updatePrefabState(pf, T, t) {
       if ($('ge-door-bell')) $('ge-door-bell').setAttribute('transform', `rotate(${(Math.sin(t * 16) * 14).toFixed(1)} 122 -10)`);
       if ($('ge-cb-bg')) $('ge-cb-bg').setAttribute('stroke', happy ? '#cdff2a' : '#facc15');
       if ($('ge-cb-txt')) $('ge-cb-txt').textContent = gf.bub || (happy ? '🎉 ¡CAMBIO PERFECTO, GRACIAS!' : '😅 ¡MI SOBRINO YA CRECIÓ!');
+      if ($('ge-newbox-txt')) $('ge-newbox-txt').textContent = gf.newbox || 'XL · OK ✓';
     }
     if (isSync) {
       const p = easeOutCubic(clamp((q - 0.35) / 1.15, 0, 1));

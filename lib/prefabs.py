@@ -603,7 +603,7 @@ def _gift_client_svg(group_id, x, y, scale=0.84):
         '<rect x="60" y="0" width="22" height="112" fill="#facc15" stroke="#131313" stroke-width="4"/>'
         '<rect x="0" y="42" width="142" height="22" fill="#facc15" stroke="#131313" stroke-width="4"/>'
         '<rect x="10" y="28" width="122" height="44" rx="8" fill="#0a2e0e" stroke="#cdff2a" stroke-width="4"/>'
-        '<text x="71" y="57" font-family="JetBrains Mono" font-size="18" font-weight="800" fill="#cdff2a" text-anchor="middle">XL · OK ✓</text>'
+        '<text id="ge-newbox-txt" x="71" y="57" font-family="JetBrains Mono" font-size="18" font-weight="800" fill="#cdff2a" text-anchor="middle">XL · OK ✓</text>'
         '</g>'
         '</g>'
     )
@@ -634,9 +634,9 @@ def render_gift_exchange(stage, main_opts):
         '<g transform="translate(715,635)">'
         '<rect x="0" y="0" width="280" height="205" rx="22" fill="#fefefe" stroke="#131313" stroke-width="8"/>'
         '<rect x="0" y="0" width="280" height="62" rx="22" fill="#dc2626" stroke="#131313" stroke-width="8"/>'
-        '<text x="140" y="43" font-family="Space Grotesk" font-size="30" font-weight="800" fill="#fefefe" text-anchor="middle">DICIEMBRE</text>'
-        '<text x="140" y="132" font-family="JetBrains Mono" font-size="54" font-weight="800" fill="#131313" text-anchor="middle">25 - 26</text>'
-        '<text x="140" y="178" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#dc2626" text-anchor="middle">POST-NAVIDAD</text>'
+        '<text id="ge-cal-top" x="140" y="43" font-family="Space Grotesk" font-size="30" font-weight="800" fill="#fefefe" text-anchor="middle">DICIEMBRE</text>'
+        '<text id="ge-cal-big" x="140" y="132" font-family="JetBrains Mono" font-size="54" font-weight="800" fill="#131313" text-anchor="middle">25 - 26</text>'
+        '<text id="ge-cal-sub" x="140" y="178" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#dc2626" text-anchor="middle">POST-NAVIDAD</text>'
         '</g>',
         # Mostrador base hook
         '<rect x="-460" y="1125" width="2000" height="1100" fill="#7c2d12" stroke="#131313" stroke-width="9"/>',
@@ -651,15 +651,15 @@ def render_gift_exchange(stage, main_opts):
         '<path d="M-8 -158 C-76 -238 -116 -170 -20 -158 C-86 -170 -86 -246 -8 -158 Z" fill="#facc15" stroke="#131313" stroke-width="6"/>'
         '<path d="M8 -158 C76 -238 116 -170 20 -158 C86 -170 86 -246 8 -158 Z" fill="#facc15" stroke="#131313" stroke-width="6"/>'
         '<rect x="-112" y="18" width="224" height="64" rx="14" fill="#0f172a" stroke="#fef08a" stroke-width="5"/>'
-        '<text x="0" y="60" font-family="JetBrains Mono" font-size="30" font-weight="800" fill="#fef08a" text-anchor="middle">🎁 TALLA M</text>'
+        '<text id="ge-box-lbl" x="0" y="60" font-family="JetBrains Mono" font-size="30" font-weight="800" fill="#fef08a" text-anchor="middle">🎁 TALLA M</text>'
         # Boleta colgando
         '<g transform="translate(155,-45) rotate(8)">'
         '<rect x="0" y="0" width="168" height="190" rx="12" fill="#fefefe" stroke="#131313" stroke-width="7"/>'
         '<rect x="18" y="20" width="132" height="40" rx="8" fill="#0a2e0e"/>'
-        '<text x="84" y="47" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">BOLETA OK</text>'
+        '<text id="ge-tag-top" x="84" y="47" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">BOLETA OK</text>'
         '<line x1="22" y1="84" x2="146" y2="84" stroke="#94a3b8" stroke-width="6"/>'
         '<line x1="22" y1="112" x2="122" y2="112" stroke="#94a3b8" stroke-width="6"/>'
-        '<text x="84" y="158" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#131313" text-anchor="middle">B001-0412</text>'
+        '<text id="ge-tag-bot" x="84" y="158" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#131313" text-anchor="middle">B001-0412</text>'
         '</g></g></g>',
         # --- SUBESCENA B: Puerta de regreso / Cambio feliz (fondo + cliente + caja abierta)
         '<g id="ge-return-view" style="display:none">',
