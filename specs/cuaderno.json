@@ -1,0 +1,132 @@
+{
+  "out_dir": "BalanceCuaderno",
+  "filename": "balance-cuaderno-engine.mp4",
+  "audio": "samples/cuaderno.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "chaos_desk",
+    "header": "📓 3 SEÑALES",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 2 }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Tres señales de que ya superaste el cuaderno, aunque todavía te dé miedo cambiar de sistema.",
+    "Quédate y dime cuántas cumples hoy.",
+    "Uno: cierras tarde sumando boletas, Yapes y gastos a mano, y siempre falta plata.",
+    "Dos: el cliente pide lo que más vendes y te enteras tarde de que se acabó.",
+    "Tres: no puedes salir ni dos horas porque solo tú sabes precios y quién te debe.",
+    "Por suerte, los asesores de ApexCorp te dejan Apex Balance listo en vivo en 30 minutos.",
+    "Ordenas caja, stock y cobranzas sin estrés.",
+    "Síguenos para más, comenta CUADERNO y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "chaos_desk", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "main_face": "shock",
+      "badge": { "ico": "📓", "lbl": "CUADERNO", "tone": "warn" },
+      "chaos": { "t1": "CUADERNO ❌", "t2": "CAOS DE PAPEL" },
+      "cards": [
+        { "text": "📓 ¿SUPERASTE EL CUADERNO?", "style": "dark_gold", "delay": 0.1 },
+        { "text": "⚠️ MIEDO A CAMBIAR DE SISTEMA", "style": "amber_dark", "at_word": "miedo" }
+      ],
+      "sfx": [{ "at_word": "cuaderno", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "medium", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "happy",
+      "anim": [[0, "walk_side"], [0.8, "point_up"]],
+      "badge": { "ico": "👀", "lbl": "3 SEÑALES", "tone": "ok" },
+      "cards": [
+        { "text": "👀 DIME CUÁNTAS CUMPLES HOY", "style": "dark_white", "at_word": "cuantas" }
+      ],
+      "sfx": [{ "at_word": "hoy", "type": "chime_up", "step": 0 }]
+    },
+    {
+      "at_sentence": 2, "prefab": "counter", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "1️⃣", "lbl": "DESCUADRE", "tone": "bad" },
+      "desk_left": ["DESCUADRE ❌", "FALTA PLATA"],
+      "desk_right_count": 1,
+      "cards": [
+        { "text": "1️⃣ CIERRAS TARDE SUMANDO A MANO", "style": "red_dark", "delay": 0.1 },
+        { "text": "💸 Y SIEMPRE FALTA PLATA", "style": "red_solid", "at_word": "falta" }
+      ],
+      "sfx": [{ "at_word": "yapes", "type": "error_buzz" }, { "at_word": "plata", "type": "thud" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "counter", "shot": "medium", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": false, "main_face": "shock",
+      "badge": { "ico": "2️⃣", "lbl": "STOCK: 0", "tone": "bad" },
+      "wall_state": "bad",
+      "desk_left": ["AGOTADO ❌", "SIN STOCK"],
+      "desk_right_count": 0,
+      "cards": [
+        { "text": "2️⃣ SE ACABÓ LO QUE MÁS VENDES", "style": "red_alert", "at_word": "acabo" }
+      ],
+      "sfx": [{ "at_word": "acabo", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "studio", "shot": "closeup_main", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": [[0, "head_hold"], [1.8, "shrug"]],
+      "badge": { "ico": "3️⃣", "lbl": "ATRAPADO", "tone": "bad" },
+      "cards": [
+        { "text": "3️⃣ NO PUEDES SALIR NI 2 HORAS", "style": "red_solid", "at_word": "salir" }
+      ],
+      "sfx": [{ "at_word": "horas", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 5, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "📞", "lbl": "30 MIN", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "SIN ESTRÉS ✓", "status": "1. CATÁLOGO ✓  2. CAJA ✓  3. EN VIVO" },
+      "cards": [
+        { "text": "👋 ASESORES APEXCORP · 30 MIN", "style": "neon_solid", "at_word": "asesores" },
+        { "text": "✓ APEX BALANCE LISTO EN VIVO", "style": "green_neon", "at_word": "balance" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "minutos", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 6, "intent": "ui", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "✅", "lbl": "ORDEN ✓", "tone": "ok" },
+      "ui": {
+        "badge": "SIN ESTRÉS ✓",
+        "mods": "CAJA ✓ STOCK ✓ CRÉDITOS ✓",
+        "total": "CUADRE ✓",
+        "pay": "YAPE · PLIN · EFECTIVO ✓",
+        "btn": "TODO BAJO CONTROL ✓",
+        "msg": "✓ CAJA, STOCK Y COBRANZAS",
+        "sub": "ORDEN TOTAL DESDE EL DÍA 1"
+      },
+      "switches": [
+        { "label": "SIN FÓRMULAS ✓", "on_at": 0.25 },
+        { "label": "SIN ESTRÉS ✓", "on_at": 1.1 }
+      ],
+      "cards": [
+        { "text": "✅ CAJA, STOCK Y COBRANZAS AL DÍA", "style": "ok_solid", "at_word": "cobranzas" }
+      ],
+      "sfx": [{ "at_word": "cobranzas", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 7, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "advisor_in": true, "advisor_tab": "LISTO EN VIVO ✓",
+      "badge": { "ico": "🚀", "lbl": "LISTO ✓", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "CUADERNO",
+    "pill": "ASESORES APEXCORP · DEMO 30 MIN",
+    "subtitle": "Caja · Stock · Cobranzas · SUNAT sin estrés"
+  }
+}

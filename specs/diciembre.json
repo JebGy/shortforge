@@ -1,0 +1,132 @@
+{
+  "out_dir": "BalanceDiciembre",
+  "filename": "balance-diciembre-engine.mp4",
+  "audio": "samples/diciembre.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "two_stores",
+    "header": "🎄 TIENDA A VS B",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge"
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#dc2626", "hat": "santa" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "¿Por qué dos tiendas que venden lo mismo terminan diciembre con cuentas tan distintas?",
+    "Quédate, que aquí está la trampa de fin de año.",
+    "Ambas tiendas tuvieron cola todo el mes y celebraron la caja llena.",
+    "Pero la tienda A mezcló Yapes con efectivo, fio sin cobrar y vendió al precio viejo.",
+    "En enero, le tocó pagar al proveedor y no le alcanzó la plata.",
+    "La tienda B llamó a los asesores de ApexCorp y ordenó todo en Apex Balance.",
+    "Controló cada sol en caja, cobranzas y su ganancia real del mes.",
+    "Síguenos para más, comenta DICIEMBRE y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "two_stores", "shot": "wide", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "shock",
+      "badge": { "ico": "🏪", "lbl": "A VS B", "tone": "warn" },
+      "stores": {
+        "mode": "duel_hook",
+        "a1": "VENDIÓ S/ 20,000", "a2": "¿CUÁNTO QUEDÓ? ❓", "a3": "CUADERNO ❌",
+        "b1": "VENDIÓ S/ 20,000", "b2": "¿CUÁNTO QUEDÓ? ✓", "b3": "APEX BALANCE ✓"
+      },
+      "cards": [
+        { "text": "🏪 MISMAS VENTAS… ¿DISTINTA PLATA?", "style": "dark_gold", "at_word": "cuentas" }
+      ],
+      "sfx": [{ "at_word": "distintas", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "medium", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "shock",
+      "anim": [[0, "walk_side"], [0.8, "point_up"]],
+      "badge": { "ico": "🎄", "lbl": "TRAMPA", "tone": "warn" },
+      "cards": [
+        { "text": "🎄 LA TRAMPA DE FIN DE AÑO", "style": "amber_dark", "at_word": "trampa" }
+      ],
+      "sfx": [{ "at_word": "trampa", "type": "chime_up", "step": 0 }]
+    },
+    {
+      "at_sentence": 2, "prefab": "two_stores", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "🥳", "lbl": "LLENO ✓", "tone": "ok" },
+      "stores": {
+        "mode": "both_full",
+        "a1": "FILA TODO EL MES ✓", "a2": "CAJA LLENA 💰", "a3": "FIESTA DIC 🎄",
+        "b1": "FILA TODO EL MES ✓", "b2": "CAJA LLENA 💰", "b3": "FIESTA DIC 🎄"
+      },
+      "cards": [
+        { "text": "🥳 DICIEMBRE CON LA CAJA LLENA", "style": "green_neon", "at_word": "caja" }
+      ],
+      "sfx": [{ "at_word": "caja", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "two_stores", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "❌", "lbl": "TIENDA A", "tone": "bad" },
+      "stores": {
+        "mode": "store_a_chaos",
+        "a1": "YAPE+EFECTIVO MEZCLADO", "a2": "FIÓ SIN COBRAR ❌", "a3": "VENDIÓ AL PRECIO VIEJO"
+      },
+      "cards": [
+        { "text": "❌ TIENDA A MEZCLÓ TODO", "style": "red_dark", "delay": 0.1 },
+        { "text": "📓 FIADOS EN PAPEL + PRECIO VIEJO", "style": "red_solid", "at_word": "precio" }
+      ],
+      "sfx": [{ "at_word": "mezclo", "type": "error_buzz" }, { "at_word": "viejo", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "chaos_desk", "shot": "medium", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "💸", "lbl": "ENERO ❌", "tone": "bad" },
+      "chaos": { "t1": "ENERO: S/ 0 ❌", "t2": "PROVEEDOR IMPAGO" },
+      "cards": [
+        { "text": "💸 ENERO: NO ALCANZÓ NI PARA PAGAR", "style": "red_solid", "at_word": "alcanzo" }
+      ],
+      "sfx": [{ "at_word": "plata", "type": "thud" }]
+    },
+    {
+      "at_sentence": 5, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "📞", "lbl": "TIENDA B", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "TIENDA B ✓", "status": "1. CAJA ✓  2. CRÉDITOS ✓  3. GANANCIA ✓" },
+      "cards": [
+        { "text": "👋 TIENDA B LLAMÓ A APEXCORP", "style": "neon_solid", "at_word": "asesores" },
+        { "text": "✓ ORDENÓ TODO EN APEX BALANCE", "style": "green_neon", "at_word": "balance" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "balance", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 6, "prefab": "two_stores", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "📈", "lbl": "GANÓ ✓", "tone": "ok" },
+      "stores": {
+        "mode": "store_b_win",
+        "a1": "ENERO: SIN PLATA ❌", "a2": "DEBE AL PROVEEDOR ❌", "a3": "CUENTAS ROTAS ❌",
+        "b1": "CAJA POR CANAL ✓", "b2": "COBRANZAS AL DÍA ✓", "b3": "GANANCIA +S/ 6,400 ✓"
+      },
+      "switches": [
+        { "label": "CAJA Y CRÉDITOS ✓", "on_at": 0.25 },
+        { "label": "GANANCIA REAL ✓", "on_at": 1.1 }
+      ],
+      "cards": [
+        { "text": "📊 CONTROLÓ CADA SOL Y SU GANANCIA", "style": "ok_solid", "at_word": "ganancia" }
+      ],
+      "sfx": [{ "at_word": "ganancia", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 7, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "advisor_in": true, "advisor_tab": "GANANCIA REAL ✓",
+      "badge": { "ico": "🎄", "lbl": "LISTO ✓", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "DICIEMBRE",
+    "pill": "ASESORES APEXCORP · CIERRE CON ORDEN",
+    "subtitle": "Caja por canal · Cobranzas · Ganancia real"
+  }
+}

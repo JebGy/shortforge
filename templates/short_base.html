@@ -106,7 +106,7 @@ function fit(el, text, maxSize, maxW) {
   el.setAttribute('font-size', Math.max(12, Math.min(maxSize, Math.floor(maxW / (n * 0.62)))));
 }
 function setFace(face) {
-  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-', 'xsm-', 'gem-'].forEach(pre => {
+  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-', 'xsm-', 'gem-', 'tsm-'].forEach(pre => {
     ['shock', 'stress', 'happy'].forEach(k => {
       const e = $(pre + k);
       if (e) e.setAttribute('opacity', k === face ? '1' : '0');
@@ -470,6 +470,31 @@ function updatePrefabState(pf, T, t) {
         $('ge-nc-btn').setAttribute('transform', `translate(28,518) translate(249,46) scale(${s.toFixed(3)}) translate(-249,-46)`);
       }
     }
+  } else if (pf === 'two_stores') {
+    const st = pd.stores || {};
+    const mode = st.mode || 'duel_hook';
+    const focusA = mode === 'store_a_chaos';
+    const focusB = mode === 'store_b_win';
+    const opA = focusB ? '0.45' : '1';
+    const opB = focusA ? '0.42' : '1';
+    ['ts-duel-a', 'ts-owner-a', 'ts-a-foot'].forEach(id => { if ($(id)) $(id).setAttribute('opacity', opA); });
+    ['ts-duel-b', 'ts-owner-b', 'ts-b-foot'].forEach(id => { if ($(id)) $(id).setAttribute('opacity', opB); });
+    if ($('ts-a-card')) $('ts-a-card').setAttribute('stroke', focusA ? '#ef4444' : '#131313');
+    if ($('ts-b-card')) $('ts-b-card').setAttribute('stroke', focusB ? '#cdff2a' : '#131313');
+    if ($('ts-a-t1')) $('ts-a-t1').textContent = st.a1 || (focusA ? 'YAPE+EFECTIVO ❌' : (focusB ? 'ENERO: SIN PLATA ❌' : 'COLA LLENA 🎄'));
+    if ($('ts-a-t2')) $('ts-a-t2').textContent = st.a2 || (focusA ? 'FIÓ SIN COBRAR ❌' : (focusB ? 'DEBE AL PROVEEDOR' : '¿CUÁNTO QUEDÓ? ❓'));
+    if ($('ts-a-t3')) $('ts-a-t3').textContent = st.a3 || (focusA ? 'PRECIO VIEJO ❌' : (focusB ? 'CUENTAS ROTAS ❌' : 'CUADERNO ❌'));
+    if ($('ts-b-t1')) $('ts-b-t1').textContent = st.b1 || (focusB ? 'CAJA POR CANAL ✓' : 'COLA LLENA 🎄');
+    if ($('ts-b-t2')) $('ts-b-t2').textContent = st.b2 || (focusB ? 'COBRANZAS AL DÍA ✓' : 'APEX BALANCE ✓');
+    if ($('ts-b-t3')) $('ts-b-t3').textContent = st.b3 || (focusB ? 'GANANCIA +S/ 6,400 ✓' : 'ORDEN TOTAL ✓');
+    if ($('ts-vs')) {
+      const s = 1 + 0.05 * Math.sin(t * 7);
+      $('ts-vs').setAttribute('transform', `translate(540,945) scale(${s.toFixed(3)})`);
+    }
+    if ($('ts-ob-body')) {
+      const by = Math.sin(t * 3.0) * 3.2;
+      $('ts-ob-body').setAttribute('transform', `translate(0,${by.toFixed(1)})`);
+    }
   }
 }
 function setBranches(mode) {
@@ -538,6 +563,8 @@ window.renderFrame = function (f, opts) {
       animateMainRig('xsm', anim, face, t, isTalking, false);
     } else if (pf === 'gift_exchange') {
       animateMainRig('gem', anim, face, t, isTalking, false);
+    } else if (pf === 'two_stores') {
+      animateMainRig('tsm', anim, face, t, isTalking, false);
     } else if (pf === 'studio') {
       const sch = $('st-char'), sadv = $('st-adv');
       const hasAdvOn = Boolean(D.has_advisor && T.advisor_in);

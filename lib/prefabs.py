@@ -2,7 +2,7 @@
 from . import characters as ch
 from . import props_scenes as ps
 
-PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange")
+PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange", "two_stores")
 
 INTENT_MAP = {
     "store": "counter",
@@ -43,6 +43,10 @@ INTENT_MAP = {
     "return": "gift_exchange",
     "cambio": "gift_exchange",
     "devolucion": "gift_exchange",
+    "two_stores": "two_stores",
+    "duel": "two_stores",
+    "tiendas": "two_stores",
+    "versus": "two_stores",
 }
 
 
@@ -759,6 +763,98 @@ def render_gift_exchange(stage, main_opts):
     ])
 
 
+def _store_b_char(x, y, scale=0.68):
+    return (
+        f'<g id="ts-owner-b" transform="translate({x},{y}) scale({scale})">'
+        '<g id="ts-ob-body">'
+        '<rect x="-112" y="22" width="224" height="220" rx="42" fill="#0f766e" stroke="#131313" stroke-width="9"/>'
+        '<polygon points="-36,22 36,22 0,92" fill="#cdff2a" stroke="#131313" stroke-width="6"/>'
+        '<circle cx="-86" cy="-64" r="19" fill="#efb385" stroke="#131313" stroke-width="8"/>'
+        '<circle cx="86" cy="-64" r="19" fill="#efb385" stroke="#131313" stroke-width="8"/>'
+        '<circle cx="0" cy="-68" r="84" fill="#efb385" stroke="#131313" stroke-width="9"/>'
+        '<path d="M-84 -86 Q-62 -164 0 -160 Q62 -164 84 -86 Q38 -118 0 -114 Q-38 -118 -84 -86 Z" fill="#1f1612" stroke="#131313" stroke-width="8"/>'
+        '<path d="M-80 -106 Q-36 -196 48 -180 L78 -112 Z" fill="#16a34a" stroke="#131313" stroke-width="7"/>'
+        '<rect x="-86" y="-118" width="172" height="26" rx="13" fill="#fefefe" stroke="#131313" stroke-width="6"/>'
+        '<circle cx="70" cy="-148" r="18" fill="#fefefe" stroke="#131313" stroke-width="6"/>'
+        '<ellipse cx="-48" cy="-42" rx="15" ry="8" fill="#f87171" opacity="0.4"/>'
+        '<ellipse cx="48" cy="-42" rx="15" ry="8" fill="#f87171" opacity="0.4"/>'
+        '<path d="M-42 -78 Q-30 -92 -18 -78" fill="none" stroke="#131313" stroke-width="8" stroke-linecap="round"/>'
+        '<path d="M18 -78 Q30 -92 42 -78" fill="none" stroke="#131313" stroke-width="8" stroke-linecap="round"/>'
+        '<path d="M-24 -30 Q0 -8 24 -30 Z" fill="#131313" stroke="#131313" stroke-width="5"/>'
+        '</g></g>'
+    )
+
+
+def render_two_stores(stage, main_opts):
+    owner_opts = dict(main_opts); owner_opts.setdefault("preset", "dueno")
+    owner_a = ch.main_char(owner_opts, 291, 955, group_id="ts-owner-a", face_prefix="tsm", scale=0.68, full_body=False)
+    stripes_a = "".join(
+        f'<rect x="{18 + i * 70}" y="18" width="35" height="58" rx="6" fill="{"#dc2626" if i % 2 == 0 else "#fefefe"}" stroke="#131313" stroke-width="4"/>'
+        for i in range(6)
+    )
+    stripes_b = "".join(
+        f'<rect x="{18 + i * 70}" y="18" width="35" height="58" rx="6" fill="{"#0a2e0e" if i % 2 == 0 else "#cdff2a"}" stroke="#131313" stroke-width="4"/>'
+        for i in range(6)
+    )
+    return "\n".join([
+        '<g id="prefab-two_stores" class="prefab-group" style="display:none">',
+        # --- TIENDA A (Izquierda)
+        '<g id="ts-duel-a" transform="translate(64,580)">'
+        '<rect id="ts-a-card" x="0" y="0" width="454" height="780" rx="28" fill="#fef3c7" stroke="#131313" stroke-width="8"/>',
+        stripes_a,
+        '<rect x="24" y="92" width="406" height="62" rx="14" fill="#991b1b" stroke="#131313" stroke-width="5"/>',
+        '<text x="227" y="133" font-family="Space Grotesk" font-size="30" font-weight="800" fill="#fef08a" text-anchor="middle">🏪 TIENDA A</text>',
+        '<rect x="24" y="168" width="406" height="54" rx="12" fill="#0f172a"/>',
+        '<text id="ts-a-sales" x="227" y="203" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#fefefe" text-anchor="middle">VENTAS: S/ 20,000</text>',
+        '<clipPath id="ts-clip-a"><rect x="84" y="802" width="414" height="315" rx="18"/></clipPath>',
+        '</g>',
+        '<g clip-path="url(#ts-clip-a)">',
+        owner_a,
+        '</g>',
+        # Mostrador y estado dinamico Tienda A
+        '<g id="ts-a-foot" transform="translate(64,1095)">'
+        '<rect x="0" y="0" width="454" height="265" rx="26" fill="#7c2d12" stroke="#131313" stroke-width="8"/>',
+        '<rect x="0" y="0" width="454" height="28" fill="#d97706" stroke="#131313" stroke-width="6"/>',
+        '<rect id="ts-a-box1" x="22" y="48" width="410" height="58" rx="12" fill="#1e293b" stroke="#facc15" stroke-width="4"/>',
+        '<text id="ts-a-t1" x="227" y="86" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#fef08a" text-anchor="middle">COLA LLENA 🎄</text>',
+        '<rect id="ts-a-box2" x="22" y="118" width="410" height="58" rx="12" fill="#450a0a" stroke="#ef4444" stroke-width="4"/>',
+        '<text id="ts-a-t2" x="227" y="156" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#fecaca" text-anchor="middle">¿CUÁNTO QUEDÓ? ❓</text>',
+        '<rect id="ts-a-box3" x="22" y="188" width="410" height="58" rx="12" fill="#450a0a" stroke="#ef4444" stroke-width="4"/>',
+        '<text id="ts-a-t3" x="227" y="226" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#f87171" text-anchor="middle">CUADERNO Y PAPEL ❌</text>',
+        '</g>',
+        # --- TIENDA B (Derecha)
+        '<g id="ts-duel-b" transform="translate(562,580)">'
+        '<rect id="ts-b-card" x="0" y="0" width="454" height="780" rx="28" fill="#fef3c7" stroke="#131313" stroke-width="8"/>',
+        stripes_b,
+        '<rect x="24" y="92" width="406" height="62" rx="14" fill="#0a2e0e" stroke="#131313" stroke-width="5"/>',
+        '<text x="227" y="133" font-family="Space Grotesk" font-size="30" font-weight="800" fill="#cdff2a" text-anchor="middle">🏪 TIENDA B</text>',
+        '<rect x="24" y="168" width="406" height="54" rx="12" fill="#0f172a"/>',
+        '<text id="ts-b-sales" x="227" y="203" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#cdff2a" text-anchor="middle">VENTAS: S/ 20,000</text>',
+        '<clipPath id="ts-clip-b"><rect x="582" y="802" width="414" height="315" rx="18"/></clipPath>',
+        '</g>',
+        '<g clip-path="url(#ts-clip-b)">',
+        _store_b_char(789, 955, 0.68),
+        '</g>',
+        # Mostrador y estado dinamico Tienda B
+        '<g id="ts-b-foot" transform="translate(562,1095)">'
+        '<rect x="0" y="0" width="454" height="265" rx="26" fill="#0f172a" stroke="#131313" stroke-width="8"/>',
+        '<rect x="0" y="0" width="454" height="28" fill="#27c93f" stroke="#131313" stroke-width="6"/>',
+        '<rect id="ts-b-box1" x="22" y="48" width="410" height="58" rx="12" fill="#1e293b" stroke="#27c93f" stroke-width="4"/>',
+        '<text id="ts-b-t1" x="227" y="86" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#fefefe" text-anchor="middle">COLA LLENA 🎄</text>',
+        '<rect id="ts-b-box2" x="22" y="118" width="410" height="58" rx="12" fill="#0a2e0e" stroke="#27c93f" stroke-width="4"/>',
+        '<text id="ts-b-t2" x="227" y="156" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">APEX BALANCE ✓</text>',
+        '<rect id="ts-b-box3" x="22" y="188" width="410" height="58" rx="12" fill="#0a2e0e" stroke="#cdff2a" stroke-width="4"/>',
+        '<text id="ts-b-t3" x="227" y="226" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">ORDEN TOTAL ✓</text>',
+        '</g>',
+        # --- Centro VS
+        '<g id="ts-vs" transform="translate(540,945)">'
+        '<circle cx="0" cy="0" r="46" fill="#cdff2a" stroke="#131313" stroke-width="8"/>'
+        '<text x="0" y="12" font-family="Space Grotesk" font-size="32" font-weight="800" fill="#131313" text-anchor="middle">VS</text>'
+        '</g>',
+        "</g>",
+    ])
+
+
 def render_prefab(name, stage, main_opts, main_x, has_advisor):
     if name == "counter":
         return render_counter(stage, main_opts, main_x, has_advisor)
@@ -780,4 +876,6 @@ def render_prefab(name, stage, main_opts, main_x, has_advisor):
         return render_xmas_story(stage, main_opts)
     if name == "gift_exchange":
         return render_gift_exchange(stage, main_opts)
+    if name == "two_stores":
+        return render_two_stores(stage, main_opts)
     return ""
