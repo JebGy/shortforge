@@ -1,0 +1,117 @@
+{
+  "out_dir": "BalanceProveedor",
+  "filename": "balance-proveedor-engine.mp4",
+  "audio": "samples/proveedor.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "studio",
+    "header": "🏦 PROVEEDORES",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge",
+    "left_wall": { "type": "files", "rows": ["RUC SUNAT", "BANCOS/CCI", "CONTACTOS"] },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 1 }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "¿Tienes los números y CCI de tus proveedores regados en 15 chats de WhatsApp?",
+    "Quédate, que un apuro te puede costar miles de soles.",
+    "Cuando toca pagar mercadería rápido, terminas rebuscando capturas viejas sin saber cuál es la cuenta vigente.",
+    "Y un solo depósito mal hecho en campaña te descuadra todo el mes.",
+    "Con los asesores de ApexCorp activas el módulo de proveedores en Apex Balance.",
+    "Validas su RUC ante SUNAT y guardas sus bancos, CCI y contactos oficiales en un solo lugar.",
+    "Síguenos para más, comenta PROVEEDOR y ordena tus pagos en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "studio", "shot": "medium", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "main_face": "shock",
+      "anim": "check_phone",
+      "badge": { "ico": "📱", "lbl": "15 CHATS", "tone": "warn" },
+      "cards": [
+        { "text": "📱 ¿CCI PERDIDO EN 15 CHATS?", "style": "dark_gold", "at_word": "cci" }
+      ],
+      "sfx": [{ "at_word": "whatsapp", "type": "phone_buzz" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "closeup_main", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "shock",
+      "anim": "point_up",
+      "badge": { "ico": "⚠️", "lbl": "APURO", "tone": "warn" },
+      "cards": [
+        { "text": "⚠️ UN APURO CUESTA MILES DE SOLES", "style": "amber_dark", "at_word": "costar" }
+      ],
+      "sfx": [{ "at_word": "soles", "type": "chime_up", "step": 0 }]
+    },
+    {
+      "at_sentence": 2, "prefab": "chaos_desk", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "❌", "lbl": "CHATS", "tone": "bad" },
+      "chaos": { "t1": "¿CCI 2024? ❌", "t2": "CAPTURAS VIEJAS" },
+      "cards": [
+        { "text": "🔍 REBUSCANDO CAPTURAS VIEJAS", "style": "red_dark", "delay": 0.1 },
+        { "text": "❌ SIN SABER LA CUENTA VIGENTE", "style": "red_solid", "at_word": "vigente" }
+      ],
+      "sfx": [{ "at_word": "capturas", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "counter", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "💸", "lbl": "DESCUADRE", "tone": "bad" },
+      "desk_left": ["PAGO ERRADO ❌", "DESCUADRE MES"],
+      "desk_right_count": 1,
+      "cards": [
+        { "text": "💸 UN MAL DEPÓSITO ARRUINA EL MES", "style": "red_solid", "at_word": "descuadra" }
+      ],
+      "sfx": [{ "at_word": "descuadra", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "👋", "lbl": "30 MIN", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "PROVEEDORES ✓", "status": "1. RUC ✓   2. BANCOS ✓   3. CCI ✓" },
+      "cards": [
+        { "text": "👋 ASESORES APEXCORP · APEX BALANCE", "style": "neon_solid", "at_word": "asesores" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "balance", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "intent": "ui", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "🏦", "lbl": "CCI OK", "tone": "ok" },
+      "ui": {
+        "badge": "PROVEEDORES ✓",
+        "mods": "RUC ✓  BANCOS ✓  CCI ✓",
+        "total": "BCP · BBVA",
+        "pay": "CCI + CONTACTOS OK ✓",
+        "btn": "FICHA OFICIAL LISTA ✓",
+        "msg": "✓ RUC VALIDADO ANTE SUNAT",
+        "sub": "BANCOS, CCI Y CONTACTOS EN 1 LUGAR"
+      },
+      "switches": [
+        { "label": "RUC SUNAT ✓", "on_at": 0.3 },
+        { "label": "CCI GUARDADO ✓", "on_at": 1.5 }
+      ],
+      "cards": [
+        { "text": "🏦 BANCOS, CCI Y CONTACTOS EN 1 LUGAR", "style": "ok_solid", "at_word": "lugar" }
+      ],
+      "sfx": [{ "at_word": "sunat", "type": "chime_up", "step": 2 }, { "at_word": "lugar", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "advisor_in": true, "advisor_tab": "PAGOS AL DÍA ✓",
+      "badge": { "ico": "✅", "lbl": "LISTO ✓", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "PROVEEDOR",
+    "pill": "ASESORES APEXCORP · PROVEEDORES",
+    "subtitle": "RUC SUNAT · Bancos y CCI · Contactos en 1 lugar"
+  }
+}
