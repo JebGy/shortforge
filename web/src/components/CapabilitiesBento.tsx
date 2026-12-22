@@ -127,23 +127,24 @@ export function CapabilitiesBento() {
                 className="text-accent-text-light dark:text-accent"
               />
               <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-ink-light dark:text-ink-dark">
-                Rig articulado y 6 prefabs de escena
+                Rig articulado y 11 prefabs de escena
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-light dark:text-muted-dark">
                 Extremidades con respiración, parpadeo, talk_lip y 9 poses
-                (walk_side, head_hold, shock_jump, point_up, check_phone,
-                carry_box, present_open, shrug) combinadas con 6 prefabs y
-                planos de cámara.
+                combinadas con 11 prefabs parametrizables (incluidos ruta,
+                taller, duelo entre tiendas, devoluciones y escenas navideñas)
+                y 22 specs de ejemplo.
               </p>
               <p className="mt-5 font-mono text-xs text-muted-light dark:text-muted-dark">
-                counter, chaos_desk, call_live, ui_focus, split_screen, studio
+                counter, chaos_desk, call_live, ui_focus, split_screen, studio,
+                road_stop, workshop_crane, xmas_story, gift_exchange, two_stores
               </p>
             </div>
             <div className="sm:col-span-5">
               <div className="mx-auto max-w-[190px] overflow-hidden rounded-2xl border border-border-light bg-[#111315] dark:border-border-dark">
                 <img
-                  src="/assets/frame-ui.webp"
-                  alt="Render real mostrando switches y panel de punto de venta SVG"
+                  src="/assets/prefab-gift.webp"
+                  alt="Render real del prefab gift_exchange con cliente y mostrador de cambios"
                   className="aspect-[9/16] w-full object-cover"
                 />
               </div>
@@ -172,8 +173,8 @@ export function CapabilitiesBento() {
             <div className="lg:col-span-7">
               <div className="overflow-hidden rounded-2xl border border-border-light dark:border-border-dark">
                 <img
-                  src="/assets/qa-rig.webp"
-                  alt="Grilla QA 6x4 generada en modo silencioso mostrando las 9 poses del rig articulado"
+                  src="/assets/qa-diciembre.webp"
+                  alt="Grilla QA 6x4 combinando duelo two_stores, escritorio, videollamada y studio"
                   className="aspect-[16/9] w-full object-cover object-top"
                 />
               </div>

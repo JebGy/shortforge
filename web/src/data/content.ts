@@ -14,35 +14,35 @@ export interface HeroStageFrame {
 export const HERO_FRAMES: HeroStageFrame[] = [
   {
     id: 'solucion',
-    label: 'Asesor',
-    image: '/assets/rig-present.webp',
-    alt: 'Personaje articulado con brazos abiertos y asesor saludando en piso de estudio',
-    caption: 'anim: "present_open" + advisor saludando',
-    meta: 'studio / 1080x1920',
+    label: 'Duelo',
+    image: '/assets/prefab-duel.webp',
+    alt: 'Escena two_stores comparando Tienda A y Tienda B con marcador VS',
+    caption: 'prefab: "two_stores" con foco dinámico',
+    meta: 'diciembre / 1080x1920',
   },
   {
     id: 'calma',
-    label: 'Caminar',
-    image: '/assets/rig-walk.webp',
-    alt: 'Personaje de cuerpo entero realizando ciclo de caminata lateral con piernas articuladas',
-    caption: 'anim: "walk_side" con piernas y sombra',
-    meta: 'studio / 1080x1920',
+    label: 'Ruta',
+    image: '/assets/prefab-road.webp',
+    alt: 'Camión de reparto detenido en control vial con policía preguntando por la guía',
+    caption: 'prefab: "road_stop" con camión animado',
+    meta: 'guia / 1080x1920',
   },
   {
     id: 'alerta',
-    label: 'Estrés',
-    image: '/assets/rig-head-hold.webp',
-    alt: 'Personaje con manos en las sienes, rostro estresado y fondo frío',
-    caption: 'anim: "head_hold" y wall: "cold"',
-    meta: 'studio / 1080x1920',
+    label: 'Taller',
+    image: '/assets/prefab-crane.webp',
+    alt: 'Mecánico con camión grúa en escena de taller y control de costos',
+    caption: 'prefab: "workshop_crane" en obra',
+    meta: 'taller / 1080x1920',
   },
   {
     id: 'tension',
-    label: 'Celular',
-    image: '/assets/rig-phone.webp',
-    alt: 'Personaje sosteniendo un smartphone frente al pecho mirando hacia abajo',
-    caption: 'anim: "check_phone" con prop en mano',
-    meta: 'studio / 1080x1920',
+    label: 'Navidad',
+    image: '/assets/prefab-xmas.webp',
+    alt: 'Santa en trineo con renos sobrevolando la tienda en escena nocturna',
+    caption: 'prefab: "xmas_story" con trineo y renos',
+    meta: 'navidad / 1080x1920',
   },
 ];
 
@@ -84,13 +84,13 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     id: 'compile',
     label: 'Compilar',
     module: 'lib/prefabs.py + lib/timeline.py + lib/scene_builder.py',
-    title: '6 prefabs, cámara y rig articulado en HTML',
+    title: '11 prefabs, cámara y rig articulado en HTML',
     summary:
-      'Resuelve tomas, selector de prefab por intent, planos de cámara, poses del rig con extremidades y genera scene.html gobernado por renderFrame(f).',
-    log: `[2/5] TIMELINE_OK (9 tomas, 9 cards, 0 switches, cta@18.00s)`,
-    image: '/assets/qa-rig.webp',
-    imageAlt: 'Hoja QA mostrando las 9 animaciones del rig articulado en prefab studio',
-    imageCaption: 'Respiración, parpadeo, talk_lip y 9 poses compiladas de forma determinística.',
+      'Resuelve tomas, selector por intent, planos de cámara, poses del rig con extremidades y genera scene.html gobernado por renderFrame(f).',
+    log: `[2/5] TIMELINE_OK (8 tomas, 11 cards, 0 switches, cta@33.10s)`,
+    image: '/assets/qa-diciembre.webp',
+    imageAlt: 'Hoja QA mostrando múltiples prefabs en el caso diciembre: two_stores, chaos_desk, call_live y studio',
+    imageCaption: 'Un mismo guion alterna duelos, escritorio, videollamada y rig de cuerpo entero.',
   },
   {
     id: 'mix',
@@ -134,7 +134,7 @@ export const SPEC_SECTIONS = [
   {
     id: 'stage',
     label: 'stage',
-    description: 'Prefab base (6 disponibles), header, widget superior y props del mostrador.',
+    description: 'Prefab base (11 disponibles), header, widget superior y props del mostrador.',
     code: `"stage": {
   "prefab": "counter",
   "header": "MINIMARKET",
@@ -149,11 +149,12 @@ export const SPEC_SECTIONS = [
   {
     id: 'characters',
     label: 'characters',
-    description: '4 presets SVG articulados con extremidades, parpadeo, talk_lip y asesor.',
+    description: '4 presets SVG articulados (con gorros chef, cap o santa), talk_lip y asesor.',
     code: `"characters": {
   "main": {
     "preset": "dueno",
     "apron": "#0f766e",
+    "hat": "santa",
     "mustache": true
   },
   "advisor": {
@@ -164,20 +165,20 @@ export const SPEC_SECTIONS = [
   {
     id: 'tomas',
     label: 'tomas[]',
-    description: 'Prefab por intent, plano de cámara, pose corporal (anim) y SFX por palabra.',
+    description: 'Cambia de prefab por toma o intent, plano de cámara, pose corporal y SFX por palabra.',
     code: `{
   "at_sentence": 2,
-  "prefab": "studio",
+  "prefab": "road_stop",
   "shot": "medium",
   "cam_move": "push_in",
   "mood": "tense",
   "wall": "cold",
-  "main_face": "stress",
-  "anim": "head_hold",
+  "main_face": "shock",
+  "anim": "check_phone",
   "cards": [
-    { "text": "PROVEEDOR SUBIÓ EL PRECIO", "style": "red_dark", "delay": 0.2 }
+    { "text": "CONTROL EN RUTA: ¿SU GUÍA?", "style": "red_dark", "delay": 0.2 }
   ],
-  "sfx": [{ "at_word": "precio", "type": "error_buzz" }]
+  "sfx": [{ "at_word": "guía", "type": "error_buzz" }]
 }`,
   },
   {
@@ -195,28 +196,40 @@ export const SPEC_SECTIONS = [
 
 export const GALLERY_FRAMES = [
   {
+    src: '/assets/prefab-duel.webp',
+    alt: 'Duelo comparativo entre Tienda A y Tienda B con marcador VS',
+    title: 'Duelo entre tiendas',
+    meta: 'prefab: "two_stores"',
+  },
+  {
+    src: '/assets/prefab-road.webp',
+    alt: 'Control vial con camión de reparto y policía preguntando por la guía',
+    title: 'Control en ruta',
+    meta: 'prefab: "road_stop"',
+  },
+  {
+    src: '/assets/prefab-crane.webp',
+    alt: 'Mecánico frente a camión grúa en taller',
+    title: 'Taller y grúa',
+    meta: 'prefab: "workshop_crane"',
+  },
+  {
+    src: '/assets/prefab-xmas.webp',
+    alt: 'Santa y renos sobrevolando la tienda en escena nocturna',
+    title: 'Trineo navideño',
+    meta: 'prefab: "xmas_story"',
+  },
+  {
+    src: '/assets/prefab-gift.webp',
+    alt: 'Cambio de regalo post Navidad con cliente y mostrador',
+    title: 'Cambios y Kardex',
+    meta: 'prefab: "gift_exchange"',
+  },
+  {
     src: '/assets/rig-walk.webp',
-    alt: 'Personaje de cuerpo entero caminando con piernas y brazos alternados',
-    title: 'Caminata lateral',
+    alt: 'Personaje de cuerpo entero caminando con piernas articuladas',
+    title: 'Rig articulado',
     meta: 'anim: "walk_side"',
-  },
-  {
-    src: '/assets/rig-head-hold.webp',
-    alt: 'Personaje estresado sosteniéndose la cabeza con fondo frío',
-    title: 'Manos a la cabeza',
-    meta: 'anim: "head_hold"',
-  },
-  {
-    src: '/assets/rig-phone.webp',
-    alt: 'Personaje sosteniendo un celular brillante frente al torso',
-    title: 'Revisión de celular',
-    meta: 'anim: "check_phone"',
-  },
-  {
-    src: '/assets/rig-present.webp',
-    alt: 'Personaje principal con brazos abiertos junto al asesor saludando',
-    title: 'Presentación con asesor',
-    meta: 'anim: "present_open"',
   },
   {
     src: '/assets/frame-ui.webp',
@@ -224,25 +237,19 @@ export const GALLERY_FRAMES = [
     title: 'Prefab ui_focus',
     meta: 'prefab: "ui_focus"',
   },
-  {
-    src: '/assets/frame-cta.webp',
-    alt: 'Pantalla final CTA con barra de comentario animada y botón',
-    title: 'End Card con tipeo',
-    meta: 'cta.keyword',
-  },
 ];
 
 export const ROADMAP_ITEMS = [
   {
-    title: 'Tanda 2: exteriores y planos nuevos',
+    title: 'Más locaciones y planos de cámara',
     detail:
-      'Nuevos prefabs street_walk (calle con parallax), warehouse_aisle, phone_macro, customer_line y two_shot_talk con cámara tracking_side y over_shoulder.',
+      'Sumar street_walk (calle con parallax), warehouse_aisle, phone_macro y customer_line junto a movimientos tracking_side y over_shoulder.',
     status: 'Siguiente',
   },
   {
-    title: 'Tanda 3: escenas de detalle y ritmo',
+    title: 'Transiciones y ritmo editorial',
     detail:
-      'Prefabs store_front, backoffice_night, receipt_zoom, delivery_route y kinetic_minimal, más transiciones focus_rack y wipe_transition.',
+      'Agregar kinetic_minimal, receipt_zoom, focus_rack y wipe_transition para variar aún más el montaje entre tomas.',
     status: 'Planeado',
   },
   {

@@ -69,14 +69,14 @@ shortforge/
 │   ├── __init__.py
 │   ├── audio_pipeline.py       # Whisper cacheado, síntesis de música/SFX, VAD ducking y mezcla
 │   ├── characters.py           # Rig SVG articulado con extremidades, parpadeo, talk_lip y props
-│   ├── prefabs.py              # Registro, selector por intent y 6 prefabs de escena SVG
+│   ├── prefabs.py              # Registro, selector por intent y 11 prefabs de escena SVG
 │   ├── props_scenes.py         # Fondos, header, widgets, pared izquierda y mostrador SVG
 │   ├── scene_builder.py        # Ensamblaje de SVG + HUD + CTA en templates/short_base.html
 │   ├── timeline.py             # Alineación Whisper, subtítulos, tomas, animaciones y cámara
 │   └── validator_render.py     # Check geométrico, render paralelo (Playwright), mux y QA sheet
 ├── templates/
 │   └── short_base.html         # Runtime 1080x1920 (prefabs, cámara, rig articulado, subtítulos)
-├── specs/                      # 10 specs de ejemplo (incluye demo_anims.json sin audio)
+├── specs/                      # 22 specs de ejemplo (incluye demo_anims.json sin audio)
 └── web/                        # Landing desplegable (Vite + React + Tailwind v4 + Motion)
 ```
 
@@ -183,7 +183,7 @@ Todos los personajes (`main` y `advisor`) incluyen **extremidades articuladas** 
 | `pollero` | `apron` | `#fefefe` | `#dc2626` | `#334155` | `#1f2937` | `false` | `"chef"` | `false` |
 | `cajero` | `collar` | `#1e3a8a` | `null` | `#1c1917` | `#0f172a` | `false` | `null` | `false` |
 
-Atributos personalizables en `characters.main`: `preset`, `body` (`"apron"` \| `"collar"`), `shirt`, `apron`, `hair`, `pants`, `skin`, `mustache` (`bool`), `bob` (`bool`), `hat` (`"chef"` \| `"cap"` \| `null`), `hat_color`, `cap` (atajo: establece `hat="cap"` y `hat_color=<valor>`).
+Atributos personalizables en `characters.main`: `preset`, `body` (`"apron"` \| `"collar"`), `shirt`, `apron`, `hair`, `pants`, `skin`, `mustache` (`bool`), `bob` (`bool`), `hat` (`"chef"` \| `"cap"` \| `"santa"` \| `null`), `hat_color`, `cap` (atajo: establece `hat="cap"` y `hat_color=<valor>`).
 
 - **`advisor`**: incluir `"advisor": {}` (o `{"preset": "asesor_apexcorp"}`) habilita al personaje asesor con tablet en escena; respira, parpadea de forma desfasada y saluda con el brazo al entrar (`advisor_in: true`).
 
@@ -220,13 +220,13 @@ Si no se especifican en una toma, **se heredan automáticamente de la toma anter
 
 | Campo | Valores / Estructura | Descripción |
 | :--- | :--- | :--- |
-| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` \| `"studio"` \| `"road_stop"` \| `"workshop_crane"` \| `"xmas_story"` | Cambia el escenario activo de la toma (se hereda a las siguientes si no cambia). |
-| `intent` | `"store"` \| `"chaos"` \| `"call"` \| `"ui"` \| `"compare"` \| `"studio"` \| `"road"` \| `"workshop"` \| `"xmas"` | Selector automático de prefab cuando no se indica `prefab` explícito. |
+| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` \| `"studio"` \| `"road_stop"` \| `"workshop_crane"` \| `"xmas_story"` \| `"gift_exchange"` \| `"two_stores"` | Cambia el escenario activo de la toma (se hereda a las siguientes si no cambia). |
+| `intent` | `"store"` \| `"chaos"` \| `"call"` \| `"ui"` \| `"compare"` \| `"studio"` \| `"road"` \| `"workshop"` \| `"xmas"` \| `"gift"` \| `"two_stores"` *(+ alias)* | Selector automático de prefab cuando no se indica `prefab` explícito (`lib/prefabs.py`). |
 | `anim` *(alias `pose`)* | `"auto"` \| `"idle"` \| `"walk_side"` \| `"head_hold"` \| `"shock_jump"` \| `"point_up"` \| `"check_phone"` \| `"carry_box"` \| `"present_open"` \| `"shrug"` o `[[offset, "anim"], ...]` | Animación corporal del personaje principal (`"auto"` elige según `main_face` y `advisor_in`). |
 | `talk_demo` | `bool` | Activa `talk_lip` manualmente durante la toma (útil en previews `--silent`). |
 | `shot` | `"wide"` \| `"medium"` \| `"closeup_main"` \| `"closeup_advisor"` \| `"closeup_prop"` \| `"dutch_tense"` \| `"hero_ui"` | Encuadre/plano de cámara aplicado únicamente al mundo SVG (`#cam-stage`), manteniendo UI y subtítulos fijos. |
 | `cam_move` | `"auto"` \| `"static"` \| `"push_in"` \| `"pull_out"` \| `"whip_pan"` \| `"shake"` \| `"cut"` | Movimiento o transición de cámara durante la toma. |
-| `chaos` / `call` / `ui` / `split` / `road` / `workshop` / `xmas` | objetos de texto | Sobreescriben etiquetas/estado de cada prefab (`workshop`: `{mode, tag, pill}`; `xmas`: `{mode: "sleigh\|store\|elf\|solved\|takeoff", d1, d2, elf_msg, ban}`). |
+| `chaos` / `call` / `ui` / `split` / `road` / `workshop` / `xmas` / `gift` / `stores` | objetos de texto | Sobreescriben etiquetas y estado interno de cada prefab (`workshop`: `{mode, tag, pill}`; `xmas`: `{mode: "sleigh\|store\|elf\|solved\|takeoff", d1, d2, elf_msg, ban}`; `gift` y `stores` parametrizan devoluciones/Kardex/sorteo y duelo Tienda A vs Tienda B). |
 | `red_pulse` | `bool` | Activa un pulso rojo de alerta sobre el fondo durante la toma. |
 | `desk_tone` | `"ok"` \| `"bad"` \| `"neutral"` | Color de texto/pantalla en `desk_left` (por defecto `"bad"` si `mood == "tense"`, si no `"ok"`). |
 | `timer` | `{ "delay": 0, "over": 1.5, "to": 3.0 }` | Configura el conteo progresivo de `right_widget: "timer"`. |
@@ -288,10 +288,12 @@ Cuando se alcanza la palabra de inicio del CTA, ocurre un flash blanco, entra la
 
 ## Ejemplos incluidos
 
-En `specs/` hay 10 guiones listos como referencia:
-- `specs/demo_anims.json`: demo sin audio del rig articulado (Tanda 1) en el prefab `studio` mostrando todas las poses.
-- `specs/minimarket.json`, `specs/creditos.json`, `specs/precio.json`, `specs/yape.json`: casos clásicos en `counter`.
-- `specs/asesor.json`, `specs/botica.json`, `specs/gastos.json`, `specs/gym.json`, `specs/pedido.json`: escenarios adicionales con prefabs múltiples (`chaos_desk`, `call_live`, `ui_focus`, `split_screen`).
+En `specs/` hay **22 guiones** listos como referencia:
+- **Demo del rig (sin audio):** `demo_anims.json` (`studio`).
+- **Mostrador clásico (`counter`):** `minimarket.json`, `creditos.json`, `precio.json`, `yape.json`.
+- **Negocios y prefabs mixtos (`chaos_desk`, `call_live`, `ui_focus`, `split_screen`):** `asesor.json`, `botica.json`, `gastos.json`, `gym.json`, `pedido.json`, `permisos.json`, `turno.json`, `proveedor.json`, `ranking.json`, `anio_2027.json`.
+- **Ruta y taller:** `guia.json` (`road_stop`), `taller.json` (`workshop_crane`).
+- **Campañas y duelos:** `navidad.json` (`xmas_story`), `cambio_navidad.json` y `sorteo_navidad.json` (`gift_exchange`), `cuaderno.json` y `diciembre.json` (`two_stores`).
 
 Para probar cualquiera con un audio propio (o en modo silencioso):
 
