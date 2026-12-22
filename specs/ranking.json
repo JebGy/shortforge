@@ -1,0 +1,124 @@
+{
+  "out_dir": "BalanceRanking",
+  "filename": "balance-ranking-engine.mp4",
+  "audio": "samples/ranking.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "studio",
+    "header": "🏆 RANKING PERÚ",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge",
+    "left_wall": { "type": "branches", "rows": ["POS TIENDA", "INVENTARIO", "+ LOCALES"] },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 2 }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Tres cosas en las que debes fijarte antes de contratar un sistema de facturación en Perú.",
+    "Quédate, para que no pagues doble el próximo año.",
+    "1. Que no te dejen solo apenas pagas; en ApexCorp nuestros asesores te dejan todo listo en vivo en 30 minutos.",
+    "2. Que no solo bote boletas, sino que separe tu caja por Yape, Plin y efectivo al cierre.",
+    "3. Que crezca contigo, activando inventario, cobranzas o más locales sin volver a migrar.",
+    "Todo eso ya viene en Apex Balance.",
+    "Síguenos para más, comenta RANKING y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "shock",
+      "anim": "point_up",
+      "badge": { "ico": "🏆", "lbl": "RANKING", "tone": "warn" },
+      "cards": [
+        { "text": "🏆 RANKING SISTEMAS PERÚ", "style": "dark_gold", "delay": 0.1 },
+        { "text": "📋 3 COSAS ANTES DE CONTRATAR", "style": "neon_solid", "at_word": "contratar" }
+      ],
+      "sfx": [{ "at_word": "contratar", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "medium", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "happy",
+      "anim": "walk_side",
+      "badge": { "ico": "👀", "lbl": "DOBLE ❌", "tone": "warn" },
+      "cards": [
+        { "text": "👀 NO PAGUES DOBLE EL PRÓXIMO AÑO", "style": "amber_dark", "at_word": "doble" }
+      ],
+      "sfx": [{ "at_word": "doble", "type": "chime_up", "step": 0 }]
+    },
+    {
+      "at_sentence": 2, "prefab": "split_screen", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "1️⃣", "lbl": "SOPORTE", "tone": "ok" },
+      "split": {
+        "top": "TE VENDEN Y SE VAN ❌",
+        "top_sub": "CERO SOPORTE EN DICIEMBRE",
+        "bot": "APEXCORP EN VIVO ✓",
+        "bot_sub": "LISTO EN 30 MINUTOS"
+      },
+      "cards": [
+        { "text": "1️⃣ QUE NO TE DEJEN SOLO AL VENDERTE", "style": "neon_solid", "at_word": "solo" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "minutos", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 3, "prefab": "counter", "shot": "medium", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "2️⃣", "lbl": "CAJA ✓", "tone": "ok" },
+      "desk_left": ["YAPE · PLIN ✓", "EFECTIVO AL DÍA"],
+      "desk_right_count": 2,
+      "cards": [
+        { "text": "2️⃣ QUE SEPARE YAPE, PLIN Y EFECTIVO", "style": "green_neon", "at_word": "caja" }
+      ],
+      "sfx": [{ "at_word": "cierre", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "counter", "shot": "medium", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "3️⃣", "lbl": "ESCALA ✓", "tone": "ok" },
+      "wall_state": "all",
+      "desk_left": ["MODULAR ✓", "SIN MIGRAR"],
+      "desk_right_count": 3,
+      "cards": [
+        { "text": "3️⃣ QUE CREZCA SIN VOLVER A MIGRAR", "style": "ok_solid", "at_word": "migrar" }
+      ],
+      "sfx": [{ "at_word": "migrar", "type": "chime_up", "step": 2 }]
+    },
+    {
+      "at_sentence": 5, "intent": "ui", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "✅", "lbl": "BALANCE", "tone": "ok" },
+      "ui": {
+        "badge": "TODO EN UNO ✓",
+        "mods": "POS ✓  STOCK ✓  CRÉDITOS ✓",
+        "total": "LISTO ✓",
+        "pay": "SUNAT + CAJA + CRM ✓",
+        "btn": "SIN ESTRÉS EN 30 MIN ✓",
+        "msg": "✓ TODO VIENE EN APEX BALANCE",
+        "sub": "SOPORTE + CAJA + CRECIMIENTO"
+      },
+      "switches": [
+        { "label": "SOPORTE 30 MIN ✓", "on_at": 0.2 },
+        { "label": "CRECE CONTIGO ✓", "on_at": 1.0 }
+      ],
+      "cards": [
+        { "text": "✅ TODO VIENE EN APEX BALANCE", "style": "neon_solid", "delay": 0.1 }
+      ],
+      "sfx": [{ "at_word": "balance", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "advisor_in": true, "advisor_tab": "DEMO 30 MIN ✓",
+      "badge": { "ico": "🚀", "lbl": "DEMO ✓", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "RANKING",
+    "pill": "ASESORES APEXCORP · DEMO 30 MIN",
+    "subtitle": "Soporte en vivo · Caja por canal · Módulos escalables"
+  }
+}
