@@ -36,6 +36,7 @@ Cada ejecución de `build_short.py` procesa el video en 5 pasos determinísticos
 
 2. **`[2/5] TIMELINE` — Compilación de escena (`lib/timeline.py`, `lib/scene_builder.py`, `templates/short_base.html`)**
    - Resuelve anclajes temporales de cada toma (`at_sentence`, `match_phrase`, `t_start`), estado heredable (`STICKY`), tarjetas (`cards`), interruptores (`switches`), `follow_pill`, eventos `sfx`, segmentos de música por `mood` y los frames clave de inspección geométrica (`geo`).
+   - Ejecuta el validador `[PLAYBOOK]` (`analytics/reports/handoff_video_generator.md`) emitiendo avisos si el gancho inicial supera 12 palabras o menciona marca/promo, si aparece `"Quédate"` en la oración 1, si falta contraste/card/SFX en `tomas[0]`, o si la pieza excede la ventana objetivo (`26s–32s`).
    - Ensambla el SVG del escenario y los personajes e inyecta el JSON compilado en `templates/short_base.html` para generar un único `scene.html` controlado por `window.renderFrame(f)`.
 
 3. **`[3/5] AUDIO` — Mezcla procedural (`lib/audio_pipeline.py`)**

@@ -91,6 +91,57 @@ def _layout_cards(items, top, bottom=544, gap=14):
         it.update({"left": 85, "w": 910, "top": top + i * (h + gap), "h": h, "font": f})
 
 
+_BANNED_HOOK0 = ("apex balance", "apexbalance", "apexcorp", "plan pro", "demo", "gratis", "sistema")
+_BANNED_FILLER1 = ("quedate", "mira hasta el final")
+
+
+def _check_playbook(spec, tokens, tomas, cards, switches, sfx, dur, silent):
+    warns = []
+    sents = spec.get("canonical_script", [])
+    if sents:
+        s0_words = [t for t in tokens if t["sent"] == 0]
+        if len(s0_words) > 12:
+            warns.append(f"[PLAYBOOK] sentence[0] tiene {len(s0_words)} palabras (max 12 para evitar caida en 3-4s)")
+        s0_low = unicodedata.normalize("NFKD", sents[0].lower())
+        s0_low = "".join(c for c in s0_low if not unicodedata.combining(c))
+        for kw in _BANNED_HOOK0:
+            if kw in s0_low:
+                warns.append(f"[PLAYBOOK] sentence[0] menciona '{kw}' en 0-2.5s")
+    if len(sents) > 1:
+        s1_low = unicodedata.normalize("NFKD", sents[1].lower())
+        s1_low = "".join(c for c in s1_low if not unicodedata.combining(c))
+        for kw in _BANNED_FILLER1:
+            if kw in s1_low:
+                warns.append(f"[PLAYBOOK] sentence[1] contiene muletilla '{kw}'")
+    if not silent:
+        if dur > 33.5:
+            warns.append(f"[PLAYBOOK] dur={dur:.1f}s > 32s objetivo")
+        if len(tokens) > 85:
+            warns.append(f"[PLAYBOOK] {len(tokens)} palabras > 82 objetivo")
+    if tomas:
+        t0_tm = tomas[0]
+        if t0_tm["mood"] != "tense":
+            warns.append(f"[PLAYBOOK] tomas[0].mood='{t0_tm['mood']}' (se recomienda 'tense')")
+        c0 = [c["t"] for c in cards if c["id"].startswith("c0_")]
+        if not c0 or min(c0) > 0.9:
+            warns.append("[PLAYBOOK] tomas[0] sin card temprana (<= 0.9s)")
+        if not any(e["t"] <= 1.15 and e["type"] != "pop" for e in sfx):
+            warns.append("[PLAYBOOK] tomas[0] sin SFX de impacto temprano (<= 1.1s)")
+    if len(tomas) > 1:
+        t1_tm = tomas[1]
+        if not silent and t1_tm["t0"] > 3.2:
+            warns.append(f"[PLAYBOOK] tomas[1] inicia a {t1_tm['t0']:.2f}s (> 3.2s)")
+        if t1_tm["prefab"] == tomas[0]["prefab"] and t1_tm["shot"] == tomas[0]["shot"] and t1_tm["cam_move"] != "cut":
+            warns.append("[PLAYBOOK] tomas[1] repite prefab y shot de tomas[0] (cambia encuadre antes de 4s)")
+    for idx, tm in enumerate(tomas):
+        if not silent and idx < len(tomas) - 1 and (tm["t1"] - tm["t0"]) > 4.6:
+            has_mid = any(tm["t0"] + 1.0 <= it["t"] <= tm["t1"] - 0.8 for it in cards if it["id"].startswith(f"c{idx}_"))
+            has_sw = any(tm["t0"] + 1.0 <= s["t_on"] <= tm["t1"] - 0.8 for s in switches if s["id"].startswith(f"s{idx}_"))
+            if not has_mid and not has_sw:
+                warns.append(f"[PLAYBOOK] toma[{idx}] dura {tm['t1'] - tm['t0']:.1f}s (> 4.5s) sin card/switch intermedio")
+    return warns
+
+
 def compile_timeline(spec, tokens, dur):
     W = []  # warnings
     sentences = spec["canonical_script"]
@@ -268,6 +319,7 @@ def compile_timeline(spec, tokens, dur):
     typed_done = cta_start + 0.25 + len(cta.get("keyword", "")) * 0.09 + 0.6
     geo.append(("cta", int(min(typed_done, dur - 0.05) * 30)))
 
+    W.extend(_check_playbook(spec, tokens, tomas, cards, switches, sfx, dur, silent=bool(dur <= 18.5 and len(tokens) > 55)))
     for tm in tomas:
         tm.pop("_spec")
     data = {

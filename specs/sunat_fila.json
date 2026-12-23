@@ -1,0 +1,121 @@
+{
+  "out_dir": "BalanceSunatFila",
+  "filename": "balance-sunat-fila-engine.mp4",
+  "audio": "samples/sunat_fila.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "chaos_desk",
+    "header": "🧾 PORTAL SUNAT",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "files", "rows": ["BOLETAS", "FACTURAS", "CORREO PDF"] },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 2 }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Se cuelga SUNAT y pierdes toda la fila.",
+    "Diez personas apuradas se dan la vuelta y compran al frente.",
+    "Copiar RUC letra por letra en plena campaña quema minutos.",
+    "Con Apex Balance consultas el RUC y emites boleta al toque.",
+    "Sin entrar al portal web y con ticket listo en segundos.",
+    "Los asesores de ApexCorp te conectan en vivo en 30 minutos.",
+    "Comenta SUNAT y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "chaos_desk", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "⏳", "lbl": "SOL ❌", "tone": "bad" },
+      "chaos": { "t1": "PORTAL SOL ⏳", "t2": "PÁGINA COLGADA" },
+      "cards": [
+        { "text": "⏳ WEB SUNAT COLGADA = FILA PERDIDA", "style": "red_solid", "delay": 0.25 }
+      ],
+      "sfx": [{ "at": 0.3, "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "two_stores", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "🏃", "lbl": "SE VAN", "tone": "bad" },
+      "stores": {
+        "mode": "store_a_chaos",
+        "a1": "PORTAL CARGANDO ⏳", "a2": "10 EN COLA ❌", "a3": "SE VAN AL FRENTE ❌",
+        "b1": "BOLETA EN 3S ✓", "b2": "FILA AVANZA ✓", "b3": "VENTA CERRADA ✓"
+      },
+      "cards": [
+        { "text": "🏃 10 CLIENTES SE VAN AL FRENTE", "style": "amber_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "vuelta", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "studio", "shot": "closeup_main", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": "typing_panic",
+      "badge": { "ico": "⌨️", "lbl": "LENTO", "tone": "bad" },
+      "cards": [
+        { "text": "⌨️ COPIAR RUC A MANO QUEMA MINUTOS", "style": "red_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "minutos", "type": "thud" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "⚡", "lbl": "SUNAT ✓", "tone": "ok" },
+      "ui": {
+        "badge": "EMISIÓN DIRECTA ✓",
+        "mods": "RUC / DNI AUTO ✓  XML + PDF ✓",
+        "total": "3 SEG ✓",
+        "pay": "SIN ENTRAR AL PORTAL SOL ✓",
+        "btn": "EMITIR BOLETA / FACTURA ✓",
+        "msg": "✓ RUC AUTOMÁTICO + BOLETA AL TOQUE",
+        "sub": "ENVÍO POR CORREO · XML Y CDR"
+      },
+      "switches": [
+        { "label": "RUC AUTO ✓", "on_at": 0.25 },
+        { "label": "SUNAT DIRECTO ✓", "on_at": 1.3 }
+      ],
+      "cards": [
+        { "text": "⚡ CONSULTAS RUC Y EMITES AL TOQUE", "style": "ok_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "toque", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "counter", "shot": "medium", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "🧾", "lbl": "TICKET ✓", "tone": "ok" },
+      "desk_left": ["TICKET LISTO ✓", "SIN PORTAL WEB"],
+      "desk_right_count": 3,
+      "cards": [
+        { "text": "🧾 TICKET 58/80MM Y PDF AL CORREO", "style": "green_neon", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "segundos", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "👋", "lbl": "30 MIN", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "SUNAT LISTO ✓", "status": "1. RUC ✓  2. SERIE ✓  3. EMITIENDO" },
+      "cards": [
+        { "text": "👋 ASESORES APEXCORP · 30 MIN", "style": "neon_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "advisor_in": true, "advisor_tab": "SIN COLAS ✓",
+      "badge": { "ico": "🚀", "lbl": "LISTO ✓", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "agenda",
+    "keyword": "SUNAT",
+    "pill": "ASESORES APEXCORP · FACTURACIÓN",
+    "subtitle": "RUC automático · Sin portal SOL · Demo 30 min"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "out_dir": "BalanceFugasCaja",
+  "filename": "balance-fugas-caja-engine.mp4",
+  "audio": "samples/fugas_caja.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "chaos_desk",
+    "header": "🚨 CAJA Y FUGAS",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge"
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Cuando más vendes es cuando más te roban.",
+    "A las siete la fila presiona y tres ventas no entran.",
+    "El billete va al cajón, pero nadie descontó el stock.",
+    "Al cierre sobra plata, pero mañana falta mercadería sin boleta.",
+    "Con Apex Balance cada cobro en POS descuenta Kardex al instante.",
+    "Y los asesores de ApexCorp te lo dejan listo en 30 minutos.",
+    "Comenta CAJA y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "chaos_desk", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "🚨", "lbl": "FUGAS", "tone": "bad" },
+      "chaos": { "t1": "DÍA LLENO ⚠️", "t2": "3 VENTAS SIN POS" },
+      "cards": [
+        { "text": "🚨 CUANDO MÁS VENDES, MÁS PIERDES", "style": "red_solid", "delay": 0.25 }
+      ],
+      "sfx": [{ "at": 0.3, "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "cash_audit", "shot": "medium", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "🕖", "lbl": "7 PM", "tone": "bad" },
+      "audit": { "mode": "stealth_leak", "drawer": "💵 SIN REGISTRAR" },
+      "cards": [
+        { "text": "📥 3 VENTAS NO ENTRAN AL POS", "style": "amber_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "tres", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "cash_audit", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": "head_hold",
+      "badge": { "ico": "📦", "lbl": "STOCK ❌", "tone": "bad" },
+      "audit": { "mode": "ghost_stock", "drawer": "⚠️ +S/ 50 FALSO" },
+      "cards": [
+        { "text": "📦 BILLETE AL CAJÓN · STOCK ROTO", "style": "red_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "stock", "type": "thud" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✅", "lbl": "KARDEX", "tone": "ok" },
+      "ui": {
+        "badge": "POS + KARDEX ✓",
+        "mods": "BOLETA ✓  STOCK ✓  CAJA ✓",
+        "total": "CUADRE ✓",
+        "pay": "DESCUENTO AUTOMÁTICO ✓",
+        "btn": "SIN FUGAS AL CIERRE ✓",
+        "msg": "✓ CADA VENTA DESCUENTA STOCK",
+        "sub": "ARQUEO DE CAJA SOL POR SOL"
+      },
+      "switches": [
+        { "label": "POS → KARDEX ✓", "on_at": 0.25 },
+        { "label": "ARQUEO REAL ✓", "on_at": 1.4 }
+      ],
+      "cards": [
+        { "text": "✅ COBRO POS = STOCK AL INSTANTE", "style": "ok_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "falta", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 4, "prefab": "cash_audit", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "💵", "lbl": "S/ 0.00", "tone": "ok" },
+      "audit": { "mode": "audit_ok" },
+      "cards": [
+        { "text": "📊 CAJA Y KARDEX SIN DESCUADRES", "style": "green_neon", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "instante", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 5, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "👋", "lbl": "30 MIN", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "CAJA + STOCK ✓", "status": "1. POS ✓  2. KARDEX ✓  3. EN VIVO" },
+      "cards": [
+        { "text": "👋 ASESORES APEXCORP · 30 MIN", "style": "neon_solid", "delay": 0.2 },
+        { "text": "✓ LISTO EN VIVO HOY MISMO", "style": "green_neon", "at_word": "listo" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "advisor_in": true, "advisor_tab": "COMENTA CAJA",
+      "badge": { "ico": "🚀", "lbl": "LISTO ✓", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "agenda",
+    "keyword": "CAJA",
+    "pill": "ASESORES APEXCORP · CAJA Y KARDEX",
+    "subtitle": "Cero fugas · Stock al instante · Demo 30 min"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "out_dir": "BalancePermisosCajero",
+  "filename": "balance-permisos-cajero-engine.mp4",
+  "audio": "samples/permisos_cajero.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "two_stores",
+    "header": "🔒 ROLES Y CAJA",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge"
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Mi cajero vio todo y abrió al frente.",
+    "Tenía clave total: costos, márgenes y mis clientes.",
+    "Por suerte, antes de contratar otro apoyo cambié mis reglas.",
+    "En Apex Balance activas solo Punto de Venta y Caja.",
+    "Tus ganancias quedan ocultas y las boletas SUNAT no se borran.",
+    "Los asesores de ApexCorp configuran tus usuarios en 30 minutos.",
+    "Comenta PERMISOS y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "two_stores", "shot": "wide", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "😰", "lbl": "AL FRENTE", "tone": "bad" },
+      "stores": {
+        "mode": "store_a_chaos",
+        "a1": "VIO TUS GANANCIAS ❌", "a2": "COPIÓ CLIENTES ❌", "a3": "ABRIÓ AL FRENTE ❌",
+        "b1": "SIN PERMISOS ❌", "b2": "CLAVE TOTAL ❌", "b3": "RIESGO TOTAL ❌"
+      },
+      "cards": [
+        { "text": "😰 EL CAJERO ABRIÓ AL FRENTE", "style": "red_solid", "delay": 0.25 }
+      ],
+      "sfx": [{ "at": 0.3, "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "chaos_desk", "shot": "closeup_main", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "🔑", "lbl": "CLAVE ❌", "tone": "bad" },
+      "chaos": { "t1": "COSTOS VISIBLES ❌", "t2": "CLIENTES EXPUESTOS" },
+      "cards": [
+        { "text": "🔑 VEÍA COSTOS, MÁRGENES Y CLIENTES", "style": "amber_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "costos", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "studio", "shot": "medium", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "happy",
+      "anim": "point_up",
+      "badge": { "ico": "🛡️", "lbl": "REGLAS", "tone": "ok" },
+      "cards": [
+        { "text": "🛡️ ANTES DE CONTRATAR, CAMBIA REGLAS", "style": "dark_gold", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "reglas", "type": "chime_up", "step": 0 }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "🔒", "lbl": "SOLO POS", "tone": "ok" },
+      "ui": {
+        "badge": "ROL CAJERO ✓",
+        "mods": "POS ✓   CAJA ✓   REPORTES 🔒",
+        "total": "SEGURO ✓",
+        "pay": "SOLO COBRO Y TURNO ✓",
+        "btn": "GANANCIAS OCULTAS ✓",
+        "msg": "✓ CAJERO SOLO EN POS Y CAJA",
+        "sub": "SUNAT SIN BORRAR · REPORTES 🔒"
+      },
+      "switches": [
+        { "label": "SOLO POS Y CAJA ✓", "on_at": 0.25 },
+        { "label": "REPORTES 🔒", "on_at": 1.3 }
+      ],
+      "cards": [
+        { "text": "🔒 ACTIVAS SOLO POS Y CAJA ✓", "style": "ok_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "caja", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "split_screen", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "✅", "lbl": "BLINDADO", "tone": "ok" },
+      "split": {
+        "top": "CAJERO VEÍA TODO ❌",
+        "top_sub": "MÁRGENES Y BOLETAS EXPUESTAS",
+        "bot": "APEX BALANCE BLINDADO ✓",
+        "bot_sub": "REPORTES 🔒 · SUNAT NO SE BORRA"
+      },
+      "cards": [
+        { "text": "🧾 SUNAT NO SE BORRA · REPORTES 🔒", "style": "green_neon", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "borran", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "👋", "lbl": "30 MIN", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "PERMISOS ✓", "status": "1. USUARIOS ✓  2. ROLES ✓  3. EN VIVO" },
+      "cards": [
+        { "text": "👋 ASESORES APEXCORP · 30 MIN", "style": "neon_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "advisor_in": true, "advisor_tab": "PERMISOS OK ✓",
+      "badge": { "ico": "🚀", "lbl": "LISTO ✓", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "agenda",
+    "keyword": "PERMISOS",
+    "pill": "ASESORES APEXCORP · ROLES Y CAJA",
+    "subtitle": "Solo POS y Caja · Reportes ocultos · Demo 30 min"
+  }
+}
