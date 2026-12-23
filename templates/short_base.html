@@ -106,13 +106,31 @@ function fit(el, text, maxSize, maxW) {
   el.setAttribute('font-size', Math.max(12, Math.min(maxSize, Math.floor(maxW / (n * 0.62)))));
 }
 function setFace(face) {
-  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-', 'xsm-', 'gem-', 'tsm-', 'cam-', 'qrm-', 'pgm-', 'sbm-'].forEach(pre => {
+  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-', 'xsm-', 'gem-', 'tsm-', 'cam-', 'qrm-', 'pgm-', 'sbm-', 'lcm-'].forEach(pre => {
     ['shock', 'stress', 'happy'].forEach(k => {
       const e = $(pre + k);
       if (e) e.setAttribute('opacity', k === face ? '1' : '0');
     });
   });
 }
+function setFaceFor(pre, face) {
+  ['shock', 'stress', 'happy'].forEach(k => { const e = $(pre + '-' + k); if (e) e.setAttribute('opacity', k === face ? '1' : '0'); });
+}
+const LC = {
+  fight:    { c: [285, 985, 0.78, 1], p: [790, 985, 0.78, 1], r: [880, 1000, 0.62, 0], pf: 'stress', rf: 'shock', pa: 'point_up', ra: 'idle',
+              b1: '¡YO PAGUÉ EL MARTES!', b3: '¿DÓNDE ESTÁ EL APUNTE?', bk: 'DEBEN: ???' },
+  queue:    { c: [190, 1000, 0.66, 1], p: [540, 1000, 0.62, 1], r: [880, 1000, 0.62, 1], pf: 'shock', rf: 'stress', pa: 'shrug', ra: 'head_hold',
+              b1: '¿CUÁNTO DEBO?', b2: '¡YO YA ABONÉ!', b3: '¿A QUIÉN LE FIÉ?', bk: 'DEBEN: ???' },
+  torn:     { c: [215, 985, 0.72, 1], p: [830, 985, 0.72, 0], r: [865, 985, 0.74, 1], pf: 'shock', rf: 'shock', pa: 'idle', ra: 'check_phone',
+              b2: '¡ABONÉ POR PLIN! 📱', b3: '¡LA HOJA ESTÁ ROTA!', bk: 'HOJA ROTA' },
+  supplier: { c: [250, 985, 0.80, 1], p: [830, 985, 0.80, 0], r: [880, 1000, 0.62, 0], pf: 'shock', rf: 'shock', pa: 'idle', ra: 'idle',
+              b3: '😰 NO ME ALCANZA', bk: 'FALTA S/ 2,500' },
+  sum:      { c: [540, 960, 0.95, 1], p: [830, 985, 0.80, 0], r: [880, 1000, 0.62, 0], pf: 'shock', rf: 'shock', pa: 'idle', ra: 'idle',
+              b3: '¿OTRA VEZ NO SALE?', bk: 'SUMA 2 VECES' },
+  paid:     { c: [190, 1000, 0.66, 1], p: [540, 1000, 0.62, 1], r: [880, 1000, 0.62, 1], pf: 'happy', rf: 'happy', pa: 'present_open', ra: 'idle',
+              b1: '¡TOMA, CARLOS! +S/ 480', b2: 'ABONO PLIN ✓', b3: '¡CUENTAS CLARAS!', bk: 'SALDOS ✓' },
+  ok:       { c: [250, 985, 0.80, 0], p: [830, 985, 0.80, 0], r: [880, 1000, 0.62, 0], pf: 'happy', rf: 'happy', pa: 'idle', ra: 'idle' },
+};
 function isBlink(t, phase) {
   const period = 3.3, c = (t + phase) % period;
   return c > period - 0.14;
@@ -645,6 +663,75 @@ function updatePrefabState(pf, T, t) {
         $('pg-pay-btn').setAttribute('transform', `translate(28,522) translate(252,49) scale(${s.toFixed(3)}) translate(-252,-49)`);
       }
     }
+  } else if (pf === 'ledger_chase') {
+    const lg = pd.ledger || {};
+    const mode = LC[lg.mode] ? lg.mode : 'fight';
+    const cfg = LC[mode];
+    const q = t - T.t0;
+    const views = { fight: 'lc-fight-view', queue: 'lc-queue-view', torn: 'lc-torn-view', supplier: 'lc-supplier-view', sum: 'lc-sum-view', paid: 'lc-paid-view', ok: 'lc-ok-view' };
+    Object.keys(views).forEach(k => { const e = $(views[k]); if (e) e.style.display = k === mode ? '' : 'none'; });
+    const isUI = mode === 'ok';
+    if ($('lc-counter')) $('lc-counter').style.display = isUI ? 'none' : '';
+    const ent = easeOutCubic(clamp(q / 0.40, 0, 1));
+    const place = (id, c, from) => {
+      const e = $(id); if (!e) return;
+      e.style.display = c[3] ? '' : 'none';
+      const x = from ? lerp(c[0] + from, c[0], ent) : c[0];
+      e.setAttribute('transform', `translate(${x.toFixed(1)},${c[1]}) scale(${c[2]})`);
+    };
+    place('lc-carlos', cfg.c, 0); place('lc-pepe', cfg.p, 420); place('lc-rosa', cfg.r, 420);
+    setFaceFor('lpp', lg.pf || cfg.pf); setFaceFor('lrr', lg.rf || cfg.rf);
+    const bub = (id, cx, txt, top) => {
+      const e = $(id); if (!e) return;
+      if (!txt || isUI) { e.setAttribute('opacity', '0'); return; }
+      const pop = easeOutCubic(clamp((q - 0.12) / 0.25, 0, 1));
+      const x = clamp(cx, 210, 870);
+      e.setAttribute('opacity', String(pop));
+      e.setAttribute('transform', `translate(${x.toFixed(1)},${top + Math.sin(t * 5 + cx) * 4})`);
+      fit($(id + '-t'), txt, 26, 300);
+    };
+    bub('lc-b1', cfg.p[0], cfg.p[3] ? (lg.b1 || cfg.b1) : '', 640);
+    bub('lc-b2', cfg.r[0], cfg.r[3] ? (lg.b2 || cfg.b2) : '', 640);
+    bub('lc-b3', cfg.c[0], cfg.c[3] ? (lg.b3 || cfg.b3) : '', 640);
+    fit($('lc-bk-t'), lg.book || cfg.bk || 'DEBEN: ???', 24, 160);
+    if (mode === 'queue' && $('lc-q-txt')) $('lc-q-txt').textContent = lg.tag || '12 CLIENTES DEBEN ❌';
+    if (mode === 'fight' && $('lc-anger')) $('lc-anger').setAttribute('transform', `rotate(${(Math.sin(t * 16) * 10).toFixed(1)} 905 820) scale(${(1 + 0.1 * Math.sin(t * 12)).toFixed(3)})`);
+    if (mode === 'torn' && $('lc-page')) $('lc-page').setAttribute('transform', `translate(540,${(930 + Math.sin(t * 3) * 8).toFixed(1)}) rotate(${(-4 + Math.sin(t * 2.2) * 2).toFixed(2)})`);
+    if (mode === 'supplier') {
+      if ($('lc-prov-t') && lg.prov) $('lc-prov-t').textContent = lg.prov;
+      if ($('lc-prov')) { const sx = lerp(1180, 840, ent); $('lc-prov').setAttribute('transform', `translate(${sx.toFixed(1)},990) scale(0.8)`); }
+    }
+    if (mode === 'sum') {
+      [[0, 1], [1, -1], [2, 1], [3, -1]].forEach(([i, d]) => {
+        const e = $('lc-note' + i); if (!e) return;
+        const bx = [50, 70, 840, 820][i], by = [760, 900, 800, 940][i];
+        e.setAttribute('transform', `translate(${(bx + Math.sin(t * 3 + i) * 12).toFixed(1)},${(by + d * Math.cos(t * 4 + i) * 14).toFixed(1)}) rotate(${(Math.sin(t * 5 + i) * 6).toFixed(1)} 95 44)`);
+      });
+      if ($('lc-neq')) $('lc-neq').setAttribute('transform', `translate(0,${(Math.sin(t * 7) * 6).toFixed(1)})`);
+    }
+    if (mode === 'paid' && $('lc-bill')) {
+      const p = easeOutCubic(clamp((q - 0.3) / 1.1, 0, 1));
+      const bx = lerp(520, 270, p), by = 880 - Math.sin(Math.PI * p) * 120;
+      $('lc-bill').setAttribute('transform', `translate(${bx.toFixed(1)},${by.toFixed(1)}) rotate(${((1 - p) * 14).toFixed(1)})`);
+      $('lc-bill').setAttribute('opacity', p > 0.97 ? '0' : '1');
+      if ($('lc-bill-t') && lg.bill) $('lc-bill-t').textContent = lg.bill;
+    }
+    if (isUI) {
+      const rows = lg.rows || [['Don Pepe', 'SALDO S/ 280', 'Abono S/ 200 · PLIN ✓'], ['Doña Rosa', 'SALDO S/ 0 ✓', 'Abono S/ 320 · YAPE ✓'], ['Sr. Luis', 'SALDO S/ 650', 'A crédito · pendiente']];
+      for (let i = 0; i < 3; i++) {
+        const r = rows[i] || ['', '', ''];
+        if ($('lc-ok-n' + i)) $('lc-ok-n' + i).textContent = r[0];
+        if ($('lc-ok-s' + i)) $('lc-ok-s' + i).textContent = r[1];
+        if ($('lc-ok-d' + i)) $('lc-ok-d' + i).textContent = r[2];
+      }
+      if ($('lc-ok-total')) $('lc-ok-total').textContent = lg.total || 'S/ 3,400 ✓';
+      if ($('lc-ok-msg')) $('lc-ok-msg').textContent = lg.msg || '✓ ABONOS PLIN / YAPE / EFECTIVO';
+      const pills = lg.pills || ['FIADOS CON SALDO ✓', 'ABONOS ANOTADOS ✓', 'SABES QUIÉN DEBE ✓'];
+      for (let i = 0; i < 3; i++) if ($('lc-ok-p' + i)) fit($('lc-ok-p' + i), pills[i] || '', 22, 290);
+      if ($('lc-adv-tab')) $('lc-adv-tab').textContent = lg.adv_tab || 'COBRANZAS ✓';
+      animateAdvisorRig('lc-r-adv', t, q);
+      if ($('lc-r-car')) $('lc-r-car').setAttribute('transform', `translate(102,${(310 + Math.sin(t * 2.8) * 3).toFixed(1)}) scale(0.58)`);
+    }
   } else if (pf === 'supplier_bidding') {
     const bd = pd.bid || {};
     const mode = bd.mode || 'hook_auction';
@@ -744,6 +831,13 @@ window.renderFrame = function (f, opts) {
       animateMainRig('pgm', anim, face, t, isTalking, false);
     } else if (pf === 'supplier_bidding') {
       animateMainRig('sbm', anim, face, t, isTalking, false);
+    } else if (pf === 'ledger_chase') {
+      const lgd = (T.prefab_data || {}).ledger || {};
+      const lcfg = LC[LC[lgd.mode] ? lgd.mode : 'fight'];
+      animateMainRig('lcm', anim, face, t, isTalking, false);
+      const lq = Math.max(0, t - T.t0);
+      animateMainRig('lpp', { name: lgd.pa || lcfg.pa, q: lq }, lgd.pf || lcfg.pf, t + 0.6, false, false);
+      animateMainRig('lrr', { name: lgd.ra || lcfg.ra, q: lq }, lgd.rf || lcfg.rf, t + 1.3, false, false);
     } else if (pf === 'studio') {
       const sch = $('st-char'), sadv = $('st-adv');
       const hasAdvOn = Boolean(D.has_advisor && T.advisor_in);

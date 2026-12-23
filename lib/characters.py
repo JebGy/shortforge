@@ -7,6 +7,10 @@ PRESETS = {
     "duena":   dict(body="collar", shirt="#2563eb", apron=None,      hair="#271c16", pants="#1e293b", mustache=False, hat=None,   bob=True),
     "pollero": dict(body="apron",  shirt="#fefefe", apron="#dc2626", hair="#334155", pants="#1f2937", mustache=False, hat="chef", bob=False),
     "cajero":  dict(body="collar", shirt="#1e3a8a", apron=None,      hair="#1c1917", pants="#0f172a", mustache=False, hat=None,   bob=False),
+    # Don Pepe: camisa celeste a rayas, mandil blanco con chapa, tupe oscuro, orejas grandes, cejas gruesas
+    "don_pepe": dict(body="apron", shirt="#7dd3fc", apron="#f8fafc", hair="#2b1d16", pants="#334155", mustache=False, hat=None, bob=False,
+                     skin="#e3a572", stripes="#0ea5e9", big_ears=True, quiff=True, brows=True, nose=True, tag="DON PEPE"),
+    "dona_rosa": dict(body="collar", shirt="#be185d", apron=None, hair="#3b2417", pants="#1e293b", mustache=False, hat=None, bob=True, brows=True),
 }
 
 
@@ -36,10 +40,17 @@ def _legs_svg(prefix, pants="#1e293b"):
     return "\n".join(parts)
 
 
-def _arm_svg(prefix, side, sx, sleeve, skin):
+def _arm_svg(prefix, side, sx, sleeve, skin, stripes=None):
+    st = ""
+    if stripes:
+        st = (f'<clipPath id="{prefix}-sc-{side}"><rect x="-24" y="-22" width="48" height="106" rx="24"/></clipPath>'
+              f'<g clip-path="url(#{prefix}-sc-{side})">'
+              + "".join(f'<rect x="-26" y="{-14 + i * 22}" width="52" height="10" fill="{stripes}" opacity="0.85"/>' for i in range(5))
+              + '</g>')
     return (
         f'<g id="{prefix}-arm-{side}" transform="translate({sx},66)">'
         f'<rect x="-24" y="-22" width="48" height="106" rx="24" fill="{_shade(sleeve, 0.94)}" stroke="#131313" stroke-width="8"/>'
+        f'{st}'
         f'<g id="{prefix}-fore-{side}" transform="translate(0,74)">'
         f'<rect x="-19" y="-16" width="38" height="90" rx="19" fill="{skin}" stroke="#131313" stroke-width="7"/>'
         f'<circle cx="0" cy="72" r="21" fill="{skin}" stroke="#131313" stroke-width="7"/>'
@@ -67,7 +78,7 @@ def _props_svg(prefix):
 
 def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1.0, full_body=True):
     p = dict(PRESETS.get(opts.get("preset", "dueno"), PRESETS["dueno"]))
-    for k in ("shirt", "apron", "hair", "pants", "mustache", "hat", "body", "skin", "hat_color", "bob"):
+    for k in ("shirt", "apron", "hair", "pants", "mustache", "hat", "body", "skin", "hat_color", "bob", "stripes", "big_ears", "quiff", "brows", "nose", "tag"):
         if k in opts:
             p[k] = opts[k]
     if "cap" in opts:
@@ -84,8 +95,14 @@ def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1
     if p.get("body", "apron") == "apron":
         apron = p.get("apron") or "#0f766e"
         s.append(f'<rect x="-116" y="22" width="232" height="250" rx="44" fill="{shirt}" stroke="#131313" stroke-width="9"/>')
+        if p.get("stripes"):
+            s.append(f'<clipPath id="{face_prefix}-tclip"><rect x="-116" y="22" width="232" height="250" rx="44"/></clipPath><g clip-path="url(#{face_prefix}-tclip)">'
+                     + "".join(f'<rect x="-120" y="{28 + i * 24}" width="240" height="11" fill="{p["stripes"]}" opacity="0.85"/>' for i in range(10)) + '</g>')
         s.append(f'<rect x="-86" y="34" width="172" height="236" rx="16" fill="{apron}" stroke="#131313" stroke-width="8"/>')
         s.append(f'<rect x="-42" y="138" width="84" height="56" rx="10" fill="{_shade(apron)}" stroke="#131313" stroke-width="6"/>')
+        if p.get("tag"):
+            s.append(f'<rect x="-62" y="72" width="124" height="38" rx="19" fill="#0ea5e9" stroke="#131313" stroke-width="6"/>')
+            s.append(f'<text x="0" y="99" font-family="Space Grotesk" font-size="22" font-weight="800" fill="#fefefe" text-anchor="middle">{p["tag"]}</text>')
     else:
         s.append(f'<rect x="-116" y="22" width="232" height="250" rx="44" fill="{shirt}" stroke="#131313" stroke-width="9"/>')
         s.append('<polygon points="-38,22 38,22 0,98" fill="#fefefe" stroke="#131313" stroke-width="6"/>')
@@ -95,8 +112,13 @@ def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1
     s.append(f'<g id="{face_prefix}-head">')
     if p.get("bob"):
         s.append(f'<rect x="-102" y="-120" width="204" height="122" rx="50" fill="{hair}" stroke="#131313" stroke-width="8"/>')
-    s.append(f'<circle cx="-90" cy="-64" r="20" fill="{skin}" stroke="#131313" stroke-width="8"/>')
-    s.append(f'<circle cx="90" cy="-64" r="20" fill="{skin}" stroke="#131313" stroke-width="8"/>')
+    if p.get("big_ears"):
+        for ex in (-98, 98):
+            s.append(f'<ellipse cx="{ex}" cy="-64" rx="27" ry="34" fill="{skin}" stroke="#131313" stroke-width="8"/>')
+            s.append(f'<path d="M{ex - 8 if ex < 0 else ex + 8} -78 Q{ex} -62 {ex - 8 if ex < 0 else ex + 8} -48" fill="none" stroke="#131313" stroke-width="5" stroke-linecap="round" opacity="0.55"/>')
+    else:
+        s.append(f'<circle cx="-90" cy="-64" r="20" fill="{skin}" stroke="#131313" stroke-width="8"/>')
+        s.append(f'<circle cx="90" cy="-64" r="20" fill="{skin}" stroke="#131313" stroke-width="8"/>')
     s.append(f'<circle cx="0" cy="-68" r="88" fill="{skin}" stroke="#131313" stroke-width="9"/>')
     if hat == "chef":
         s.append('<path d="M-84 -105 C-96 -175 -35 -195 0 -185 C35 -195 96 -175 84 -105 Z" fill="#fefefe" stroke="#131313" stroke-width="8"/>')
@@ -108,8 +130,18 @@ def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1
         s.append('<path d="M-86 -102 Q-42 -204 52 -186 L88 -112 Z" fill="#dc2626" stroke="#131313" stroke-width="8"/>')
         s.append('<rect x="-92" y="-116" width="184" height="30" rx="15" fill="#fefefe" stroke="#131313" stroke-width="7"/>')
         s.append('<circle cx="80" cy="-150" r="21" fill="#fefefe" stroke="#131313" stroke-width="7"/>')
+    elif p.get("quiff"):
+        s.append(f'<path d="M-90 -80 Q-102 -150 -40 -184 Q18 -208 74 -172 Q102 -140 90 -80 Q58 -112 6 -108 Q-44 -112 -90 -80 Z" fill="{hair}" stroke="#131313" stroke-width="8"/>')
+        s.append(f'<path d="M-70 -150 Q-20 -186 38 -170" fill="none" stroke="#6b4a35" stroke-width="6" stroke-linecap="round" opacity="0.7"/>')
+        for sx in (-84, 84):
+            s.append(f'<rect x="{sx - 7}" y="-100" width="14" height="40" rx="7" fill="{hair}"/>')
     else:
         s.append(f'<path d="M-88 -84 Q-68 -172 0 -168 Q68 -172 88 -84 Q42 -120 0 -114 Q-42 -120 -88 -84 Z" fill="{hair}" stroke="#131313" stroke-width="8"/>')
+    if p.get("brows"):
+        s.append(f'<path d="M-52 -104 Q-32 -114 -12 -104" fill="none" stroke="{hair}" stroke-width="11" stroke-linecap="round"/>')
+        s.append(f'<path d="M12 -104 Q32 -114 52 -104" fill="none" stroke="{hair}" stroke-width="11" stroke-linecap="round"/>')
+    if p.get("nose"):
+        s.append(f'<path d="M-4 -66 Q-26 -44 -4 -38 Q12 -36 12 -48" fill="{_shade(skin, 0.94)}" stroke="#131313" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>')
     s.append('<ellipse cx="-50" cy="-42" rx="16" ry="9" fill="#f87171" opacity="0.42"/>')
     s.append('<ellipse cx="50" cy="-42" rx="16" ry="9" fill="#f87171" opacity="0.42"/>')
     # Caras
@@ -142,8 +174,8 @@ def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1
     # Props en manos (visibles segun pose)
     s.append(_props_svg(face_prefix))
     # Brazos articulados
-    s.append(_arm_svg(face_prefix, "l", -110, shirt, skin))
-    s.append(_arm_svg(face_prefix, "r", 110, shirt, skin))
+    s.append(_arm_svg(face_prefix, "l", -110, shirt, skin, p.get("stripes")))
+    s.append(_arm_svg(face_prefix, "r", 110, shirt, skin, p.get("stripes")))
     s.append("</g></g></g>")  # /upper /root /group_id
     return "\n".join(s)
 

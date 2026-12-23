@@ -1,0 +1,113 @@
+{
+  "out_dir": "BalanceCarlosT2P1",
+  "filename": "balance-carlos-t2-parte1-engine.mp4",
+  "whisper_model": "small",
+  "duration": 29.0,
+  "stage": {
+    "prefab": "chaos_desk",
+    "header": "🚨 CARLOS T2 · PT.1",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 3 }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" }
+  },
+  "canonical_script": [
+    "Carlos vendió 9,000 soles este mes y no tiene ni para pagar.",
+    "En su cuaderno había doce clientes que le debían, pero nadie sabía cuánto.",
+    "Don Pepe juraba que pagó el martes, y Carlos no encontraba el apunte.",
+    "La señora Rosa dijo que abonó por Plin, pero esa hoja estaba rota.",
+    "Mientras tanto, el proveedor esperaba sus 2,500 soles.",
+    "Carlos sumó el cuaderno dos veces y las cuentas nunca coincidían.",
+    "Dale like y síguenos para ver cómo lo resolvió en la parte dos."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "chaos_desk", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "💸", "lbl": "S/ 9,000", "tone": "bad" },
+      "chaos": { "t1": "VENDIÓ S/ 9,000 ✓", "t2": "¿Y LA PLATA? ❌" },
+      "cards": [
+        { "text": "💸 VENDIÓ S/ 9,000… ¿Y LA PLATA?", "style": "red_solid", "delay": 0.25 }
+      ],
+      "sfx": [{ "at": 0.3, "type": "thud" }]
+    },
+    {
+      "match_phrase": "y no tiene", "prefab": "ledger_chase", "shot": "closeup_main", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "🧮", "lbl": "NO SALE", "tone": "bad" },
+      "ledger": { "mode": "sum", "b3": "¿DÓNDE QUEDÓ?" },
+      "sfx": [{ "at": 0.1, "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "ledger_chase", "shot": "medium", "cam_move": "cut",
+      "mood": "tense", "wall": "warm", "red_pulse": false, "main_face": "stress",
+      "badge": { "ico": "📒", "lbl": "12 DEBEN", "tone": "warn" },
+      "ledger": { "mode": "queue" },
+      "cards": [
+        { "text": "📒 12 CLIENTES DEBEN… ¿CUÁNTO?", "style": "amber_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "doce", "type": "thud" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "ledger_chase", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "🗣️", "lbl": "PEPE", "tone": "bad" },
+      "ledger": { "mode": "fight" },
+      "cards": [
+        { "text": "🗣️ DON PEPE: «PAGUÉ EL MARTES»", "style": "red_dark", "delay": 0.2 },
+        { "text": "❌ SIN APUNTE EN EL CUADERNO", "style": "amber_dark", "at_word": "encontraba" }
+      ],
+      "sfx": [{ "at_word": "martes", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "ledger_chase", "shot": "medium", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "📱", "lbl": "PLIN?", "tone": "warn" },
+      "ledger": { "mode": "torn" },
+      "cards": [
+        { "text": "📱 «ABONÉ POR PLIN»… HOJA ROTA", "style": "red_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "plin", "type": "phone_buzz" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "ledger_chase", "shot": "medium", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "🚚", "lbl": "-S/ 2,500", "tone": "bad" },
+      "ledger": { "mode": "supplier" },
+      "cards": [
+        { "text": "🚚 PROVEEDOR ESPERA S/ 2,500", "style": "red_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "proveedor", "type": "thud" }]
+    },
+    {
+      "at_sentence": 5, "prefab": "ledger_chase", "shot": "medium", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": "head_hold",
+      "badge": { "ico": "🧮", "lbl": "2 VECES", "tone": "bad" },
+      "ledger": { "mode": "sum", "b3": "¿OTRA VEZ NO SALE?" },
+      "cards": [
+        { "text": "🧮 SUMÓ DOS VECES… NO CUADRA", "style": "dark_gold", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "nunca", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "shock",
+      "anim": "point_up",
+      "badge": { "ico": "👉", "lbl": "PARTE 2", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "ver",
+    "keyword": "PARTE 2",
+    "pill": "CARLOS · TEMPORADA 2 · PARTE 1",
+    "subtitle": "Dale like y síguenos para ver el desenlace",
+    "button": "Síguenos · Parte 2 →"
+  }
+}
