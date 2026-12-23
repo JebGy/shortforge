@@ -1,0 +1,105 @@
+{
+  "out_dir": "BalanceComprasProveedores",
+  "filename": "balance-compras-engine.mp4",
+  "audio": "samples/compras_proveedores.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "supplier_bidding",
+    "header": "📊 3 COTIZACIONES",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge"
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Si siempre le compras al primer proveedor que te responde por WhatsApp, estás dejando plata en la mesa.",
+    "Quédate y mira cómo cuidar tu ganancia en cada pedido.",
+    "Cuando cotizas apurado por chat, pagas más caro sin comparar opciones y achicas tu margen sin darte cuenta.",
+    "Por suerte, los asesores de ApexCorp activan Apex Balance en vivo en 30 minutos.",
+    "Por cada pedido que llega, registras hasta tres cotizaciones de proveedores lado a lado.",
+    "Ves al toque cuánto margen real te deja cada uno, eliges al ganador y enlazas tu compra al almacén.",
+    "Síguenos para más, comenta COMPRAS y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "supplier_bidding", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "warm", "main_face": "shock",
+      "badge": { "ico": "💸", "lbl": "MÁS CARO", "tone": "warn" },
+      "bid": { "mode": "hook_auction" },
+      "cards": [
+        { "text": "🤷‍♂️ ¿COMPRAS AL PRIMERO DE WHATSAPP?", "style": "dark_gold", "delay": 0.1 },
+        { "text": "💸 ESTÁS DEJANDO PLATA EN LA MESA", "style": "red_alert", "at_word": "plata" }
+      ],
+      "sfx": [{ "at_word": "whatsapp", "type": "phone_buzz" }, { "at_word": "mesa", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "medium", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "happy",
+      "anim": [[0, "walk_side"], [0.8, "point_up"]],
+      "badge": { "ico": "👀", "lbl": "MARGEN", "tone": "ok" },
+      "cards": [
+        { "text": "👀 CUIDA TU GANANCIA EN CADA PEDIDO", "style": "neon_solid", "at_word": "ganancia" }
+      ],
+      "sfx": [{ "at_word": "pedido", "type": "chime_up", "step": 0 }]
+    },
+    {
+      "at_sentence": 2, "prefab": "chaos_desk", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "❌", "lbl": "SIN VER", "tone": "bad" },
+      "chaos": { "t1": "WHATSAPP ❌", "t2": "MARGEN CHICO" },
+      "cards": [
+        { "text": "📉 PAGAS MÁS CARO SIN COMPARAR", "style": "red_solid", "at_word": "caro" }
+      ],
+      "sfx": [{ "at_word": "margen", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "👋", "lbl": "30 MIN", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "ABASTECIMIENTO ✓", "status": "1. PEDIDO ✓  2. 3 OPCIONES ✓  3. MARGEN ✓" },
+      "cards": [
+        { "text": "👋 ASESORES APEXCORP · EN 30 MIN", "style": "neon_solid", "at_word": "asesores" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "minutos", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 4, "prefab": "supplier_bidding", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "🏆", "lbl": "3 X 1", "tone": "ok" },
+      "bid": { "mode": "three_quotes" },
+      "switches": [
+        { "label": "3 COTIZACIONES ✓", "on_at": 0.25 },
+        { "label": "MEJOR MARGEN ✓", "on_at": 1.6 }
+      ],
+      "cards": [
+        { "text": "📊 COMPARAS HASTA 3 PROVEEDORES ✓", "style": "ok_solid", "at_word": "tres" }
+      ],
+      "sfx": [{ "at_word": "tres", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 5, "prefab": "supplier_bidding", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "📦", "lbl": "ALMACÉN ✓", "tone": "ok" },
+      "bid": { "mode": "order_locked" },
+      "cards": [
+        { "text": "🏆 ELIGES GANADOR Y ENLAZAS ALMACÉN", "style": "green_neon", "at_word": "ganador" }
+      ],
+      "sfx": [{ "at_word": "ganador", "type": "chime_up", "step": 2 }, { "at_word": "almacen", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "advisor_in": true, "advisor_tab": "MEJOR MARGEN ✓",
+      "badge": { "ico": "✅", "lbl": "LISTO ✓", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "COMPRAS",
+    "pill": "ASESORES APEXCORP · ABASTECIMIENTO",
+    "subtitle": "Compara 3 proveedores · Margen real · Compra directa"
+  }
+}

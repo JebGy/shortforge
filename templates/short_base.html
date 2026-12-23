@@ -106,7 +106,7 @@ function fit(el, text, maxSize, maxW) {
   el.setAttribute('font-size', Math.max(12, Math.min(maxSize, Math.floor(maxW / (n * 0.62)))));
 }
 function setFace(face) {
-  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-', 'xsm-', 'gem-', 'tsm-', 'cam-', 'qrm-', 'pgm-'].forEach(pre => {
+  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-', 'xsm-', 'gem-', 'tsm-', 'cam-', 'qrm-', 'pgm-', 'sbm-'].forEach(pre => {
     ['shock', 'stress', 'happy'].forEach(k => {
       const e = $(pre + k);
       if (e) e.setAttribute('opacity', k === face ? '1' : '0');
@@ -645,6 +645,27 @@ function updatePrefabState(pf, T, t) {
         $('pg-pay-btn').setAttribute('transform', `translate(28,522) translate(252,49) scale(${s.toFixed(3)}) translate(-252,-49)`);
       }
     }
+  } else if (pf === 'supplier_bidding') {
+    const bd = pd.bid || {};
+    const mode = bd.mode || 'hook_auction';
+    const isHook = mode === 'hook_auction';
+    const isThree = mode === 'three_quotes';
+    const isOrd = mode === 'order_locked';
+    if ($('sb-hook-view')) $('sb-hook-view').style.display = isHook ? '' : 'none';
+    if ($('sb-three-view')) $('sb-three-view').style.display = isThree ? '' : 'none';
+    if ($('sb-order-view')) $('sb-order-view').style.display = isOrd ? '' : 'none';
+    if (isHook && $('sb-table-cash')) {
+      const s = 1 + 0.035 * Math.sin(t * 6);
+      $('sb-table-cash').setAttribute('transform', `translate(365,1010) translate(170,43) scale(${s.toFixed(3)}) translate(-170,-43)`);
+    }
+    if (isThree && $('sb-col-c')) {
+      const bob = Math.sin(t * 5) * 6;
+      $('sb-col-c').setAttribute('transform', `translate(714,${(580 + bob).toFixed(1)})`);
+    }
+    if (isOrd && $('sb-buy-btn')) {
+      const s = 1 + 0.03 * Math.sin(t * 7);
+      $('sb-buy-btn').setAttribute('transform', `translate(28,398) translate(252,53) scale(${s.toFixed(3)}) translate(-252,-53)`);
+    }
   }
 }
 function setBranches(mode) {
@@ -721,6 +742,8 @@ window.renderFrame = function (f, opts) {
       animateMainRig('qrm', anim, face, t, isTalking, false);
     } else if (pf === 'pet_grooming') {
       animateMainRig('pgm', anim, face, t, isTalking, false);
+    } else if (pf === 'supplier_bidding') {
+      animateMainRig('sbm', anim, face, t, isTalking, false);
     } else if (pf === 'studio') {
       const sch = $('st-char'), sadv = $('st-adv');
       const hasAdvOn = Boolean(D.has_advisor && T.advisor_in);

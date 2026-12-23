@@ -2,7 +2,7 @@
 from . import characters as ch
 from . import props_scenes as ps
 
-PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange", "two_stores", "cash_audit", "quote_race", "pet_grooming")
+PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange", "two_stores", "cash_audit", "quote_race", "pet_grooming", "supplier_bidding")
 
 INTENT_MAP = {
     "store": "counter",
@@ -60,6 +60,11 @@ INTENT_MAP = {
     "grooming": "pet_grooming",
     "vet": "pet_grooming",
     "mascotas": "pet_grooming",
+    "bid": "supplier_bidding",
+    "bidding": "supplier_bidding",
+    "supplier_bidding": "supplier_bidding",
+    "subasta": "supplier_bidding",
+    "compras": "supplier_bidding",
 }
 
 
@@ -868,7 +873,7 @@ def render_two_stores(stage, main_opts):
     ])
 
 
-def _mini_person(gid, x, y, scale, shirt, hat_col, scarf=False, carry=False, happy=True):
+def _mini_person(gid, x, y, scale, shirt, hat_col, scarf=False, carry=False, happy=True, box_lbl="📦 -1"):
     hat = (
         f'<path d="M-74 -110 Q-26 -196 58 -178 L78 -114 Z" fill="{hat_col}" stroke="#131313" stroke-width="7"/>'
         '<rect x="-80" y="-122" width="160" height="24" rx="12" fill="#fefefe" stroke="#131313" stroke-width="6"/>'
@@ -890,7 +895,7 @@ def _mini_person(gid, x, y, scale, shirt, hat_col, scarf=False, carry=False, hap
     ) if not carry else (
         '<rect x="18" y="42" width="124" height="104" rx="14" fill="#d97706" stroke="#131313" stroke-width="7"/>'
         '<line x1="18" y1="74" x2="142" y2="74" stroke="#131313" stroke-width="5"/>'
-        '<text x="80" y="120" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#fefefe" text-anchor="middle">📦 -1</text>'
+        f'<text x="80" y="120" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#fefefe" text-anchor="middle">{box_lbl}</text>'
     )
     return (
         f'<g id="{gid}" transform="translate({x},{y}) scale({scale})">'
@@ -1281,6 +1286,99 @@ def render_pet_grooming(stage, main_opts):
     ])
 
 
+def render_supplier_bidding(stage, main_opts):
+    m_opts = dict(main_opts); m_opts.setdefault("preset", "dueno")
+    buyer = ch.main_char(m_opts, 0, 0, group_id="sb-main", face_prefix="sbm", scale=1.0, full_body=True)
+    return "\n".join([
+        '<g id="prefab-supplier_bidding" class="prefab-group" style="display:none">',
+        # --- SUBESCENA A: Pago al primero de WhatsApp + plata en la mesa
+        '<g id="sb-hook-view">',
+        '<g transform="translate(530,585)"><rect width="465" height="78" rx="20" fill="#131318" stroke="#facc15" stroke-width="5"/>'
+        '<text x="232" y="49" font-family="Space Grotesk" font-size="26" font-weight="800" fill="#fef08a" text-anchor="middle">💬 PROV. A: S/ 1,200 ¡HOY!</text></g>',
+        _mini_person("sb-h-pa", 790, 895, 0.78, "#dc2626", None, scarf=False, carry=True, happy=True, box_lbl="📦 S/1200"),
+        f'<g id="sb-main-wrap" transform="translate(230,855) scale(0.78)">{buyer}</g>',
+        '<rect x="-460" y="1095" width="2000" height="1130" fill="#7c2d12" stroke="#131313" stroke-width="9"/>',
+        '<rect x="-460" y="1095" width="2000" height="44" fill="#d97706" stroke="#131313" stroke-width="9"/>',
+        '<g id="sb-table-cash" transform="translate(365,1010)">'
+        '<rect width="340" height="86" rx="16" fill="#0a2e0e" stroke="#facc15" stroke-width="6"/>'
+        '<text x="170" y="54" font-family="JetBrains Mono" font-size="25" font-weight="800" fill="#facc15" text-anchor="middle">💸 PLATA EN LA MESA</text></g>',
+        '</g>',
+        # --- SUBESCENA B: Subasta de 3 proveedores lado a lado
+        '<g id="sb-three-view" style="display:none">',
+        # Proveedor A
+        '<g id="sb-col-a" transform="translate(70,580)" opacity="0.62">'
+        '<rect x="0" y="0" width="296" height="760" rx="24" fill="#191f2d" stroke="#ef4444" stroke-width="6"/>'
+        '<rect x="18" y="18" width="260" height="58" rx="14" fill="#991b1b"/>'
+        '<text x="148" y="56" font-family="Space Grotesk" font-size="27" font-weight="800" fill="#fefefe" text-anchor="middle">PROV. A</text>'
+        + _mini_person("sb-pa", 148, 225, 0.56, "#dc2626", None, scarf=False, carry=False, happy=False) +
+        '<text x="148" y="425" font-family="JetBrains Mono" font-size="38" font-weight="800" fill="#fecaca" text-anchor="middle">S/ 1,200</text>'
+        '<rect x="44" y="470" width="208" height="165" rx="14" fill="#0f172a"/>'
+        '<rect x="44" y="580" width="208" height="55" rx="12" fill="#ef4444"/>'
+        '<text x="148" y="616" font-family="JetBrains Mono" font-size="19" font-weight="800" fill="#fefefe" text-anchor="middle">MARGEN BAJO</text>'
+        '<rect x="24" y="665" width="248" height="68" rx="14" fill="#450a0a" stroke="#ef4444" stroke-width="4"/>'
+        '<text x="148" y="708" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#f87171" text-anchor="middle">CARO ❌</text>'
+        '</g>',
+        # Proveedor B
+        '<g id="sb-col-b" transform="translate(392,580)" opacity="0.68">'
+        '<rect x="0" y="0" width="296" height="760" rx="24" fill="#1e293b" stroke="#f59e0b" stroke-width="6"/>'
+        '<rect x="18" y="18" width="260" height="58" rx="14" fill="#b45309"/>'
+        '<text x="148" y="56" font-family="Space Grotesk" font-size="27" font-weight="800" fill="#fefefe" text-anchor="middle">PROV. B</text>'
+        + _mini_person("sb-pb", 148, 225, 0.56, "#d97706", None, scarf=False, carry=False, happy=False) +
+        '<text x="148" y="425" font-family="JetBrains Mono" font-size="38" font-weight="800" fill="#fef08a" text-anchor="middle">S/ 1,050</text>'
+        '<rect x="44" y="470" width="208" height="165" rx="14" fill="#0f172a"/>'
+        '<rect x="44" y="530" width="208" height="105" rx="12" fill="#f59e0b"/>'
+        '<text x="148" y="592" font-family="JetBrains Mono" font-size="19" font-weight="800" fill="#131313" text-anchor="middle">MARGEN MEDIO</text>'
+        '<rect x="24" y="665" width="248" height="68" rx="14" fill="#334155" stroke="#f59e0b" stroke-width="4"/>'
+        '<text x="148" y="708" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#fef08a" text-anchor="middle">OPCIÓN 2</text>'
+        '</g>',
+        # Proveedor C (Ganador)
+        '<g id="sb-col-c" transform="translate(714,580)">'
+        '<rect x="0" y="0" width="296" height="760" rx="24" fill="#0a2e0e" stroke="#cdff2a" stroke-width="8"/>'
+        '<rect x="18" y="18" width="260" height="58" rx="14" fill="#cdff2a"/>'
+        '<text x="148" y="56" font-family="Space Grotesk" font-size="27" font-weight="800" fill="#131313" text-anchor="middle">🏆 PROV. C</text>'
+        + _mini_person("sb-pc", 148, 225, 0.56, "#16a34a", None, scarf=False, carry=False, happy=True) +
+        '<text x="148" y="425" font-family="JetBrains Mono" font-size="38" font-weight="800" fill="#cdff2a" text-anchor="middle">S/ 920</text>'
+        '<rect x="44" y="470" width="208" height="165" rx="14" fill="#0f172a"/>'
+        '<rect id="sb-bar-win" x="44" y="475" width="208" height="160" rx="12" fill="#27c93f"/>'
+        '<text x="148" y="565" font-family="JetBrains Mono" font-size="21" font-weight="800" fill="#131313" text-anchor="middle">+S/ 280 EXTRA ✓</text>'
+        '<rect x="24" y="665" width="248" height="68" rx="14" fill="#cdff2a" stroke="#131313" stroke-width="5"/>'
+        '<text x="148" y="708" font-family="Space Grotesk" font-size="25" font-weight="800" fill="#131313" text-anchor="middle">GANADOR ✓</text>'
+        '</g></g>',
+        # --- SUBESCENA C: /crm/cotizaciones enlazado directo a compra y almacen
+        '<g id="sb-order-view" style="display:none">',
+        '<g id="sb-ui" transform="translate(64,580)">'
+        '<rect x="0" y="0" width="560" height="760" rx="30" fill="#131318" stroke="#cdff2a" stroke-width="8"/>'
+        '<rect x="18" y="18" width="524" height="82" rx="20" fill="#0a2e0e"/>'
+        '<text x="280" y="70" font-family="Space Grotesk" font-size="27" font-weight="700" fill="#cdff2a" text-anchor="middle">Apex Balance · /crm/cotizaciones</text>'
+        '<rect x="28" y="126" width="504" height="104" rx="16" fill="#1e293b" stroke="#475569" stroke-width="4"/>'
+        '<text x="52" y="168" font-family="JetBrains Mono" font-size="22" font-weight="700" fill="#94a3b8">TAREA DE ABASTECIMIENTO</text>'
+        '<text x="52" y="210" font-family="Space Grotesk" font-size="27" font-weight="800" fill="#fefefe">✓ 3 Cotizaciones comparadas</text>'
+        '<rect x="28" y="254" width="504" height="114" rx="16" fill="#0a2e0e" stroke="#27c93f" stroke-width="5"/>'
+        '<text x="52" y="298" font-family="JetBrains Mono" font-size="23" font-weight="800" fill="#cdff2a">🏆 GANADOR: PROV. C (S/ 920)</text>'
+        '<text x="52" y="344" font-family="JetBrains Mono" font-size="22" font-weight="700" fill="#27c93f">MARGEN ESTIMADO: +S/ 280 ✓</text>'
+        '<g id="sb-buy-btn" transform="translate(28,398)">'
+        '<rect x="0" y="0" width="504" height="106" rx="20" fill="#cdff2a" stroke="#131313" stroke-width="6"/>'
+        '<text x="252" y="65" font-family="Space Grotesk" font-size="29" font-weight="800" fill="#131313" text-anchor="middle">ENLAZAR COMPRA A ALMACÉN ✓</text></g>'
+        '<rect x="28" y="534" width="504" height="192" rx="18" fill="#0f172a" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="280" y="612" font-family="Space Grotesk" font-size="30" font-weight="800" fill="#cdff2a" text-anchor="middle">✓ RECIBIDO EN ALMACÉN</text>'
+        '<text x="280" y="668" font-family="JetBrains Mono" font-size="19" font-weight="700" fill="#fefefe" text-anchor="middle">COMPRA REGISTRADA SIN PERDER MARGEN</text>'
+        '</g>',
+        '<g id="sb-win-box" transform="translate(656,580)">'
+        '<rect x="0" y="0" width="360" height="760" rx="28" fill="#fef3c7" stroke="#cdff2a" stroke-width="7"/>'
+        '<rect x="18" y="18" width="324" height="64" rx="14" fill="#0a2e0e"/>'
+        '<text x="180" y="59" font-family="Space Grotesk" font-size="25" font-weight="800" fill="#cdff2a" text-anchor="middle">ENTREGA ALMACÉN ✓</text>'
+        + _mini_person("sb-ord-pc", 180, 290, 0.80, "#16a34a", None, scarf=False, carry=True, happy=True, box_lbl="📦 OK ✓") +
+        '<rect x="22" y="510" width="316" height="66" rx="14" fill="#0a2e0e" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="180" y="551" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">3 OPCIONES ✓</text>'
+        '<rect x="22" y="592" width="316" height="66" rx="14" fill="#0a2e0e" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="180" y="633" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">MEJOR MARGEN ✓</text>'
+        '<rect x="22" y="674" width="316" height="66" rx="14" fill="#0a2e0e" stroke="#cdff2a" stroke-width="4"/>'
+        '<text x="180" y="715" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">EN ALMACÉN ✓</text>'
+        '</g></g>',
+        "</g>",
+    ])
+
+
 def render_prefab(name, stage, main_opts, main_x, has_advisor):
     if name == "counter":
         return render_counter(stage, main_opts, main_x, has_advisor)
@@ -1310,4 +1408,6 @@ def render_prefab(name, stage, main_opts, main_x, has_advisor):
         return render_quote_race(stage, main_opts)
     if name == "pet_grooming":
         return render_pet_grooming(stage, main_opts)
+    if name == "supplier_bidding":
+        return render_supplier_bidding(stage, main_opts)
     return ""
