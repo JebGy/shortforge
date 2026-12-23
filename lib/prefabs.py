@@ -2,7 +2,7 @@
 from . import characters as ch
 from . import props_scenes as ps
 
-PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange", "two_stores", "cash_audit", "quote_race")
+PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange", "two_stores", "cash_audit", "quote_race", "pet_grooming")
 
 INTENT_MAP = {
     "store": "counter",
@@ -56,6 +56,10 @@ INTENT_MAP = {
     "race": "quote_race",
     "cotiza": "quote_race",
     "cotizacion": "quote_race",
+    "pet": "pet_grooming",
+    "grooming": "pet_grooming",
+    "vet": "pet_grooming",
+    "mascotas": "pet_grooming",
 }
 
 
@@ -1146,6 +1150,137 @@ def render_quote_race(stage, main_opts):
     ])
 
 
+def _dog_svg(gid, x, y, scale=0.85, fur="#d97706", ear="#92400e", bow=True, happy=True, foam=False):
+    eyes = (
+        '<path d="M-26 -18 Q-18 -28 -10 -18" fill="none" stroke="#131313" stroke-width="6" stroke-linecap="round"/>'
+        '<path d="M10 -18 Q18 -28 26 -18" fill="none" stroke="#131313" stroke-width="6" stroke-linecap="round"/>'
+        '<path d="M-12 6 Q0 20 12 6" fill="none" stroke="#131313" stroke-width="5" stroke-linecap="round"/>'
+    ) if happy else (
+        '<circle cx="-18" cy="-18" r="9" fill="#fefefe" stroke="#131313" stroke-width="4"/><circle cx="-18" cy="-18" r="4" fill="#131313"/>'
+        '<circle cx="18" cy="-18" r="9" fill="#fefefe" stroke="#131313" stroke-width="4"/><circle cx="18" cy="-18" r="4" fill="#131313"/>'
+        '<ellipse cx="0" cy="10" rx="8" ry="6" fill="#131313"/>'
+    )
+    f_cap = (
+        '<circle cx="-22" cy="-54" r="16" fill="#fefefe" stroke="#131313" stroke-width="4"/>'
+        '<circle cx="2" cy="-60" r="19" fill="#fefefe" stroke="#131313" stroke-width="4"/>'
+        '<circle cx="24" cy="-52" r="15" fill="#fefefe" stroke="#131313" stroke-width="4"/>'
+    ) if foam else ""
+    r_bow = (
+        '<polygon points="-16,32 0,40 -16,48" fill="#dc2626" stroke="#131313" stroke-width="4"/>'
+        '<polygon points="16,32 0,40 16,48" fill="#dc2626" stroke="#131313" stroke-width="4"/>'
+        '<circle cx="0" cy="40" r="7" fill="#facc15" stroke="#131313" stroke-width="3"/>'
+    ) if bow else ""
+    return (
+        f'<g id="{gid}" transform="translate({x},{y}) scale({scale})">'
+        f'<ellipse cx="0" cy="64" rx="46" ry="44" fill="{fur}" stroke="#131313" stroke-width="7"/>'
+        f'<ellipse cx="-48" cy="-8" rx="18" ry="36" transform="rotate(14 -48 -8)" fill="{ear}" stroke="#131313" stroke-width="6"/>'
+        f'<ellipse cx="48" cy="-8" rx="18" ry="36" transform="rotate(-14 48 -8)" fill="{ear}" stroke="#131313" stroke-width="6"/>'
+        f'<circle cx="0" cy="-12" r="46" fill="{fur}" stroke="#131313" stroke-width="7"/>'
+        '<ellipse cx="0" cy="4" rx="22" ry="16" fill="#fef3c7" stroke="#131313" stroke-width="4"/>'
+        '<ellipse cx="0" cy="-3" rx="9" ry="6" fill="#131313"/>'
+        f'{eyes}{f_cap}<rect x="-32" y="30" width="64" height="14" rx="7" fill="#dc2626" stroke="#131313" stroke-width="4"/>{r_bow}</g>'
+    )
+
+
+def render_pet_grooming(stage, main_opts):
+    m_opts = dict(main_opts); m_opts.setdefault("preset", "dueno")
+    groomer = ch.main_char(m_opts, 0, 0, group_id="pg-main", face_prefix="pgm", scale=1.0, full_body=True)
+    bubbles = "".join(
+        f'<circle cx="{380 + (i * 58) % 310}" cy="{835 - (i * 44) % 160}" r="{12 + (i % 3) * 6}" fill="#fefefe" stroke="#38bdf8" stroke-width="4" opacity="0.9"/>'
+        for i in range(9)
+    )
+    return "\n".join([
+        '<g id="prefab-pet_grooming" class="prefab-group" style="display:none">',
+        # --- SUBESCENA A: Tina con espuma + burbujas WhatsApp
+        '<g id="pg-tub-view">',
+        '<g id="pg-chat1" transform="translate(515,575)">'
+        '<rect width="485" height="74" rx="20" fill="#131318" stroke="#22c55e" stroke-width="5"/>'
+        '<text x="242" y="47" font-family="Space Grotesk" font-size="27" font-weight="800" fill="#fefefe" text-anchor="middle">💬 ¿YA SALIÓ FIRULAIS? 🐶</text></g>',
+        '<g id="pg-chat2" transform="translate(555,665)">'
+        '<rect width="445" height="70" rx="20" fill="#131318" stroke="#facc15" stroke-width="5"/>'
+        '<text x="222" y="44" font-family="Space Grotesk" font-size="25" font-weight="800" fill="#fef08a" text-anchor="middle">💬 ¿CUÁNTO FALTA? ⏰</text></g>',
+        # Tina + Firulais + Luna esperando
+        '<g id="pg-bubbles">' + bubbles + '</g>',
+        _dog_svg("pg-dog-tub", 545, 920, 1.08, fur="#d97706", ear="#78350f", bow=False, happy=False, foam=True),
+        '<g transform="translate(365,945)">'
+        '<path d="M0 0 H360 L330 140 Q320 165 285 165 H75 Q40 165 30 140 Z" fill="#fefefe" stroke="#131313" stroke-width="8" stroke-linejoin="round"/>'
+        '<rect x="-14" y="-12" width="388" height="28" rx="14" fill="#bae6fd" stroke="#131313" stroke-width="7"/>'
+        '<text x="180" y="92" font-family="JetBrains Mono" font-size="26" font-weight="800" fill="#0f172a" text-anchor="middle">🛁 FIRULAIS</text>'
+        '</g>',
+        _dog_svg("pg-dog-wait", 875, 975, 0.84, fur="#fef3c7", ear="#b45309", bow=True, happy=False, foam=False),
+        '</g>',
+        # --- SUBESCENA B: Caos de papel con 2 duenos confundidos
+        '<g id="pg-mix-view" style="display:none">',
+        _mini_person("pg-m-o1", 155, 895, 0.70, "#2563eb", "#dc2626", scarf=False, carry=False, happy=False),
+        _dog_svg("pg-m-d1", 210, 995, 0.64, fur="#d97706", ear="#78350f", bow=False, happy=False, foam=False),
+        _mini_person("pg-m-o2", 925, 895, 0.70, "#16a34a", None, scarf=True, carry=False, happy=False),
+        _dog_svg("pg-m-d2", 865, 995, 0.64, fur="#fef3c7", ear="#b45309", bow=True, happy=False, foam=False),
+        '<g transform="translate(335,585)"><rect width="410" height="78" rx="20" fill="#450a0a" stroke="#ef4444" stroke-width="6"/>'
+        '<text x="205" y="49" font-family="JetBrains Mono" font-size="25" font-weight="800" fill="#fecaca" text-anchor="middle">📓 ¿BAÑO O CORTE? ❌</text></g>',
+        '</g>',
+        # --- Groomer compartido
+        f'<g id="pg-main-wrap" transform="translate(205,865) scale(0.76)">{groomer}</g>',
+        # --- Piso / Mostrador inferior comun
+        '<g id="pg-floor">'
+        '<rect x="-460" y="1095" width="2000" height="1130" fill="#0f766e" stroke="#131313" stroke-width="9"/>'
+        '<rect x="-460" y="1095" width="2000" height="40" fill="#14b8a6" stroke="#131313" stroke-width="8"/>'
+        '<g id="pg-mix-banner" transform="translate(135,1155)" style="display:none">'
+        '<rect width="810" height="82" rx="18" fill="#450a0a" stroke="#ef4444" stroke-width="6"/>'
+        '<text x="405" y="52" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#fecaca" text-anchor="middle">ALERGIAS ??? · TURNOS CRUZADOS ❌</text></g>'
+        '</g>',
+        # --- SUBESCENA C: Tablero /veterinaria/grooming + Firulais brillante
+        '<g id="pg-board-view" style="display:none">',
+        '<g id="pg-board-ui" transform="translate(64,580)">'
+        '<rect x="0" y="0" width="560" height="760" rx="30" fill="#131318" stroke="#cdff2a" stroke-width="8"/>'
+        '<rect x="18" y="18" width="524" height="82" rx="20" fill="#0a2e0e"/>'
+        '<text x="280" y="70" font-family="Space Grotesk" font-size="27" font-weight="700" fill="#cdff2a" text-anchor="middle">/veterinaria/grooming</text>'
+        '<rect x="28" y="124" width="504" height="106" rx="16" fill="#1e293b" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="52" y="168" font-family="Space Grotesk" font-size="27" font-weight="800" fill="#fefefe">🐶 Firulais · Baño Navideño</text>'
+        '<text x="52" y="208" font-family="JetBrains Mono" font-size="21" font-weight="700" fill="#cdff2a">⚠️ Alergia: Shampoo neutro ✓</text>'
+        # Cola de 4 estados reales
+        '<rect x="28" y="254" width="504" height="130" rx="16" fill="#0f172a" stroke="#334155" stroke-width="4"/>'
+        '<text x="52" y="294" font-family="JetBrains Mono" font-size="20" font-weight="700" fill="#94a3b8">COLA EN VIVO</text>'
+        '<rect id="pg-st-1" x="46" y="314" width="114" height="48" rx="10" fill="#1e293b" stroke="#27c93f" stroke-width="3"/>'
+        '<text x="103" y="345" font-family="JetBrains Mono" font-size="16" font-weight="800" fill="#fefefe" text-anchor="middle">INGRESADO</text>'
+        '<rect id="pg-st-2" x="168" y="314" width="114" height="48" rx="10" fill="#1e293b" stroke="#27c93f" stroke-width="3"/>'
+        '<text x="225" y="345" font-family="JetBrains Mono" font-size="16" font-weight="800" fill="#fefefe" text-anchor="middle">PROCESO</text>'
+        '<rect id="pg-st-3" x="290" y="314" width="102" height="48" rx="10" fill="#0a2e0e" stroke="#cdff2a" stroke-width="4"/>'
+        '<text x="341" y="345" font-family="JetBrains Mono" font-size="16" font-weight="800" fill="#cdff2a" text-anchor="middle">LISTO ✓</text>'
+        '<rect id="pg-st-4" x="400" y="314" width="116" height="48" rx="10" fill="#0a2e0e" stroke="#cdff2a" stroke-width="4"/>'
+        '<text x="458" y="345" font-family="JetBrains Mono" font-size="16" font-weight="800" fill="#cdff2a" text-anchor="middle">ENTREGADO</text>'
+        '<rect x="28" y="406" width="504" height="92" rx="16" fill="#1e293b" stroke="#475569" stroke-width="4"/>'
+        '<text x="52" y="446" font-family="Space Grotesk" font-size="24" font-weight="700" fill="#fefefe">🐕 Luna · Corte · EN PROCESO</text>'
+        '<text x="52" y="480" font-family="JetBrains Mono" font-size="20" font-weight="700" fill="#27c93f">🐾 Max · Baño · LISTO ✓</text>'
+        '<g id="pg-pay-btn" transform="translate(28,522)">'
+        '<rect x="0" y="0" width="504" height="98" rx="20" fill="#cdff2a" stroke="#131313" stroke-width="6"/>'
+        '<text x="252" y="61" font-family="Space Grotesk" font-size="30" font-weight="800" fill="#131313" text-anchor="middle">COBRAR SERVICIO S/ 65 ✓</text></g>'
+        '<rect x="28" y="642" width="504" height="86" rx="16" fill="#0a2e0e" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="280" y="695" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">✓ SERVICIOS + PET SHOP EN 1 LUGAR</text>'
+        '</g>',
+        '<g id="pg-board-dog" transform="translate(656,580)">'
+        '<rect x="0" y="0" width="360" height="760" rx="28" fill="#fef3c7" stroke="#cdff2a" stroke-width="7"/>'
+        '<rect x="18" y="18" width="324" height="64" rx="14" fill="#0a2e0e"/>'
+        '<text x="180" y="59" font-family="Space Grotesk" font-size="25" font-weight="800" fill="#cdff2a" text-anchor="middle">FIRULAIS LISTO ✨</text>'
+        + _dog_svg("pg-ok-dog", 180, 275, 1.38, fur="#d97706", ear="#78350f", bow=True, happy=True, foam=False) +
+        '<rect x="22" y="510" width="316" height="66" rx="14" fill="#0a2e0e" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="180" y="551" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">COLA ORDENADA ✓</text>'
+        '<rect x="22" y="592" width="316" height="66" rx="14" fill="#0a2e0e" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="180" y="633" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">HISTORIAL VET ✓</text>'
+        '<rect x="22" y="674" width="316" height="66" rx="14" fill="#0a2e0e" stroke="#cdff2a" stroke-width="4"/>'
+        '<text x="180" y="715" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">COBRO DIRECTO ✓</text>'
+        '</g></g>',
+        # --- SUBESCENA D: Entrega feliz con tutor y mascota limpia
+        '<g id="pg-pick-view" style="display:none">',
+        _mini_person("pg-p-owner", 775, 895, 0.78, "#2563eb", "#dc2626", scarf=False, carry=False, happy=True),
+        _dog_svg("pg-p-dog", 605, 995, 0.84, fur="#d97706", ear="#78350f", bow=True, happy=True, foam=False),
+        '<g id="pg-pick-bub" transform="translate(475,580)">'
+        '<rect width="535" height="82" rx="22" fill="#0a2e0e" stroke="#cdff2a" stroke-width="6"/>'
+        '<text x="267" y="52" font-family="Space Grotesk" font-size="27" font-weight="800" fill="#cdff2a" text-anchor="middle">🐾 ¡FIRULAIS LISTO Y COBRADO ✓!</text></g>',
+        '</g>',
+        "</g>",
+    ])
+
+
 def render_prefab(name, stage, main_opts, main_x, has_advisor):
     if name == "counter":
         return render_counter(stage, main_opts, main_x, has_advisor)
@@ -1173,4 +1308,6 @@ def render_prefab(name, stage, main_opts, main_x, has_advisor):
         return render_cash_audit(stage, main_opts)
     if name == "quote_race":
         return render_quote_race(stage, main_opts)
+    if name == "pet_grooming":
+        return render_pet_grooming(stage, main_opts)
     return ""

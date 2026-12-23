@@ -1,0 +1,107 @@
+{
+  "out_dir": "BalanceMascotas",
+  "filename": "balance-mascotas-engine.mp4",
+  "audio": "samples/mascotas_navidad.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "pet_grooming",
+    "header": "🐶 GROOMING VET",
+    "header_bg": "#0f766e",
+    "header_fg": "#fef08a",
+    "right_widget": "badge"
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e", "hat": "santa" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "¿Tienes 12 perritos bañándose hoy para Navidad y los 12 dueños escribiendo: ya salió Firulais?",
+    "Quédate y mira cómo ordenar tu veterinaria sin que se crucen los turnos.",
+    "Cuando anotas baños y cortes en papel, no sabes qué mascota sigue, quién tiene alergias ni cuánto falta cobrar.",
+    "Y terminas respondiendo mensajes con las manos llenas de espuma.",
+    "Por suerte, los asesores de ApexCorp activan el módulo Veterinaria en Apex Balance en 30 minutos.",
+    "Ordenas la cola desde ingresado hasta listo y entregado, ves su historial y cobras servicios o productos directo.",
+    "Síguenos para más, comenta MASCOTAS y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "pet_grooming", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "warm", "main_face": "shock",
+      "badge": { "ico": "🐶", "lbl": "12 PERROS", "tone": "warn" },
+      "pet": { "mode": "tub_chaos" },
+      "cards": [
+        { "text": "🐶 ¿12 PERRITOS BAÑÁNDOSE HOY?", "style": "dark_gold", "delay": 0.1 },
+        { "text": "💬 Y LOS 12 DUEÑOS ESCRIBIENDO", "style": "red_alert", "at_word": "escribiendo" }
+      ],
+      "sfx": [{ "at_word": "escribiendo", "type": "phone_buzz" }, { "at_word": "firulais", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "medium", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "happy",
+      "anim": [[0, "walk_side"], [0.8, "point_up"]],
+      "badge": { "ico": "👀", "lbl": "TURNOS", "tone": "ok" },
+      "cards": [
+        { "text": "👀 QUE NO SE TE CRUCEN EN NAVIDAD", "style": "neon_solid", "at_word": "crucen" }
+      ],
+      "sfx": [{ "at_word": "turnos", "type": "chime_up", "step": 0 }]
+    },
+    {
+      "at_sentence": 2, "prefab": "pet_grooming", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": "head_hold",
+      "badge": { "ico": "❌", "lbl": "PAPEL", "tone": "bad" },
+      "pet": { "mode": "mixup_panic" },
+      "cards": [
+        { "text": "📓 ANOTAR EN PAPEL CRUZA TURNOS", "style": "red_dark", "delay": 0.1 },
+        { "text": "⚠️ SIN SABER ALERGIAS NI SALDOS", "style": "red_solid", "at_word": "alergias" }
+      ],
+      "sfx": [{ "at_word": "papel", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "pet_grooming", "shot": "medium", "cam_move": "shake",
+      "mood": "tense", "wall": "warm", "red_pulse": false, "main_face": "stress",
+      "badge": { "ico": "🧼", "lbl": "ESPUMA", "tone": "bad" },
+      "pet": { "mode": "tub_chaos" },
+      "cards": [
+        { "text": "🧼 CHATS CON LAS MANOS CON ESPUMA", "style": "amber_dark", "at_word": "espuma" }
+      ],
+      "sfx": [{ "at_word": "mensajes", "type": "phone_buzz" }]
+    },
+    {
+      "at_sentence": 4, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "👋", "lbl": "30 MIN", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "VETERINARIA ✓", "status": "1. PACIENTES ✓  2. GROOMING ✓  3. COBRO ✓" },
+      "cards": [
+        { "text": "👋 ASESORES APEXCORP · EN 30 MIN", "style": "neon_solid", "at_word": "asesores" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "minutos", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "prefab": "pet_grooming", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "🛁", "lbl": "ORDEN ✓", "tone": "ok" },
+      "pet": { "mode": "grooming_board" },
+      "switches": [
+        { "label": "COLA EN VIVO ✓", "on_at": 0.25 },
+        { "label": "COBRO DIRECTO ✓", "on_at": 1.6 }
+      ],
+      "cards": [
+        { "text": "🛁 DE INGRESADO A LISTO Y COBRADO", "style": "ok_solid", "at_word": "entregado" }
+      ],
+      "sfx": [{ "at_word": "listo", "type": "chime_up", "step": 2 }, { "at_word": "directo", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "pet_grooming", "shot": "medium", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "🐾", "lbl": "LISTO ✓", "tone": "ok" },
+      "pet": { "mode": "happy_pickup" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "MASCOTAS",
+    "pill": "ASESORES APEXCORP · VETERINARIA",
+    "subtitle": "Cola de grooming · Historia clínica · Cobro directo"
+  }
+}

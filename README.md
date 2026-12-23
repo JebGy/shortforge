@@ -158,7 +158,7 @@ python build_short.py --spec specs/demo_anims.json --silent --dur 20 --previews
 
 | Campo | Valores / Estructura | Default | Descripción |
 | :--- | :--- | :--- | :--- |
-| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` \| `"studio"` \| `"road_stop"` \| `"workshop_crane"` \| `"xmas_story"` \| `"gift_exchange"` \| `"two_stores"` \| `"cash_audit"` \| `"quote_race"` | `"counter"` | Prefab base (`studio` = cuerpo entero; `road_stop` = camión + policía; `workshop_crane` = mecánico + grúa; `xmas_story` = trineo + duende; `gift_exchange` = cambios post-Navidad + Kardex; `two_stores` = duelo Tienda A vs Tienda B; `cash_audit` = arqueo multipersonaje; `quote_race` = carrera cotización Excel vs PDF). |
+| `prefab` | `"counter"` \| `"chaos_desk"` \| `"call_live"` \| `"ui_focus"` \| `"split_screen"` \| `"studio"` \| `"road_stop"` \| `"workshop_crane"` \| `"xmas_story"` \| `"gift_exchange"` \| `"two_stores"` \| `"cash_audit"` \| `"quote_race"` \| `"pet_grooming"` | `"counter"` | Prefab base (`studio` = cuerpo entero; `road_stop` = camión + policía; `workshop_crane` = mecánico + grúa; `xmas_story` = trineo + duende; `gift_exchange` = cambios post-Navidad + Kardex; `two_stores` = duelo Tienda A vs Tienda B; `cash_audit` = arqueo multipersonaje; `quote_race` = carrera cotización Excel vs PDF; `pet_grooming` = veterinaria/grooming con perritos). |
 | `header` | `string` | `""` | Letrero superior izquierdo (si está vacío no se dibuja). |
 | `header_bg` | hex color | `"#1e293b"` | Color de fondo del letrero superior. |
 | `header_fg` | hex color | `"#cdff2a"` | Color del texto del letrero superior. |
