@@ -2,7 +2,7 @@
 from . import characters as ch
 from . import props_scenes as ps
 
-PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange", "two_stores", "cash_audit")
+PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange", "two_stores", "cash_audit", "quote_race")
 
 INTENT_MAP = {
     "store": "counter",
@@ -51,6 +51,11 @@ INTENT_MAP = {
     "cash_audit": "cash_audit",
     "sobrante": "cash_audit",
     "arqueo": "cash_audit",
+    "quote": "quote_race",
+    "quote_race": "quote_race",
+    "race": "quote_race",
+    "cotiza": "quote_race",
+    "cotizacion": "quote_race",
 }
 
 
@@ -1006,6 +1011,141 @@ def render_cash_audit(stage, main_opts):
     ])
 
 
+def _buyer_svg(gid, x, y, scale=0.78, happy=False):
+    face = (
+        '<path d="M-38 -78 Q-26 -90 -14 -78" fill="none" stroke="#131313" stroke-width="7" stroke-linecap="round"/>'
+        '<path d="M14 -78 Q26 -90 38 -78" fill="none" stroke="#131313" stroke-width="7" stroke-linecap="round"/>'
+        '<path d="M-22 -32 Q0 -12 22 -32 Z" fill="#131313" stroke="#131313" stroke-width="5"/>'
+    ) if happy else (
+        '<circle cx="-28" cy="-76" r="13" fill="#fefefe" stroke="#131313" stroke-width="5"/><circle cx="-26" cy="-76" r="5" fill="#131313"/>'
+        '<circle cx="28" cy="-76" r="13" fill="#fefefe" stroke="#131313" stroke-width="5"/><circle cx="30" cy="-76" r="5" fill="#131313"/>'
+        '<line x1="-18" y1="-32" x2="18" y2="-32" stroke="#131313" stroke-width="7" stroke-linecap="round"/>'
+    )
+    return (
+        f'<g id="{gid}" transform="translate({x},{y}) scale({scale})">'
+        '<rect x="-92" y="22" width="184" height="226" rx="38" fill="#0f172a" stroke="#131313" stroke-width="9"/>'
+        '<polygon points="-32,22 32,22 0,92" fill="#fefefe" stroke="#131313" stroke-width="5"/>'
+        '<polygon points="-9,54 9,54 14,148 0,168 -14,148" fill="#dc2626" stroke="#131313" stroke-width="4"/>'
+        '<circle cx="-86" cy="-64" r="18" fill="#efb385" stroke="#131313" stroke-width="7"/>'
+        '<circle cx="86" cy="-64" r="18" fill="#efb385" stroke="#131313" stroke-width="7"/>'
+        '<circle cx="0" cy="-68" r="80" fill="#efb385" stroke="#131313" stroke-width="9"/>'
+        '<path d="M-80 -88 Q-58 -164 0 -158 Q58 -164 80 -88 Q36 -118 0 -114 Q-36 -118 -80 -88 Z" fill="#334155" stroke="#131313" stroke-width="8"/>'
+        # Celular en mano izquierda
+        '<rect x="-126" y="68" width="54" height="86" rx="11" fill="#1e293b" stroke="#cdff2a" stroke-width="5"/>'
+        '<rect x="-118" y="78" width="38" height="64" rx="6" fill="#22c55e"/>'
+        f'{face}</g>'
+    )
+
+
+def render_quote_race(stage, main_opts):
+    m_opts = dict(main_opts); m_opts.setdefault("preset", "dueno")
+    shared_main = ch.main_char(m_opts, 0, 0, group_id="qr-main", face_prefix="qrm", scale=1.0, full_body=True)
+    return "\n".join([
+        '<g id="prefab-quote_race" class="prefab-group" style="display:none">',
+        # --- SUBESCENA A: Llamada urgente 30 regalos vs Excel
+        '<g id="qr-call-view">',
+        '<g transform="translate(64,580)">'
+        '<rect x="0" y="0" width="445" height="760" rx="28" fill="#fef2f2" stroke="#ef4444" stroke-width="7"/>'
+        '<rect x="20" y="20" width="405" height="58" rx="14" fill="#991b1b"/>'
+        '<text x="222" y="58" font-family="Space Grotesk" font-size="27" font-weight="800" fill="#fefefe" text-anchor="middle">🐢 TÚ EN EXCEL</text>'
+        '</g>',
+        '<rect x="92" y="1145" width="390" height="150" rx="16" fill="#1e293b" stroke="#131313" stroke-width="6"/>'
+        '<text x="287" y="1210" font-family="JetBrains Mono" font-size="26" font-weight="800" fill="#f87171" text-anchor="middle">RUC A MANO... ❌</text>'
+        '<text x="287" y="1256" font-family="JetBrains Mono" font-size="21" font-weight="700" fill="#fecaca" text-anchor="middle">18:40 MIN BUSCANDO</text>',
+        # Regalos apilados + Gerente derecha
+        '<g id="qr-c-buyer" transform="translate(566,580)">'
+        '<rect x="0" y="0" width="450" height="760" rx="28" fill="#0f172a" stroke="#facc15" stroke-width="7"/>'
+        '<rect x="20" y="20" width="410" height="58" rx="14" fill="#facc15"/>'
+        '<text x="225" y="58" font-family="Space Grotesk" font-size="26" font-weight="800" fill="#131313" text-anchor="middle">🏢 EMPRESA URGENTE</text>'
+        + _buyer_svg("qr-cb-guy", 225, 345, 0.88, happy=False) +
+        '<rect x="26" y="555" width="398" height="84" rx="16" fill="#1e293b" stroke="#facc15" stroke-width="4"/>'
+        '<text x="225" y="607" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#fef08a" text-anchor="middle">🎁 30 REGALOS PARA MAÑANA</text>'
+        '<rect x="26" y="655" width="398" height="76" rx="14" fill="#450a0a" stroke="#ef4444" stroke-width="4"/>'
+        '<text x="225" y="702" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#fecaca" text-anchor="middle">⏰ ¡LO NECESITO HOY!</text>'
+        '</g></g>',
+        # --- SUBESCENA B: Carrera 4 personajes (Excel atascado vs PDF volador a Gerente)
+        '<g id="qr-race-view" style="display:none">',
+        '<g id="qr-race-top" transform="translate(64,575)">'
+        '<rect x="0" y="0" width="952" height="365" rx="28" fill="#191f2d" stroke="#ef4444" stroke-width="7"/>'
+        '<rect x="24" y="22" width="360" height="52" rx="14" fill="#991b1b"/>'
+        '<text x="204" y="57" font-family="JetBrains Mono" font-size="23" font-weight="800" fill="#fefefe" text-anchor="middle">🐢 EXCEL · RUC A MANO</text>'
+        + _mini_person("qr-r-help", 115, 195, 0.56, "#475569", None, scarf=False, carry=True, happy=False)
+        + _mini_person("qr-r-you", 275, 195, 0.56, "#0f766e", "#dc2626", scarf=False, carry=False, happy=False) +
+        '<rect x="430" y="105" width="486" height="92" rx="16" fill="#450a0a" stroke="#ef4444" stroke-width="5"/>'
+        '<text x="673" y="146" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#f87171" text-anchor="middle">#REF! · COPIANDO PRECIOS ❌</text>'
+        '<text x="673" y="180" font-family="JetBrains Mono" font-size="20" font-weight="700" fill="#fecaca" text-anchor="middle">SIN PROFORMA TODAVÍA</text>'
+        '<rect x="430" y="224" width="486" height="38" rx="19" fill="#334155"/>'
+        '<rect id="qr-bar-slow" x="430" y="224" width="95" height="38" rx="19" fill="#ef4444"/>'
+        '<text x="673" y="302" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#f87171" text-anchor="middle">AVANCE: 18% · LENTO 🐢</text>'
+        '</g>',
+        '<g id="qr-race-bot" transform="translate(64,968)">'
+        '<rect x="0" y="0" width="952" height="385" rx="28" fill="#0a2e0e" stroke="#cdff2a" stroke-width="7"/>'
+        '<rect x="24" y="22" width="460" height="52" rx="14" fill="#cdff2a"/>'
+        '<text x="254" y="57" font-family="JetBrains Mono" font-size="23" font-weight="800" fill="#131313" text-anchor="middle">⚡ APEX BALANCE · PDF AL TOQUE</text>'
+        + _mini_person("qr-r-fast", 145, 200, 0.58, "#16a34a", None, scarf=False, carry=False, happy=True)
+        + _buyer_svg("qr-r-buyer", 825, 205, 0.58, happy=True) +
+        '<rect x="245" y="260" width="465" height="38" rx="19" fill="#1e293b"/>'
+        '<rect id="qr-bar-fast" x="245" y="260" width="465" height="38" rx="19" fill="#27c93f"/>'
+        '<text id="qr-fast-lbl" x="477" y="338" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#cdff2a" text-anchor="middle">100% · ¡APROBADO POR WHATSAPP! ✓</text>'
+        # PDF volando directo al comprador
+        '<g id="qr-pdf-fly" transform="translate(260,125)">'
+        '<rect x="0" y="0" width="134" height="86" rx="14" fill="#fefefe" stroke="#cdff2a" stroke-width="5"/>'
+        '<rect x="12" y="12" width="110" height="30" rx="7" fill="#dc2626"/>'
+        '<text x="67" y="34" font-family="JetBrains Mono" font-size="19" font-weight="800" fill="#fefefe" text-anchor="middle">PDF ✓</text>'
+        '<text x="67" y="70" font-family="JetBrains Mono" font-size="17" font-weight="800" fill="#131313" text-anchor="middle">COT-2026</text>'
+        '</g></g></g>',
+        # --- SUBESCENA C: Cliente se va con cajas al competidor
+        '<g id="qr-lost-view" style="display:none">',
+        '<rect x="-460" y="1095" width="2000" height="1130" fill="#1e293b" stroke="#131313" stroke-width="9"/>',
+        '<g transform="translate(88,1135)"><rect width="285" height="118" rx="16" fill="#450a0a" stroke="#ef4444" stroke-width="6"/>'
+        '<text x="142" y="54" font-family="JetBrains Mono" font-size="25" font-weight="800" fill="#fecaca" text-anchor="middle">EXCEL VACÍO ❌</text>'
+        '<text x="142" y="90" font-family="JetBrains Mono" font-size="20" font-weight="700" fill="#f87171" text-anchor="middle">SIN VENTA</text></g>',
+        '<g id="qr-lost-buyer" transform="translate(760,915)">'
+        + _buyer_svg("qr-lb-guy", 0, 0, 0.80, happy=True) +
+        '<rect x="-155" y="45" width="136" height="106" rx="14" fill="#d97706" stroke="#131313" stroke-width="6"/>'
+        '<text x="-87" y="108" font-family="JetBrains Mono" font-size="21" font-weight="800" fill="#fef08a" text-anchor="middle">30 UNDS ✓</text>'
+        '</g>',
+        '<g transform="translate(555,585)"><rect width="450" height="84" rx="20" fill="#0a2e0e" stroke="#cdff2a" stroke-width="6"/>'
+        '<text x="225" y="53" font-family="Space Grotesk" font-size="27" font-weight="800" fill="#cdff2a" text-anchor="middle">🏆 COMPRÓ AL PRIMERO FORMAL</text></g>',
+        '</g>',
+        # --- Personaje principal compartido (para call_view izq y lost_view izq)
+        f'<g id="qr-main-wrap" transform="translate(285,840) scale(0.76)">{shared_main}</g>',
+        # --- SUBESCENA D: UI /cotizaciones -> Factura 1 clic + Gerente feliz
+        '<g id="qr-pdf-view" style="display:none">',
+        '<g id="qr-ui" transform="translate(64,580)">'
+        '<rect x="0" y="0" width="560" height="760" rx="30" fill="#131318" stroke="#cdff2a" stroke-width="8"/>'
+        '<rect x="18" y="18" width="524" height="82" rx="20" fill="#0a2e0e"/>'
+        '<text x="280" y="70" font-family="Space Grotesk" font-size="29" font-weight="700" fill="#cdff2a" text-anchor="middle">Apex Balance · /cotizaciones</text>'
+        '<rect x="28" y="126" width="504" height="104" rx="16" fill="#1e293b" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="52" y="168" font-family="JetBrains Mono" font-size="22" font-weight="700" fill="#94a3b8">RUC JALADO DE SUNAT ✓</text>'
+        '<text x="52" y="210" font-family="JetBrains Mono" font-size="27" font-weight="800" fill="#fefefe">20601234561 · EMPRESA S.A.C.</text>'
+        '<rect x="28" y="252" width="504" height="104" rx="16" fill="#1e293b" stroke="#475569" stroke-width="4"/>'
+        '<text x="52" y="294" font-family="JetBrains Mono" font-size="22" font-weight="700" fill="#94a3b8">PROFORMA FORMAL · PDF</text>'
+        '<text x="52" y="336" font-family="Space Grotesk" font-size="26" font-weight="700" fill="#cdff2a">🎁 30 Regalos · S/ o USD ✓</text>'
+        '<g id="qr-fac-btn" transform="translate(28,386)">'
+        '<rect x="0" y="0" width="504" height="108" rx="20" fill="#cdff2a" stroke="#131313" stroke-width="6"/>'
+        '<text x="252" y="66" font-family="Space Grotesk" font-size="31" font-weight="800" fill="#131313" text-anchor="middle">EMITIR FACTURA EN 1 CLIC ✓</text>'
+        '</g>'
+        '<rect x="28" y="524" width="504" height="202" rx="18" fill="#0a2e0e" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="280" y="608" font-family="Space Grotesk" font-size="31" font-weight="800" fill="#cdff2a" text-anchor="middle">✓ PDF ENVIADO Y FACTURADA</text>'
+        '<text x="280" y="664" font-family="JetBrains Mono" font-size="23" font-weight="700" fill="#fefefe" text-anchor="middle">VENTA CERRADA ANTES DEL 24 ✓</text>'
+        '</g>',
+        '<g id="qr-buyer-ok" transform="translate(656,580)">'
+        '<rect x="0" y="0" width="360" height="760" rx="28" fill="#fef3c7" stroke="#cdff2a" stroke-width="7"/>'
+        '<rect x="18" y="18" width="324" height="64" rx="14" fill="#0a2e0e"/>'
+        '<text x="180" y="59" font-family="Space Grotesk" font-size="25" font-weight="800" fill="#cdff2a" text-anchor="middle">CLIENTE FELIZ 👍✓</text>'
+        + _buyer_svg("qr-ok-guy", 180, 290, 0.84, happy=True) +
+        '<rect x="22" y="510" width="316" height="66" rx="14" fill="#0a2e0e" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="180" y="551" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">RUC EN 1 SEGUNDO ✓</text>'
+        '<rect x="22" y="592" width="316" height="66" rx="14" fill="#0a2e0e" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="180" y="633" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">PDF WHATSAPP ✓</text>'
+        '<rect x="22" y="674" width="316" height="66" rx="14" fill="#0a2e0e" stroke="#cdff2a" stroke-width="4"/>'
+        '<text x="180" y="715" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">FACTURA SUNAT ✓</text>'
+        '</g></g>',
+        "</g>",
+    ])
+
+
 def render_prefab(name, stage, main_opts, main_x, has_advisor):
     if name == "counter":
         return render_counter(stage, main_opts, main_x, has_advisor)
@@ -1031,4 +1171,6 @@ def render_prefab(name, stage, main_opts, main_x, has_advisor):
         return render_two_stores(stage, main_opts)
     if name == "cash_audit":
         return render_cash_audit(stage, main_opts)
+    if name == "quote_race":
+        return render_quote_race(stage, main_opts)
     return ""

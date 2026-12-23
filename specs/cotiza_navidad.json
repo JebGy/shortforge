@@ -1,0 +1,108 @@
+{
+  "out_dir": "BalanceCotizaNavidad",
+  "filename": "balance-cotiza-navidad-engine.mp4",
+  "audio": "samples/cotiza_navidad.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "quote_race",
+    "header": "🎁 30 REGALOS YA",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge"
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e", "hat": "santa" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Si hoy 23 una empresa te pide cotizar 30 regalos para mañana, ¿la pierdes por demorar en Excel?",
+    "Quédate y mira quién se lleva esa venta en Navidad.",
+    "Mientras tú peleas buscando precios y copiando el RUC a mano, otro negocio ya le mandó la proforma al WhatsApp.",
+    "En campaña, el cliente grande no espera hasta mañana: compra al primero que responde formal.",
+    "Por suerte, los asesores de ApexCorp te configuran Apex Balance en vivo en 30 minutos.",
+    "Jalas el RUC de SUNAT al toque, mandas tu cotización en PDF y al aprobarse emites la factura en un clic.",
+    "Síguenos para más, comenta COTIZA y cierra más ventas en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "quote_race", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "warm", "main_face": "shock",
+      "anim": "typing_panic",
+      "badge": { "ico": "🎁", "lbl": "30 UNDS", "tone": "warn" },
+      "quote": { "mode": "urgent_call" },
+      "cards": [
+        { "text": "🏢 EMPRESA PIDE 30 REGALOS HOY 23", "style": "dark_gold", "delay": 0.1 },
+        { "text": "⏳ ¿PIERDES LA VENTA POR EXCEL?", "style": "red_alert", "at_word": "pierdes" }
+      ],
+      "sfx": [{ "at_word": "empresa", "type": "phone_buzz" }, { "at_word": "excel", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "medium", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "shock",
+      "anim": [[0, "walk_side"], [0.8, "point_up"]],
+      "badge": { "ico": "👀", "lbl": "CARRERA", "tone": "ok" },
+      "cards": [
+        { "text": "👀 MIRA QUIÉN SE LLEVA LA VENTA", "style": "neon_solid", "at_word": "venta" }
+      ],
+      "sfx": [{ "at_word": "navidad", "type": "chime_up", "step": 0 }]
+    },
+    {
+      "at_sentence": 2, "prefab": "quote_race", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "main_face": "stress",
+      "badge": { "ico": "⚡", "lbl": "PDF YA", "tone": "ok" },
+      "quote": { "mode": "race_duel" },
+      "cards": [
+        { "text": "🐢 TÚ COPIANDO RUC EN EXCEL", "style": "red_dark", "delay": 0.1 },
+        { "text": "⚡ OTRO YA MANDÓ EL PDF AL WHATSAPP", "style": "green_neon", "at_word": "proforma" }
+      ],
+      "sfx": [{ "at_word": "proforma", "type": "whoosh" }, { "at_word": "whatsapp", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "quote_race", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": "shrug",
+      "badge": { "ico": "❌", "lbl": "SE FUE", "tone": "bad" },
+      "quote": { "mode": "lost_deal" },
+      "cards": [
+        { "text": "🏆 COMPRA AL PRIMERO QUE RESPONDE", "style": "red_solid", "at_word": "primero" }
+      ],
+      "sfx": [{ "at_word": "formal", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 4, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "👋", "lbl": "30 MIN", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "COTIZACIONES ✓", "status": "1. RUC ✓   2. PDF ✓   3. FACTURA ✓" },
+      "cards": [
+        { "text": "👋 APEXCORP TE LO DEJA EN 30 MIN", "style": "neon_solid", "at_word": "asesores" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "minutos", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 5, "prefab": "quote_race", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "📄", "lbl": "1 CLIC", "tone": "ok" },
+      "quote": { "mode": "pdf_ready" },
+      "switches": [
+        { "label": "RUC + PDF ✓", "on_at": 0.25 },
+        { "label": "A FACTURA ✓", "on_at": 1.6 }
+      ],
+      "cards": [
+        { "text": "📄 RUC AL TOQUE · PDF Y FACTURA", "style": "ok_solid", "at_word": "factura" }
+      ],
+      "sfx": [{ "at_word": "pdf", "type": "chime_up", "step": 2 }, { "at_word": "clic", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "advisor_in": true, "advisor_tab": "CIERRA MÁS ✓",
+      "badge": { "ico": "🚀", "lbl": "LISTO ✓", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "COTIZA",
+    "pill": "ASESORES APEXCORP · COTIZACIONES",
+    "subtitle": "RUC SUNAT · Proforma PDF · Factura en 1 clic"
+  }
+}
