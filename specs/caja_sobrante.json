@@ -1,0 +1,118 @@
+{
+  "out_dir": "BalanceCajaSobrante",
+  "filename": "balance-caja-sobrante-engine.mp4",
+  "audio": "samples/caja_sobrante.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "cash_audit",
+    "header": "💵 ARQUEO CAJA",
+    "header_bg": "#1e293b",
+    "header_fg": "#cdff2a",
+    "right_widget": "badge"
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e", "hat": "santa" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "¿Sabías que si hoy te sobran 50 soles al cerrar caja, igual estás perdiendo plata?",
+    "Quédate, que aquí está el error que casi nadie ve.",
+    "Cuando entra mucha gente, alguien cobra un billete rápido, lo mete a la gaveta y no registra la venta.",
+    "Al final del día celebras que sobró plata, pero esa mercadería desapareció del inventario sin factura ni boleta.",
+    "Mañana quieres reponer y no te alcanza.",
+    "Con los asesores de ApexCorp activas Apex Balance en vivo en 30 minutos.",
+    "Cada venta descuenta stock al toque y el arqueo en caja cuadra sol por sol.",
+    "Síguenos para más, comenta CAJA y ordena tu cierre en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "cash_audit", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "anim": "dance_wave",
+      "badge": { "ico": "💵", "lbl": "+S/ 50?", "tone": "warn" },
+      "audit": { "mode": "party_hook", "drawer": "💵 +S/ 50 SOBRA" },
+      "cards": [
+        { "text": "💸 ¿TE SOBRARON S/ 50 EN CAJA?", "style": "dark_gold", "delay": 0.1 },
+        { "text": "⚠️ IGUAL ESTÁS PERDIENDO PLATA", "style": "red_alert", "at_word": "perdiendo" }
+      ],
+      "sfx": [{ "at_word": "50", "type": "cash_bell" }, { "at_word": "perdiendo", "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "closeup_main", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "shock",
+      "anim": "point_up",
+      "badge": { "ico": "👀", "lbl": "OJO", "tone": "warn" },
+      "cards": [
+        { "text": "👀 EL ERROR QUE CASI NADIE VE", "style": "amber_dark", "at_word": "error" }
+      ],
+      "sfx": [{ "at_word": "error", "type": "chime_up", "step": 0 }]
+    },
+    {
+      "at_sentence": 2, "prefab": "cash_audit", "shot": "medium", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "main_face": "shock",
+      "badge": { "ico": "📥", "lbl": "SIN POS", "tone": "bad" },
+      "audit": { "mode": "stealth_leak", "drawer": "💵 S/ 50 DIRECTO" },
+      "cards": [
+        { "text": "📥 COBRAN SIN REGISTRAR LA VENTA", "style": "red_dark", "at_word": "registra" }
+      ],
+      "sfx": [{ "at_word": "gaveta", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "cash_audit", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": "head_hold",
+      "badge": { "ico": "📦", "lbl": "STOCK -1", "tone": "bad" },
+      "audit": { "mode": "ghost_stock", "drawer": "⚠️ +S/ 50 FALSO" },
+      "cards": [
+        { "text": "📦 DESAPARECE DEL INVENTARIO", "style": "red_solid", "at_word": "desaparecio" }
+      ],
+      "sfx": [{ "at_word": "boleta", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "chaos_desk", "shot": "medium", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "❌", "lbl": "NO HAY", "tone": "bad" },
+      "chaos": { "t1": "SIN STOCK ❌", "t2": "NO ALCANZA PLATA" },
+      "cards": [
+        { "text": "💸 QUIERES REPONER Y NO ALCANZA", "style": "red_solid", "at_word": "alcanza" }
+      ],
+      "sfx": [{ "at_word": "alcanza", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 5, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "👋", "lbl": "30 MIN", "tone": "ok" },
+      "call": { "live": "DEMO 30:00 · VIVO", "adv_tab": "CAJA + STOCK ✓", "status": "1. POS ✓  2. KARDEX ✓  3. ARQUEO ✓" },
+      "cards": [
+        { "text": "👋 ASESORES APEXCORP · EN 30 MIN", "style": "neon_solid", "at_word": "asesores" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "minutos", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 6, "prefab": "cash_audit", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "badge": { "ico": "✅", "lbl": "CUADRADO", "tone": "ok" },
+      "audit": { "mode": "audit_ok" },
+      "switches": [
+        { "label": "STOCK AL TOQUE ✓", "on_at": 0.25 },
+        { "label": "CUADRE S/ 0.00 ✓", "on_at": 1.3 }
+      ],
+      "cards": [
+        { "text": "✅ CADA SOL Y STOCK CUADRADO", "style": "ok_solid", "at_word": "cuadra" }
+      ],
+      "sfx": [{ "at_word": "cuadra", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 7, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "main_face": "happy",
+      "advisor_in": true, "advisor_tab": "CAJA AL DÍA ✓",
+      "badge": { "ico": "🚀", "lbl": "LISTO ✓", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "keyword": "CAJA",
+    "pill": "ASESORES APEXCORP · ARQUEO Y KARDEX",
+    "subtitle": "Stock en vivo · Turno cuadrado · Demo 30 min"
+  }
+}

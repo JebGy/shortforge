@@ -106,7 +106,7 @@ function fit(el, text, maxSize, maxW) {
   el.setAttribute('font-size', Math.max(12, Math.min(maxSize, Math.floor(maxW / (n * 0.62)))));
 }
 function setFace(face) {
-  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-', 'xsm-', 'gem-', 'tsm-'].forEach(pre => {
+  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-', 'xsm-', 'gem-', 'tsm-', 'cam-'].forEach(pre => {
     ['shock', 'stress', 'happy'].forEach(k => {
       const e = $(pre + k);
       if (e) e.setAttribute('opacity', k === face ? '1' : '0');
@@ -211,6 +211,16 @@ function animateMainRig(pre, anim, face, t, talking, isStudio) {
     aR = -32; fR = -88 - s;
     upperY = -12 + Math.sin(t * 3.8) * 2;
     headR = 9; headY = 5;
+  } else if (a === 'dance_wave') {
+    const w = t * 9.2;
+    rootY = -Math.abs(Math.sin(w)) * 22;
+    rootR = Math.sin(w * 0.5) * 4.2;
+    upperY = Math.sin(w * 2) * 4;
+    headR = Math.sin(w * 0.5) * 6;
+    aL = 132 + Math.sin(w) * 26; fL = 22 + Math.cos(w) * 18;
+    aR = -132 + Math.sin(w) * 26; fR = -22 + Math.cos(w) * 18;
+    lL = Math.sin(w) * 14; sL = Math.max(0, -Math.cos(w)) * 18;
+    lR = -Math.sin(w) * 14; sR = Math.max(0, Math.cos(w)) * 18;
   } else {
     // idle natural
     aL = 10 + breathe * 2.8; fL = -14 - breathe * 2;
@@ -502,6 +512,60 @@ function updatePrefabState(pf, T, t) {
       const by = Math.sin(t * 3.0) * 3.2;
       $('ts-ob-body').setAttribute('transform', `translate(0,${by.toFixed(1)})`);
     }
+  } else if (pf === 'cash_audit') {
+    const au = pd.audit || {};
+    const mode = au.mode || 'party_hook';
+    const q = t - T.t0;
+    const isParty = mode === 'party_hook';
+    const isLeak = mode === 'stealth_leak';
+    const isGhost = mode === 'ghost_stock';
+    const isOk = mode === 'audit_ok';
+    if ($('ca-party-view')) $('ca-party-view').style.display = isParty ? '' : 'none';
+    if ($('ca-leak-view')) $('ca-leak-view').style.display = isLeak ? '' : 'none';
+    if ($('ca-ghost-view')) $('ca-ghost-view').style.display = isGhost ? '' : 'none';
+    if ($('ca-audit-view')) $('ca-audit-view').style.display = isOk ? '' : 'none';
+    if ($('ca-desk')) $('ca-desk').style.display = isOk ? 'none' : '';
+    if ($('ca-main-wrap')) {
+      $('ca-main-wrap').style.display = isOk ? 'none' : '';
+      if (isParty) $('ca-main-wrap').setAttribute('transform', 'translate(540,845) scale(0.86)');
+      else if (isLeak) $('ca-main-wrap').setAttribute('transform', 'translate(220,885) scale(0.76)');
+      else if (isGhost) $('ca-main-wrap').setAttribute('transform', 'translate(515,845) scale(0.84)');
+    }
+    if ($('ca-pos-ignored')) $('ca-pos-ignored').setAttribute('opacity', isLeak ? '1' : '0');
+    if ($('ca-drawer-txt')) $('ca-drawer-txt').textContent = au.drawer || (isGhost ? '⚠️ +S/ 50 ENGAÑOSO' : '💵 +S/ 50 SOBRA');
+    if (isParty) {
+      if ($('ca-rain')) $('ca-rain').setAttribute('transform', `translate(0,${((t * 135) % 210).toFixed(1)})`);
+      if ($('ca-p-helper')) $('ca-p-helper').setAttribute('transform', `translate(205,${(895 - Math.abs(Math.sin(t * 7.2)) * 22).toFixed(1)}) scale(0.70) rotate(${(Math.sin(t * 4) * 4).toFixed(1)})`);
+      if ($('ca-p-guest')) $('ca-p-guest').setAttribute('transform', `translate(875,${(895 - Math.abs(Math.cos(t * 7.2)) * 22).toFixed(1)}) scale(0.70) rotate(${(Math.cos(t * 4) * 4).toFixed(1)})`);
+    }
+    if ($('ca-bill-drop')) {
+      if (isLeak) {
+        const p = (q % 1.4) / 1.4;
+        const cy = lerp(905, 988, easeOutCubic(clamp(p / 0.75, 0, 1)));
+        $('ca-bill-drop').setAttribute('opacity', p < 0.80 ? '1' : '0');
+        $('ca-bill-drop').setAttribute('transform', `translate(480,${cy.toFixed(1)})`);
+      } else {
+        $('ca-bill-drop').setAttribute('opacity', '0');
+      }
+    }
+    if (isLeak) {
+      if ($('ca-l-client')) {
+        const cx = lerp(740, 885, easeOutCubic(clamp(q / 1.4, 0, 1)));
+        $('ca-l-client').setAttribute('transform', `translate(${cx.toFixed(1)},900) scale(0.74)`);
+      }
+    }
+    if (isGhost) {
+      if ($('ca-loupe')) {
+        const lx = 210 + Math.sin(t * 4.5) * 48;
+        const ly = 780 + Math.cos(t * 3.5) * 26;
+        $('ca-loupe').setAttribute('transform', `translate(${lx.toFixed(1)},${ly.toFixed(1)})`);
+      }
+      if ($('ca-miss-box')) $('ca-miss-box').setAttribute('opacity', (0.55 + 0.45 * Math.sin(t * 14)).toFixed(2));
+    }
+    if (isOk) {
+      animateAdvisorRig('ca-r-adv', t, q);
+      if ($('ca-r-caj')) $('ca-r-caj').setAttribute('transform', `translate(110,${(295 + Math.sin(t * 2.8) * 3).toFixed(1)}) scale(0.56)`);
+    }
   }
 }
 function setBranches(mode) {
@@ -572,6 +636,8 @@ window.renderFrame = function (f, opts) {
       animateMainRig('gem', anim, face, t, isTalking, false);
     } else if (pf === 'two_stores') {
       animateMainRig('tsm', anim, face, t, isTalking, false);
+    } else if (pf === 'cash_audit') {
+      animateMainRig('cam', anim, face, t, isTalking, false);
     } else if (pf === 'studio') {
       const sch = $('st-char'), sadv = $('st-adv');
       const hasAdvOn = Boolean(D.has_advisor && T.advisor_in);

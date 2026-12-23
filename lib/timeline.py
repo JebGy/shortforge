@@ -8,7 +8,7 @@ STICKY = ("mood", "wall", "desk_left", "desk_right_count", "badge", "wall_state"
           "phone", "cost_tag", "main_face")
 SHOTS = ("wide", "medium", "closeup_main", "closeup_advisor", "closeup_prop", "dutch_tense", "hero_ui")
 CAM_MOVES = ("auto", "static", "push_in", "pull_out", "whip_pan", "shake", "cut")
-ANIMS = ("auto", "idle", "walk_side", "head_hold", "shock_jump", "point_up", "check_phone", "carry_box", "present_open", "shrug")
+ANIMS = ("auto", "idle", "walk_side", "head_hold", "shock_jump", "point_up", "check_phone", "carry_box", "present_open", "shrug", "dance_wave")
 
 
 def norm(s):
@@ -193,7 +193,7 @@ def compile_timeline(spec, tokens, dur):
             "desk_right_count": int(snap["desk_right_count"]), "badge": snap["badge"], "wall_state": snap["wall_state"],
             "phone": snap["phone"], "cost_tag": snap["cost_tag"], "timer": copy.deepcopy(timer),
             "prefab": cur_prefab, "shot": shot, "cam_move": cam_move,
-            "prefab_data": {k: ts[k] for k in ("chaos", "call", "ui", "split", "road", "workshop", "xmas", "gift", "stores") if k in ts},
+            "prefab_data": {k: ts[k] for k in ("chaos", "call", "ui", "split", "road", "workshop", "xmas", "gift", "stores", "audit") if k in ts},
             "cam": ts.get("cam") or ([1.06, 1.0] if not tomas else ([1.03, 1.09] if mood == "tense" else [1.0, 1.04])),
             "_spec": ts,
         })

@@ -2,7 +2,7 @@
 from . import characters as ch
 from . import props_scenes as ps
 
-PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange", "two_stores")
+PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange", "two_stores", "cash_audit")
 
 INTENT_MAP = {
     "store": "counter",
@@ -47,6 +47,10 @@ INTENT_MAP = {
     "duel": "two_stores",
     "tiendas": "two_stores",
     "versus": "two_stores",
+    "audit": "cash_audit",
+    "cash_audit": "cash_audit",
+    "sobrante": "cash_audit",
+    "arqueo": "cash_audit",
 }
 
 
@@ -855,6 +859,153 @@ def render_two_stores(stage, main_opts):
     ])
 
 
+def _mini_person(gid, x, y, scale, shirt, hat_col, scarf=False, carry=False, happy=True):
+    hat = (
+        f'<path d="M-74 -110 Q-26 -196 58 -178 L78 -114 Z" fill="{hat_col}" stroke="#131313" stroke-width="7"/>'
+        '<rect x="-80" y="-122" width="160" height="24" rx="12" fill="#fefefe" stroke="#131313" stroke-width="6"/>'
+        '<circle cx="70" cy="-148" r="17" fill="#fefefe" stroke="#131313" stroke-width="6"/>'
+    ) if hat_col else '<path d="M-80 -88 Q-58 -164 0 -158 Q58 -164 80 -88 Q36 -118 0 -114 Q-36 -118 -80 -88 Z" fill="#1f1612" stroke="#131313" stroke-width="8"/>'
+    face = (
+        '<path d="M-40 -78 Q-28 -92 -16 -78" fill="none" stroke="#131313" stroke-width="7" stroke-linecap="round"/>'
+        '<path d="M16 -78 Q28 -92 40 -78" fill="none" stroke="#131313" stroke-width="7" stroke-linecap="round"/>'
+        '<path d="M-24 -32 Q0 -10 24 -32 Z" fill="#131313" stroke="#131313" stroke-width="5"/>'
+    ) if happy else (
+        '<circle cx="-30" cy="-76" r="14" fill="#fefefe" stroke="#131313" stroke-width="5"/><circle cx="-27" cy="-76" r="6" fill="#131313"/>'
+        '<circle cx="30" cy="-76" r="14" fill="#fefefe" stroke="#131313" stroke-width="5"/><circle cx="33" cy="-76" r="6" fill="#131313"/>'
+        '<ellipse cx="0" cy="-28" rx="15" ry="12" fill="#131313"/>'
+    )
+    sc = '<path d="M-64 26 Q0 58 64 26 L54 62 Q0 88 -54 62 Z" fill="#dc2626" stroke="#131313" stroke-width="6"/>' if scarf else ""
+    arms = (
+        '<rect x="-136" y="-54" width="44" height="104" rx="22" transform="rotate(-24 -114 26)" fill="#efb385" stroke="#131313" stroke-width="7"/>'
+        '<rect x="92" y="-54" width="44" height="104" rx="22" transform="rotate(24 114 26)" fill="#efb385" stroke="#131313" stroke-width="7"/>'
+    ) if not carry else (
+        '<rect x="18" y="42" width="124" height="104" rx="14" fill="#d97706" stroke="#131313" stroke-width="7"/>'
+        '<line x1="18" y1="74" x2="142" y2="74" stroke="#131313" stroke-width="5"/>'
+        '<text x="80" y="120" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#fefefe" text-anchor="middle">📦 -1</text>'
+    )
+    return (
+        f'<g id="{gid}" transform="translate({x},{y}) scale({scale})">'
+        f'<rect x="-86" y="22" width="172" height="220" rx="38" fill="{shirt}" stroke="#131313" stroke-width="9"/>'
+        f'{sc}{arms}'
+        '<circle cx="-84" cy="-64" r="18" fill="#efb385" stroke="#131313" stroke-width="7"/>'
+        '<circle cx="84" cy="-64" r="18" fill="#efb385" stroke="#131313" stroke-width="7"/>'
+        '<circle cx="0" cy="-68" r="80" fill="#efb385" stroke="#131313" stroke-width="9"/>'
+        f'{hat}{face}</g>'
+    )
+
+
+def render_cash_audit(stage, main_opts):
+    m_opts = dict(main_opts); m_opts.setdefault("preset", "dueno")
+    shared_main = ch.main_char(m_opts, 0, 0, group_id="ca-main", face_prefix="cam", scale=1.0, full_body=True)
+    bills = "".join(
+        f'<g transform="translate({120 + i * 165},{560 + (i % 3) * 75}) rotate({-14 + (i % 3) * 14})">'
+        '<rect x="0" y="0" width="112" height="58" rx="10" fill="#16a34a" stroke="#131313" stroke-width="5"/>'
+        '<rect x="10" y="8" width="92" height="42" rx="6" fill="#22c55e" stroke="#131313" stroke-width="3"/>'
+        '<text x="56" y="37" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#fef08a" text-anchor="middle">S/ 50</text></g>'
+        for i in range(6)
+    )
+    return "\n".join([
+        '<g id="prefab-cash_audit" class="prefab-group" style="display:none">',
+        # --- SUBESCENA A: Fiesta 3 personajes + lluvia de billetes + gaveta +S/ 50
+        '<g id="ca-party-view">',
+        f'<g id="ca-rain">{bills}</g>',
+        _mini_person("ca-p-helper", 205, 895, 0.70, "#16a34a", "#dc2626", scarf=False, carry=False, happy=True),
+        _mini_person("ca-p-guest", 875, 895, 0.70, "#2563eb", None, scarf=True, carry=False, happy=True),
+        '</g>',
+        # --- SUBESCENA B: Fuga en vivo (Cliente + Ayudante metiendo billete saltando POS)
+        '<g id="ca-leak-view" style="display:none">',
+        # Alerta POS saltado arriba derecha
+        '<g transform="translate(650,580)">'
+        '<rect x="0" y="0" width="360" height="82" rx="18" fill="#450a0a" stroke="#ef4444" stroke-width="6"/>'
+        '<text x="180" y="52" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#fecaca" text-anchor="middle">POS: SIN REGISTRAR ❌</text>'
+        '</g>',
+        _mini_person("ca-l-helper", 515, 905, 0.72, "#16a34a", "#dc2626", scarf=False, carry=False, happy=False),
+        _mini_person("ca-l-client", 835, 900, 0.74, "#2563eb", None, scarf=True, carry=True, happy=False),
+        '</g>',
+        # --- SUBESCENA C: Inventario desapareciendo + lupa roja
+        '<g id="ca-ghost-view" style="display:none">',
+        '<g transform="translate(68,610)">'
+        '<rect x="0" y="0" width="245" height="395" rx="22" fill="#1e293b" stroke="#131313" stroke-width="7"/>'
+        '<rect x="20" y="20" width="205" height="105" rx="14" fill="#334155" stroke="#475569" stroke-width="4"/>'
+        '<text x="122" y="82" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#fefefe" text-anchor="middle">📦 CAJA 1 ✓</text>'
+        '<rect id="ca-miss-box" x="20" y="145" width="205" height="112" rx="14" fill="#450a0a" stroke="#ef4444" stroke-width="5" stroke-dasharray="12 8"/>'
+        '<text x="122" y="196" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#f87171" text-anchor="middle">📦 -1 FALTA ❌</text>'
+        '<text x="122" y="232" font-family="JetBrains Mono" font-size="18" font-weight="700" fill="#fecaca" text-anchor="middle">SIN BOLETA</text>'
+        '<rect x="20" y="275" width="205" height="98" rx="14" fill="#334155" stroke="#475569" stroke-width="4"/>'
+        '<text x="122" y="332" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#fefefe" text-anchor="middle">📦 CAJA 3 ✓</text>'
+        '</g>',
+        '<g transform="translate(730,860)">'
+        '<rect x="0" y="0" width="275" height="190" rx="18" fill="#450a0a" stroke="#ef4444" stroke-width="7"/>'
+        '<text x="137" y="64" font-family="JetBrains Mono" font-size="28" font-weight="800" fill="#fecaca" text-anchor="middle">STOCK: ???</text>'
+        '<text x="137" y="114" font-family="JetBrains Mono" font-size="22" font-weight="700" fill="#f87171" text-anchor="middle">MAÑANA QUIERES</text>'
+        '<text x="137" y="148" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#fef08a" text-anchor="middle">REPONER Y NO HAY</text>'
+        '</g>',
+        '<g id="ca-loupe" transform="translate(230,770)">'
+        '<circle cx="0" cy="0" r="68" fill="rgba(239,68,68,0.16)" stroke="#ef4444" stroke-width="10"/>'
+        '<line x1="48" y1="48" x2="108" y2="108" stroke="#131313" stroke-width="16" stroke-linecap="round"/>'
+        '</g></g>',
+        # --- Personaje principal compartido (cuerpo entero / mostrador)
+        f'<g id="ca-main-wrap" transform="translate(540,845) scale(0.84)">{shared_main}</g>',
+        # --- Mostrador comun para party / leak / ghost
+        '<g id="ca-desk">'
+        '<rect x="-460" y="1095" width="2000" height="1130" fill="#7c2d12" stroke="#131313" stroke-width="9"/>'
+        '<rect x="-460" y="1095" width="2000" height="44" fill="#d97706" stroke="#131313" stroke-width="9"/>'
+        # POS apagado en leak
+        '<g id="ca-pos-ignored" transform="translate(88,975)">'
+        '<rect x="0" y="0" width="185" height="118" rx="14" fill="#0f172a" stroke="#ef4444" stroke-width="6"/>'
+        '<text x="92" y="52" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#f87171" text-anchor="middle">POS</text>'
+        '<text x="92" y="88" font-family="JetBrains Mono" font-size="20" font-weight="700" fill="#fecaca" text-anchor="middle">0 CLICS ❌</text>'
+        '</g>'
+        # Gaveta abierta centro
+        '<g id="ca-drawer" transform="translate(365,1030)">'
+        '<rect x="0" y="0" width="350" height="118" rx="16" fill="#1e293b" stroke="#cdff2a" stroke-width="7"/>'
+        '<rect x="20" y="18" width="310" height="82" rx="10" fill="#0a2e0e" stroke="#27c93f" stroke-width="4"/>'
+        '<text id="ca-drawer-txt" x="175" y="70" font-family="JetBrains Mono" font-size="30" font-weight="800" fill="#cdff2a" text-anchor="middle">💵 +S/ 50 SOBRA</text>'
+        '</g>'
+        # Billete cayendo directo a gaveta en leak
+        '<g id="ca-bill-drop" transform="translate(480,930)" opacity="0">'
+        '<rect x="0" y="0" width="118" height="58" rx="10" fill="#16a34a" stroke="#131313" stroke-width="5"/>'
+        '<text x="59" y="38" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#fef08a" text-anchor="middle">S/ 50 ↓</text>'
+        '</g></g>',
+        # --- SUBESCENA D: Arqueo Real /caja con Asesor + Dueno + Cajero
+        '<g id="ca-audit-view" style="display:none">',
+        '<g id="ca-audit-ui" transform="translate(64,580)">'
+        '<rect x="0" y="0" width="560" height="760" rx="30" fill="#131318" stroke="#cdff2a" stroke-width="8"/>'
+        '<rect x="18" y="18" width="524" height="82" rx="20" fill="#0a2e0e"/>'
+        '<text x="280" y="70" font-family="Space Grotesk" font-size="29" font-weight="700" fill="#cdff2a" text-anchor="middle">Apex Balance · Arqueo /caja</text>'
+        '<rect x="28" y="126" width="504" height="104" rx="16" fill="#1e293b" stroke="#475569" stroke-width="4"/>'
+        '<text x="52" y="168" font-family="JetBrains Mono" font-size="22" font-weight="700" fill="#94a3b8">VENTAS REGISTRADAS EN POS</text>'
+        '<text x="52" y="210" font-family="JetBrains Mono" font-size="29" font-weight="800" fill="#fefefe">S/ 850.00 · KARDEX -1 ✓</text>'
+        '<rect x="28" y="252" width="504" height="104" rx="16" fill="#1e293b" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="52" y="294" font-family="JetBrains Mono" font-size="22" font-weight="700" fill="#94a3b8">EFECTIVO CONTADO EN GAVETA</text>'
+        '<text x="52" y="336" font-family="JetBrains Mono" font-size="29" font-weight="800" fill="#cdff2a">S/ 850.00 ✓</text>'
+        '<rect x="28" y="382" width="504" height="148" rx="20" fill="#0a2e0e" stroke="#cdff2a" stroke-width="6"/>'
+        '<text x="280" y="440" font-family="JetBrains Mono" font-size="25" font-weight="800" fill="#94a3b8" text-anchor="middle">DIFERENCIA DE TURNO</text>'
+        '<text x="280" y="502" font-family="Space Grotesk" font-size="48" font-weight="800" fill="#cdff2a" text-anchor="middle">S/ 0.00 CUADRADO ✓</text>'
+        '<rect x="28" y="562" width="504" height="164" rx="18" fill="#0f172a" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="280" y="632" font-family="Space Grotesk" font-size="30" font-weight="700" fill="#fefefe" text-anchor="middle">✓ CADA VENTA DESCUENTA STOCK</text>'
+        '<text x="280" y="684" font-family="JetBrains Mono" font-size="22" font-weight="700" fill="#27c93f" text-anchor="middle">SIN SOBRANTES FALSOS NI MERMAS</text>'
+        '</g>',
+        '<g id="ca-audit-right" transform="translate(656,580)">'
+        '<rect x="0" y="0" width="360" height="760" rx="28" fill="#fef3c7" stroke="#cdff2a" stroke-width="7"/>'
+        '<rect x="18" y="18" width="324" height="64" rx="14" fill="#0a2e0e"/>'
+        '<text x="180" y="59" font-family="Space Grotesk" font-size="25" font-weight="800" fill="#cdff2a" text-anchor="middle">EQUIPO EN VIVO ✓</text>'
+        '<clipPath id="ca-r-clip"><rect x="18" y="96" width="324" height="390" rx="18"/></clipPath>'
+        '<g clip-path="url(#ca-r-clip)">',
+        _mini_person("ca-r-caj", 102, 295, 0.52, "#2563eb", "#dc2626", scarf=False, carry=False, happy=True),
+        ch.advisor_char(238, 295, group_id="ca-r-adv", tab_id="ca-adv-tab", scale=0.52, opacity=1, full_body=False),
+        '</g>'
+        '<rect x="22" y="510" width="316" height="66" rx="14" fill="#0a2e0e" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="180" y="551" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">ARQUEO EN VIVO ✓</text>'
+        '<rect x="22" y="592" width="316" height="66" rx="14" fill="#0a2e0e" stroke="#27c93f" stroke-width="4"/>'
+        '<text x="180" y="633" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">KARDEX AL DÍA ✓</text>'
+        '<rect x="22" y="674" width="316" height="66" rx="14" fill="#0a2e0e" stroke="#cdff2a" stroke-width="4"/>'
+        '<text x="180" y="715" font-family="JetBrains Mono" font-size="22" font-weight="800" fill="#cdff2a" text-anchor="middle">SOL POR SOL ✓</text>'
+        '</g></g>',
+        "</g>",
+    ])
+
+
 def render_prefab(name, stage, main_opts, main_x, has_advisor):
     if name == "counter":
         return render_counter(stage, main_opts, main_x, has_advisor)
@@ -878,4 +1029,6 @@ def render_prefab(name, stage, main_opts, main_x, has_advisor):
         return render_gift_exchange(stage, main_opts)
     if name == "two_stores":
         return render_two_stores(stage, main_opts)
+    if name == "cash_audit":
+        return render_cash_audit(stage, main_opts)
     return ""
