@@ -1,0 +1,106 @@
+{
+  "out_dir": "BalanceCarlos1",
+  "filename": "balance-carlos-parte1-engine.mp4",
+  "audio": "samples/carlos_parte1.mp3",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "chaos_desk",
+    "header": "🚨 CASO CARLOS · PT.1",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 3 }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" }
+  },
+  "canonical_script": [
+    "Carlos vendió el doble ayer y hoy le falta plata.",
+    "Abrió su tienda a las 7 y cerró casi a medianoche.",
+    "Unos pagaron en efectivo, otros por Yape y nadie apuntó salidas.",
+    "Al cuadrar la caja, le faltaban 1,200 soles.",
+    "Y del almacén habían desaparecido 6 cajas enteras.",
+    "Cuando revisó las cámaras, descubrió el verdadero motivo.",
+    "Dale like y síguenos para ver qué pasó en la parte dos."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "chaos_desk", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "💸", "lbl": "FALTA", "tone": "bad" },
+      "chaos": { "t1": "VENDIÓ 2X ✓", "t2": "HOY FALTA PLATA ❌" },
+      "cards": [
+        { "text": "💸 VENDIÓ EL DOBLE… Y FALTA PLATA", "style": "red_solid", "delay": 0.25 }
+      ],
+      "sfx": [{ "at": 0.3, "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "counter", "shot": "medium", "cam_move": "push_in",
+      "mood": "tense", "wall": "warm", "red_pulse": false, "main_face": "stress",
+      "badge": { "ico": "🕛", "lbl": "7AM-12", "tone": "warn" },
+      "desk_left": ["7AM → 12AM", "TIENDA LLENA"],
+      "desk_right_count": 3,
+      "cards": [
+        { "text": "🕖 DE 7 A.M. HASTA MEDIANOCHE", "style": "amber_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "abrio", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "cash_audit", "shot": "wide", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "📥", "lbl": "SIN APUNTE", "tone": "bad" },
+      "audit": { "mode": "stealth_leak", "drawer": "💵 SIN REGISTRAR" },
+      "cards": [
+        { "text": "📥 EFECTIVO + YAPE SIN APUNTAR", "style": "red_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "yape", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "studio", "shot": "closeup_main", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": "head_hold",
+      "badge": { "ico": "🚨", "lbl": "-S/ 1,200", "tone": "bad" },
+      "cards": [
+        { "text": "🚨 FALTABAN S/ 1,200 EN CAJA", "style": "red_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "1200", "type": "thud" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "cash_audit", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": "head_hold",
+      "badge": { "ico": "📦", "lbl": "-6 CAJAS", "tone": "bad" },
+      "audit": { "mode": "ghost_stock", "drawer": "📦 -6 CAJAS" },
+      "cards": [
+        { "text": "📦 DESAPARECIERON 6 CAJAS ENTERAS", "style": "red_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "6", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 5, "prefab": "studio", "shot": "closeup_main", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": false, "main_face": "shock",
+      "anim": "check_phone",
+      "badge": { "ico": "📹", "lbl": "CÁMARA", "tone": "warn" },
+      "cards": [
+        { "text": "📹 REVISÓ LAS CÁMARAS Y VIO TODO…", "style": "dark_gold", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "camaras", "type": "phone_buzz" }, { "at_word": "motivo", "type": "thud" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "clean", "wall": "warm", "main_face": "shock",
+      "anim": "point_up",
+      "badge": { "ico": "👉", "lbl": "PARTE 2", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "ver",
+    "keyword": "PARTE 2",
+    "pill": "HISTORIA DE CARLOS · PARTE 1",
+    "subtitle": "Dale like y síguenos para ver el desenlace",
+    "button": "Síguenos · Parte 2 →"
+  }
+}
