@@ -1,0 +1,137 @@
+{
+  "out_dir": "BalanceCarlos2",
+  "filename": "balance-carlos-parte2-engine.mp4",
+  "whisper_model": "small",
+  "stage": {
+    "prefab": "chaos_desk",
+    "header": "✅ CASO CARLOS · PT.2",
+    "header_bg": "#0f766e",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 2 }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Así descubrió Carlos dónde se perdían 1,200 soles al día.",
+    "En la cámara vio ventas cobradas rápido sin boleta ni registro.",
+    "Entre turnos mezclados y cuadernos, nadie sabía qué salió del almacén.",
+    "Ese mismo día llamó a ApexCorp y activó Apex Balance.",
+    "Hoy cada cajero cierra con nombre, Yape aparte y Kardex al instante.",
+    "En 30 minutos pasó de perder plata a cuadrar cada sol.",
+    "Comenta CARLOS y agenda tu demo en balance.apexcorpsac.com."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "chaos_desk", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "🔍", "lbl": "-S/ 1,200", "tone": "bad" },
+      "chaos": { "t1": "-S/ 1,200/DÍA ❌", "t2": "¿DÓNDE SE IBAN?" },
+      "cards": [
+        { "text": "🔍 ASÍ HALLÓ LA FUGA DE S/ 1,200", "style": "red_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.3, "type": "thud" }]
+    },
+    {
+      "match_phrase": "1,200 soles", "prefab": "studio", "shot": "closeup_main", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "anim": "check_phone",
+      "badge": { "ico": "🚨", "lbl": "CÁMARA", "tone": "bad" },
+      "cards": [
+        { "text": "⚠️ CAJA Y STOCK SIN CONTROL", "style": "dark_gold", "delay": 0.1 }
+      ],
+      "sfx": [{ "at": 0.15, "type": "phone_buzz" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "cash_audit", "shot": "medium", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "📹", "lbl": "SIN BOLETA", "tone": "bad" },
+      "audit": { "mode": "stealth_leak", "drawer": "💵 SIN BOLETA" },
+      "cards": [
+        { "text": "📹 VENTAS RÁPIDAS SIN BOLETA", "style": "red_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "boleta", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "two_stores", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "📓", "lbl": "MEZCLADO", "tone": "bad" },
+      "stores": {
+        "mode": "store_a_chaos",
+        "a1": "TURNOS MEZCLADOS ❌",
+        "a2": "CUADERNOS ROTOS ❌",
+        "a3": "STOCK PERDIDO ❌"
+      },
+      "cards": [
+        { "text": "📓 TURNOS MEZCLADOS Y CUADERNOS", "style": "red_dark", "delay": 0.2 },
+        { "text": "📦 SIN SABER QUÉ SALIÓ DEL ALMACÉN", "style": "amber_dark", "at_word": "salio" }
+      ],
+      "sfx": [{ "at_word": "almacen", "type": "thud" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "⚡", "lbl": "BALANCE ✓", "tone": "ok" },
+      "ui": {
+        "badge": "APEX BALANCE ✓",
+        "mods": "CAJA ✓  YAPE ✓  KARDEX ✓",
+        "total": "ACTIVO ✓",
+        "pay": "LISTO CON APEXCORP ✓",
+        "btn": "TURNOS + STOCK AL DÍA ✓",
+        "msg": "✓ ACTIVADO EN VIVO EN 30 MIN",
+        "sub": "CAJA POR CAJERO · KARDEX AL INSTANTE"
+      },
+      "switches": [
+        { "label": "TURNOS CAJA ✓", "on_at": 0.2 },
+        { "label": "KARDEX LIVE ✓", "on_at": 1.4 }
+      ],
+      "cards": [
+        { "text": "⚡ ACTIVÓ APEX BALANCE AL TOQUE", "style": "neon_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "balance", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 4, "prefab": "cash_audit", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✅", "lbl": "AL DÍA ✓", "tone": "ok" },
+      "audit": { "mode": "audit_ok" },
+      "cards": [
+        { "text": "✅ CAJERO CON NOMBRE Y YAPE APARTE", "style": "green_neon", "delay": 0.2 },
+        { "text": "📦 KARDEX ACTUALIZADO AL INSTANTE", "style": "neon_solid", "delay": 2.2 }
+      ],
+      "sfx": [{ "at_word": "instante", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 5, "intent": "call", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "💰", "lbl": "CUADRADO ✓", "tone": "ok" },
+      "call": {
+        "live": "DEMO 30:00 · VIVO",
+        "adv_tab": "S/ 0.00 CUADRE ✓",
+        "status": "1. CAJA ✓  2. YAPE ✓  3. KARDEX ✓"
+      },
+      "cards": [
+        { "text": "👋 30 MIN: DE PERDER A CUADRAR TODO", "style": "neon_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }]
+    },
+    {
+      "at_sentence": 6, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "point_up", "advisor_in": true, "advisor_tab": "CUADRE OK ✓",
+      "badge": { "ico": "💬", "lbl": "CARLOS", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "agenda",
+    "keyword": "CARLOS",
+    "pill": "HISTORIA DE CARLOS · PARTE 2",
+    "subtitle": "Turnos por cajero · Yape aparte · Kardex al instante",
+    "button": "Agendar Demo Gratis →"
+  }
+}
