@@ -1,0 +1,123 @@
+{
+  "out_dir": "BalanceRestauranteMesas",
+  "filename": "balance-restaurante-mesas-engine.mp4",
+  "whisper_model": "small",
+  "duration": 27.0,
+  "stage": {
+    "prefab": "chaos_desk",
+    "header": "🍽️ MESAS Y CAJA",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 2 }
+  },
+  "characters": {
+    "main": { "preset": "pollero", "shirt": "#fefefe", "apron": "#dc2626" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Ocho amigos pidieron cuentas separadas y faltaron 140 soles al cierre.",
+    "Sábado en la noche, tres mozos anotaban adicionales y bebidas en papelitos sueltos.",
+    "La cocina repetía platos y dos gaseosas nunca llegaron a la caja.",
+    "Con Apex Balance ves el mapa de mesas, mandas directo a cocina y divides la cuenta en un clic.",
+    "En 30 minutos un asesor de ApexCorp lo deja listo para tu local.",
+    "Comenta MESAS y te regalo una videollamada gratuita para implementarlo en tu restaurante."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "chaos_desk", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "🍽️", "lbl": "8 CUENTAS", "tone": "bad" },
+      "chaos": { "t1": "8 CUENTAS SEPARADAS", "t2": "FALTAN S/ 140 ❌" },
+      "cards": [
+        { "text": "🍽️ 8 CUENTAS… FALTAN S/ 140", "style": "red_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.25, "type": "thud" }]
+    },
+    {
+      "match_phrase": "y faltaron", "prefab": "cash_audit", "shot": "wide", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "💸", "lbl": "-S/ 140", "tone": "bad" },
+      "audit": { "mode": "stealth_leak", "drawer": "💸 -S/ 140 AL CIERRE" },
+      "sfx": [{ "at": 0.1, "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "ledger_chase", "shot": "wide", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "📝", "lbl": "PAPELITOS", "tone": "warn" },
+      "ledger": { "mode": "queue", "tag": "3 MOZOS · PAPELITOS SUELTOS ❌" },
+      "cards": [
+        { "text": "📝 PAPELITOS SUELTOS EN HORA PUNTA", "style": "amber_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "mozos", "type": "thud" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "split_screen", "shot": "hero_ui", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "🔥", "lbl": "DESORDEN", "tone": "bad" },
+      "split": {
+        "top": "COCINA · PLATOS REPETIDOS ❌",
+        "top_sub": "Comandas tachadas en papel",
+        "bot": "CAJA · 2 GASEOSAS SIN COBRAR ❌",
+        "bot_sub": "Faltan S/ 140 al cierre"
+      },
+      "cards": [
+        { "text": "🥤 2 GASEOSAS NUNCA LLEGARON A CAJA", "style": "red_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "caja", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✅", "lbl": "MESAS ✓", "tone": "ok" },
+      "ui": {
+        "badge": "RESTAURANTE · MESAS ✓",
+        "mods": "MESAS ✓  COCINA ✓  DIVIDIR ✓",
+        "total": "CUENTA OK ✓",
+        "pay": "DIVIDIDA EN 1 CLIC ✓",
+        "btn": "ENVIAR A COCINA ✓",
+        "msg": "✓ MAPA DE MESAS + COMANDAS EN VIVO",
+        "sub": "MESAS · COCINA Y BAR · CUENTA SEPARADA"
+      },
+      "switches": [
+        { "label": "COCINA LIVE ✓", "on_at": 0.2 },
+        { "label": "DIVIDIR CUENTA ✓", "on_at": 1.3 }
+      ],
+      "cards": [
+        { "text": "🗺️ MAPA DE MESAS Y TICKET A COCINA", "style": "neon_solid", "delay": 0.2 },
+        { "text": "✅ DIVIDE LA CUENTA EN UN CLIC", "style": "green_neon", "at_word": "divides" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "clic", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 4, "intent": "call", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "👋", "lbl": "30 MIN", "tone": "ok" },
+      "call": {
+        "live": "EN VIVO 30:00",
+        "adv_tab": "MESAS OK ✓",
+        "status": "1. MESAS ✓  2. COCINA ✓  3. CAJA ✓"
+      },
+      "cards": [
+        { "text": "👋 30 MIN: LISTO PARA TU LOCAL", "style": "green_neon", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 5, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "point_up", "advisor_in": true, "advisor_tab": "REGALO 30 MIN ✓",
+      "badge": { "ico": "💬", "lbl": "MESAS", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "para",
+    "keyword": "MESAS",
+    "pill": "REGALO · VIDEOLLAMADA 30 MIN",
+    "subtitle": "Mapa de mesas · Comandas a cocina · Dividir cuenta",
+    "button": "Videollamada Gratis 30 min →"
+  }
+}
