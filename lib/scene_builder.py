@@ -74,10 +74,10 @@ def build_html(spec, data, template_path, out_html):
 <span id="cta-typed" style="color:#131313; font-size:40px; font-weight:800; letter-spacing:0.04em;">Comenta...</span></div>
 <span id="cta-heart" style="font-size:40px; color:#ef4444; opacity:0;">❤️</span></div>
 <div id="cta-card" class="glass-card" style="margin-top:54px; width:100%; padding:52px 44px; border-color:#cdff2a; box-shadow:0 0 60px rgba(205,255,42,0.16);">
-<div id="cta-pill" style="display:inline-block; background:#5b2aff; color:#fefefe; padding:10px 24px; border-radius:999px; font-size:24px; font-weight:700; letter-spacing:0.05em;">{ps.esc(cta.get("pill", "ASESORES APEXCORP"))}</div>
+<div id="cta-pill" style="display:inline-block; background:#5b2aff; color:#fefefe; padding:10px 24px; border-radius:999px; font-size:24px; font-weight:700; letter-spacing:0.05em;">{ps.esc(cta.get("pill", "REGALO · IMPLEMENTACIÓN EN VIVO"))}</div>
 <div id="cta-url" class="mono" style="color:#fefefe; font-size:46px; font-weight:800; margin-top:26px;">{ps.esc(cta.get("url", "balance.apexcorpsac.com"))}</div>
 <div class="body-font" style="color:#a1a1aa; font-size:25px; margin-top:14px;">{ps.esc(cta.get("subtitle", ""))}</div>
-<div id="cta-btn" style="margin-top:38px; background:#cdff2a; color:#131313; border-radius:22px; padding:30px 44px; font-size:44px; font-weight:800; box-shadow:0 16px 40px rgba(205,255,42,0.3);">{ps.esc(cta.get("button", "Pedir Asesoría Gratis →"))}</div></div></div>'''
+<div id="cta-btn" style="margin-top:38px; background:#cdff2a; color:#131313; border-radius:22px; padding:30px 44px; font-size:42px; font-weight:800; box-shadow:0 16px 40px rgba(205,255,42,0.3);">{ps.esc(cta.get("button", "Videollamada Gratis 30 min →"))}</div></div></div>'''
     js = dict(data)
     js["stage"] = {"right_widget": stage["right_widget"], "left_wall": lw["type"], "desk_left": stage["desk_left"]["type"],
                    "desk_right": stage["desk_right"]["type"], "branch_names": (names + ["LOCAL 1", "LOCAL 2", "LOCAL 3"])[:3]}
