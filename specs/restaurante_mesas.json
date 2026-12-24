@@ -47,21 +47,28 @@
       "at_sentence": 1, "prefab": "ledger_chase", "shot": "wide", "cam_move": "cut",
       "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
       "badge": { "ico": "📝", "lbl": "PAPELITOS", "tone": "warn" },
-      "ledger": { "mode": "queue", "tag": "3 MOZOS · PAPELITOS SUELTOS ❌" },
+      "ledger": {
+        "mode": "queue",
+        "tag": "3 MOZOS · PAPELITOS SUELTOS ❌",
+        "b1": "¡CUENTA SEPARADA!",
+        "b2": "¡OTRA GASEOSA!",
+        "b3": "¿QUÉ PIDIÓ MESA 4?",
+        "book": "PAPELITOS"
+      },
       "cards": [
         { "text": "📝 PAPELITOS SUELTOS EN HORA PUNTA", "style": "amber_dark", "delay": 0.2 }
       ],
       "sfx": [{ "at_word": "mozos", "type": "thud" }]
     },
     {
-      "at_sentence": 2, "prefab": "split_screen", "shot": "hero_ui", "cam_move": "push_in",
+      "at_sentence": 2, "prefab": "two_stores", "shot": "wide", "cam_move": "push_in",
       "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
       "badge": { "ico": "🔥", "lbl": "DESORDEN", "tone": "bad" },
-      "split": {
-        "top": "COCINA · PLATOS REPETIDOS ❌",
-        "top_sub": "Comandas tachadas en papel",
-        "bot": "CAJA · 2 GASEOSAS SIN COBRAR ❌",
-        "bot_sub": "Faltan S/ 140 al cierre"
+      "stores": {
+        "mode": "store_a_chaos",
+        "a1": "PLATOS REPETIDOS ❌",
+        "a2": "2 GASEOSAS SIN COBRAR ❌",
+        "a3": "FALTAN S/ 140 ❌"
       },
       "cards": [
         { "text": "🥤 2 GASEOSAS NUNCA LLEGARON A CAJA", "style": "red_dark", "delay": 0.2 }
