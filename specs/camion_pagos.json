@@ -1,0 +1,118 @@
+{
+  "out_dir": "BalanceCamionPagos",
+  "filename": "balance-camion-pagos-engine.mp4",
+  "whisper_model": "small",
+  "duration": 27.0,
+  "stage": {
+    "prefab": "ledger_chase",
+    "header": "🚚 CRÉDITO CORTADO",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 2 }
+  },
+  "characters": {
+    "main": { "preset": "dona_rosa" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Llegó el camión con mercadería y no quiso descargar en tienda.",
+    "Decía que Rosa debía 1,800 soles de dos entregas pasadas.",
+    "Ella mandó tres abonos por Plin, pero nadie anotó a qué compra iba cada pago.",
+    "En Apex Balance registras tus compras a crédito y cada abono al proveedor al instante.",
+    "En 30 minutos un asesor de ApexCorp deja tus cuentas claras en vivo.",
+    "Comenta PAGOS y te regalo una videollamada gratuita para implementarlo en tu negocio."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "ledger_chase", "shot": "wide", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "🚚", "lbl": "PARADO", "tone": "bad" },
+      "ledger": { "mode": "supplier", "b3": "😰 ¡NECESITO MERCADERÍA!", "prov": "🚫 NO DESCARGAMOS ❌", "book": "DEUDA: 1,800" },
+      "cards": [
+        { "text": "🚚 NO QUISO DESCARGAR EN TIENDA", "style": "red_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.3, "type": "thud" }]
+    },
+    {
+      "match_phrase": "en tienda", "prefab": "chaos_desk", "shot": "closeup_main", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "🚫", "lbl": "SIN STOCK", "tone": "bad" },
+      "chaos": { "t1": "CRÉDITO CORTADO ❌", "t2": "SIN MERCADERÍA" },
+      "sfx": [{ "at": 0.1, "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "ledger_chase", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "💸", "lbl": "-S/ 1,800", "tone": "bad" },
+      "ledger": { "mode": "supplier", "b3": "¡PERO YO YA ABONÉ!", "prov": "DEBEN S/ 1,800 ❌", "book": "2 ENTREGAS" },
+      "cards": [
+        { "text": "💸 DEBÍA S/ 1,800 DE 2 ENTREGAS", "style": "red_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "1800", "type": "thud" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "ledger_chase", "shot": "wide", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "📱", "lbl": "3 PLIN", "tone": "warn" },
+      "ledger": { "mode": "torn", "b2": "¡MANDÉ 3 PLIN! 📱", "b3": "¿A QUÉ COMPRA IBA?", "book": "SIN REGISTRO" },
+      "cards": [
+        { "text": "📱 MANDÓ TRES ABONOS POR PLIN", "style": "amber_dark", "delay": 0.2 },
+        { "text": "❌ SIN SABER A QUÉ COMPRA IBA", "style": "red_dark", "at_word": "nadie" }
+      ],
+      "sfx": [{ "at_word": "plin", "type": "phone_buzz" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✅", "lbl": "AL DÍA ✓", "tone": "ok" },
+      "ui": {
+        "badge": "CRÉDITOS · PAGOS ✓",
+        "mods": "COMPRAS ✓  ABONOS ✓  CAJA ✓",
+        "total": "S/ 0.00 ✓",
+        "pay": "PROVEEDOR AL DÍA ✓",
+        "btn": "ABONOS REGISTRADOS ✓",
+        "msg": "✓ CADA PAGO ASOCIADO A SU COMPRA",
+        "sub": "CUENTAS POR PAGAR · PROVEEDORES"
+      },
+      "switches": [
+        { "label": "COMPRAS ✓", "on_at": 0.2 },
+        { "label": "ABONOS PLIN ✓", "on_at": 1.2 }
+      ],
+      "cards": [
+        { "text": "✅ COMPRAS Y ABONOS AL INSTANTE", "style": "neon_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "abono", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 4, "intent": "call", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "👋", "lbl": "30 MIN", "tone": "ok" },
+      "call": {
+        "live": "EN VIVO 30:00",
+        "adv_tab": "PAGOS OK ✓",
+        "status": "1. PROVEEDORES ✓  2. ABONOS ✓  3. CAJA ✓"
+      },
+      "cards": [
+        { "text": "👋 30 MIN: CUENTAS CLARAS EN VIVO", "style": "green_neon", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 5, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "point_up", "advisor_in": true, "advisor_tab": "REGALO 30 MIN ✓",
+      "badge": { "ico": "💬", "lbl": "PAGOS", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "para",
+    "keyword": "PAGOS",
+    "pill": "REGALO · VIDEOLLAMADA 30 MIN",
+    "subtitle": "Cuentas por pagar · Compras y abonos al día",
+    "button": "Videollamada Gratis 30 min →"
+  }
+}

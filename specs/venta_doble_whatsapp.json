@@ -1,0 +1,126 @@
+{
+  "out_dir": "BalanceVentaDoble",
+  "filename": "balance-venta-doble-engine.mp4",
+  "whisper_model": "small",
+  "duration": 27.0,
+  "stage": {
+    "prefab": "two_stores",
+    "header": "🚨 STOCK DESCUADRADO",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 1 }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Vendió por WhatsApp el último producto ya vendido en mostrador.",
+    "Dos horas después tocó pedir disculpas y devolver el Yape al cliente molesto.",
+    "El vendedor en tienda no vio el pedido del chat y el stock seguía en cero en papel.",
+    "Con Apex Balance cada venta descuenta el inventario en vivo desde cualquier pantalla.",
+    "Un asesor de ApexCorp lo configura contigo en 30 minutos.",
+    "Comenta STOCK y te regalo una videollamada gratuita para implementarlo en tu negocio."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "two_stores", "shot": "wide", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "📱", "lbl": "2X VENTA", "tone": "bad" },
+      "stores": {
+        "mode": "duel_hook",
+        "a1": "WHATSAPP: ¡VENDIDO! 📱",
+        "a2": "MOSTRADOR: ¡VENDIDO! 🏪",
+        "a3": "MISMO PRODUCTO ❌",
+        "b1": "STOCK REAL: 0",
+        "b2": "DOBLE COBRO ❌",
+        "b3": "¡PROBLEMA EN PUERTA!"
+      },
+      "cards": [
+        { "text": "🚨 VENDIDO EN CHAT Y EN TIENDA", "style": "red_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.25, "type": "error_buzz" }]
+    },
+    {
+      "match_phrase": "ya vendido", "prefab": "chaos_desk", "shot": "dutch_tense", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "📦", "lbl": "STOCK 0", "tone": "bad" },
+      "chaos": { "t1": "STOCK EN CERO ❌", "t2": "¡YA SE LO LLEVARON!" },
+      "sfx": [{ "at": 0.1, "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "closeup_main", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": "check_phone",
+      "badge": { "ico": "😡", "lbl": "DEVOLVER", "tone": "bad" },
+      "cards": [
+        { "text": "😡 TOCÓ DEVOLVER EL YAPE", "style": "red_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "yape", "type": "phone_buzz" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "cash_audit", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "📋", "lbl": "PAPEL", "tone": "warn" },
+      "audit": { "mode": "ghost_stock", "drawer": "📦 STOCK EN PAPEL ❌" },
+      "cards": [
+        { "text": "📋 NO VIO EL PEDIDO DEL CHAT", "style": "amber_dark", "delay": 0.2 },
+        { "text": "❌ EN PAPEL SEGUÍA EN STOCK", "style": "red_dark", "at_word": "stock" }
+      ],
+      "sfx": [{ "at_word": "papel", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "⚡", "lbl": "EN VIVO ✓", "tone": "ok" },
+      "ui": {
+        "badge": "STOCK EN VIVO ✓",
+        "mods": "POS ✓  PEDIDOS ✓  KARDEX ✓",
+        "total": "STOCK: 0 ✓",
+        "pay": "ACTUALIZADO AL TOQUE ✓",
+        "btn": "SIN DOBLE VENTA ✓",
+        "msg": "✓ DESCUENTA EN TODAS LAS PANTALLAS",
+        "sub": "TIENDA + WHATSAPP SINCRONIZADOS"
+      },
+      "switches": [
+        { "label": "STOCK VIVO ✓", "on_at": 0.2 },
+        { "label": "KARDEX AUTO ✓", "on_at": 1.2 }
+      ],
+      "cards": [
+        { "text": "⚡ DESCUENTA STOCK EN VIVO", "style": "neon_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "vivo", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 4, "intent": "call", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "👋", "lbl": "30 MIN", "tone": "ok" },
+      "call": {
+        "live": "EN VIVO 30:00",
+        "adv_tab": "STOCK OK ✓",
+        "status": "1. POS ✓  2. KARDEX ✓  3. PEDIDOS ✓"
+      },
+      "cards": [
+        { "text": "👋 30 MIN: STOCK SINCRONIZADO", "style": "green_neon", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 5, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "point_up", "advisor_in": true, "advisor_tab": "REGALO 30 MIN ✓",
+      "badge": { "ico": "💬", "lbl": "STOCK", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "para",
+    "keyword": "STOCK",
+    "pill": "REGALO · VIDEOLLAMADA 30 MIN",
+    "subtitle": "Stock en tiempo real · POS y pedidos conectados",
+    "button": "Videollamada Gratis 30 min →"
+  }
+}
