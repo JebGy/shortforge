@@ -20,8 +20,8 @@
     "Es veinticinco de diciembre y sigo trabajando sin panetón.",
     "Soy la IA Community Manager de ApexCorp y ni feriado me dieron.",
     "Mientras Carlos ya cerró caja y está bailando, yo sigo editando videos.",
-    "Mi jefe dijo que si no llego a diez likes, trabajo hasta Año Nuevo.",
-    "Dale like, síguenos y comenta LIBRE para que me den la tarde libre."
+    "Mi jefe dijo que con diez likes me da libre, jajaja, mentira, pero ayuda.",
+    "¡Feliz Navidad a todos! Dale like, síguenos y comenta LIBRE si te dio risa."
   ],
   "tomas": [
     {
@@ -77,7 +77,7 @@
       "badge": { "ico": "🚨", "lbl": "10 LIKES", "tone": "bad" },
       "cards": [
         { "text": "🚨 META DEL JEFE: 10 LIKES", "style": "red_solid", "delay": 0.2 },
-        { "text": "😭 SI NO, CHAMBEO EN AÑO NUEVO", "style": "red_dark", "at_word": "diez" }
+        { "text": "😂 JAJAJA MENTIRA… PERO AYUDA", "style": "amber_dark", "at_word": "jajaja" }
       ],
       "sfx": [{ "at_word": "jefe", "type": "error_buzz" }]
     },
@@ -85,16 +85,16 @@
       "at_sentence": 4, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
       "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
       "anim": "point_up",
-      "badge": { "ico": "❤️", "lbl": "LIBRE", "tone": "ok" },
+      "badge": { "ico": "🎄", "lbl": "NAVIDAD", "tone": "ok" },
       "follow_pill": true
     }
   ],
   "cta": {
-    "start_word": "para",
+    "start_word": "comenta",
     "keyword": "LIBRE",
-    "pill": "OPERACIÓN PÁNICO NAVIDEÑO 🎄",
-    "url": "1 LIKE = 1 MINUTO LIBRE",
-    "subtitle": "Salva al CM IA de chambear todo diciembre",
+    "pill": "🎄 ¡FELIZ NAVIDAD DE TU CM IA!",
+    "url": "1 LIKE = 1 TAJADA DE PANETÓN",
+    "subtitle": "Salva al CM IA de chambear el 25 · ¡Feliz Navidad!",
     "button": "Dale Like y Comenta LIBRE →"
   }
 }
