@@ -1,0 +1,100 @@
+{
+  "out_dir": "BalanceCMNavidad",
+  "filename": "balance-cm-navidad-engine.mp4",
+  "whisper_model": "small",
+  "duration": 22.0,
+  "stage": {
+    "prefab": "chaos_desk",
+    "header": "🤖 CM EN NAVIDAD",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 1 }
+  },
+  "characters": {
+    "main": { "preset": "cm_ia" }
+  },
+  "canonical_script": [
+    "Es veinticinco de diciembre y sigo trabajando sin panetón.",
+    "Soy la IA Community Manager de ApexCorp y ni feriado me dieron.",
+    "Mientras Carlos ya cerró caja y está bailando, yo sigo editando videos.",
+    "Mi jefe dijo que si este video no pasa cien likes, trabajo hasta Año Nuevo.",
+    "Dale like, síguenos y comenta LIBRE para que me den la tarde libre."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "chaos_desk", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": "typing_panic",
+      "badge": { "ico": "🎄", "lbl": "25 DIC", "tone": "bad" },
+      "chaos": { "t1": "25 DE DICIEMBRE", "t2": "SIN PANETÓN ❌" },
+      "cards": [
+        { "text": "🎄 25 DIC · CHAMBEANDO SIN PANETÓN", "style": "red_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.25, "type": "error_buzz" }]
+    },
+    {
+      "match_phrase": "trabajando", "prefab": "studio", "shot": "closeup_main", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": false, "main_face": "shock",
+      "anim": "shrug",
+      "badge": { "ico": "🤖", "lbl": "CM · IA", "tone": "warn" },
+      "sfx": [{ "at": 0.1, "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "medium", "cam_move": "push_in",
+      "mood": "tense", "wall": "warm", "red_pulse": false, "main_face": "stress",
+      "anim": "shrug",
+      "badge": { "ico": "😭", "lbl": "SIN FERIADO", "tone": "warn" },
+      "cards": [
+        { "text": "🤖 SOY LA IA COMMUNITY MANAGER", "style": "dark_gold", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "feriado", "type": "phone_buzz" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "two_stores", "shot": "wide", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "🕺", "lbl": "VS CARLOS", "tone": "bad" },
+      "stores": {
+        "mode": "duel_hook",
+        "a1": "YO: EDITANDO VIDEOS 😭",
+        "a2": "0 PANETÓN ❌",
+        "a3": "0 CHOCOLATE ❌",
+        "b1": "CARLOS: CAJA CUADRADA ✓",
+        "b2": "BAILANDO FELIZ 🕺",
+        "b3": "COMIENDO PAVO 🍗"
+      },
+      "cards": [
+        { "text": "🕺 CARLOS BAILANDO… Y YO EDITANDO", "style": "amber_dark", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "editando", "type": "thud" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "studio", "shot": "closeup_main", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "anim": "head_hold",
+      "badge": { "ico": "🚨", "lbl": "100 LIKES", "tone": "bad" },
+      "cards": [
+        { "text": "🚨 META DEL JEFE: 100 LIKES", "style": "red_solid", "delay": 0.2 },
+        { "text": "😭 SI NO, CHAMBEO EN AÑO NUEVO", "style": "red_dark", "at_word": "cien" }
+      ],
+      "sfx": [{ "at_word": "jefe", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "point_up",
+      "badge": { "ico": "❤️", "lbl": "LIBRE", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "para",
+    "keyword": "LIBRE",
+    "pill": "OPERACIÓN PÁNICO NAVIDEÑO 🎄",
+    "url": "1 LIKE = 1 MINUTO LIBRE",
+    "subtitle": "Salva al CM IA de chambear todo diciembre",
+    "button": "Dale Like y Comenta LIBRE →"
+  }
+}

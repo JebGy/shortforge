@@ -11,6 +11,9 @@ PRESETS = {
     "don_pepe": dict(body="apron", shirt="#7dd3fc", apron="#f8fafc", hair="#2b1d16", pants="#334155", mustache=False, hat=None, bob=False,
                      skin="#e3a572", stripes="#0ea5e9", big_ears=True, quiff=True, brows=True, nose=True, tag="DON PEPE"),
     "dona_rosa": dict(body="collar", shirt="#be185d", apron=None, hair="#3b2417", pants="#1e293b", mustache=False, hat=None, bob=True, brows=True),
+    # CM IA: Community Manager IA de ApexCorp con hoodie tech, headset y lentes cian
+    "cm_ia": dict(body="collar", shirt="#0f172a", apron=None, hair="#1e293b", pants="#09090b", mustache=False, hat=None, bob=False,
+                 skin="#e0f2fe", brows=True, headset=True, glasses=True, cm_badge="CM · IA"),
 }
 
 
@@ -78,7 +81,7 @@ def _props_svg(prefix):
 
 def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1.0, full_body=True):
     p = dict(PRESETS.get(opts.get("preset", "dueno"), PRESETS["dueno"]))
-    for k in ("shirt", "apron", "hair", "pants", "mustache", "hat", "body", "skin", "hat_color", "bob", "stripes", "big_ears", "quiff", "brows", "nose", "tag"):
+    for k in ("shirt", "apron", "hair", "pants", "mustache", "hat", "body", "skin", "hat_color", "bob", "stripes", "big_ears", "quiff", "brows", "nose", "tag", "headset", "glasses", "cm_badge"):
         if k in opts:
             p[k] = opts[k]
     if "cap" in opts:
@@ -108,6 +111,9 @@ def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1
         s.append('<polygon points="-38,22 38,22 0,98" fill="#fefefe" stroke="#131313" stroke-width="6"/>')
         if not p.get("bob"):
             s.append(f'<rect x="38" y="88" width="44" height="50" rx="8" fill="{_shade(shirt)}" stroke="#131313" stroke-width="5"/>')
+        if p.get("cm_badge"):
+            s.append('<rect x="-78" y="152" width="156" height="44" rx="14" fill="#cdff2a" stroke="#131313" stroke-width="6"/>')
+            s.append(f'<text x="0" y="182" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#131313" text-anchor="middle">{p["cm_badge"]}</text>')
     # Cabeza articulada
     s.append(f'<g id="{face_prefix}-head">')
     if p.get("bob"):
@@ -170,6 +176,16 @@ def main_char(opts, x=430, y=815, group_id="char-main", face_prefix="m", scale=1
     )
     if p.get("mustache"):
         s.append(f'<path d="M-24 -48 Q-11 -56 0 -50 Q11 -56 24 -48" fill="none" stroke="{hair}" stroke-width="7" stroke-linecap="round"/>')
+    if p.get("glasses"):
+        s.append('<rect x="-60" y="-98" width="54" height="42" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="6"/>')
+        s.append('<rect x="6" y="-98" width="54" height="42" rx="12" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="6"/>')
+        s.append('<line x1="-6" y1="-78" x2="6" y2="-78" stroke="#38bdf8" stroke-width="6"/>')
+    if p.get("headset"):
+        s.append('<path d="M-92 -72 Q-92 -176 0 -176 Q92 -176 92 -72" fill="none" stroke="#cdff2a" stroke-width="10" stroke-linecap="round"/>')
+        s.append('<rect x="-106" y="-94" width="24" height="52" rx="10" fill="#1e293b" stroke="#cdff2a" stroke-width="5"/>')
+        s.append('<rect x="82" y="-94" width="24" height="52" rx="10" fill="#1e293b" stroke="#cdff2a" stroke-width="5"/>')
+        s.append('<path d="M92 -50 Q86 -16 32 -16" fill="none" stroke="#131313" stroke-width="6" stroke-linecap="round"/>')
+        s.append('<circle cx="28" cy="-16" r="8" fill="#cdff2a" stroke="#131313" stroke-width="4"/>')
     s.append("</g>")  # /head
     # Props en manos (visibles segun pose)
     s.append(_props_svg(face_prefix))
