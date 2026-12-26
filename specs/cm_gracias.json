@@ -1,0 +1,88 @@
+{
+  "out_dir": "BalanceCMGracias",
+  "filename": "balance-cm-gracias-engine.mp4",
+  "whisper_model": "small",
+  "duration": 23.0,
+  "stage": {
+    "prefab": "xmas_dinner",
+    "header": "🍞 META CUMPLIDA",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 1 }
+  },
+  "characters": {
+    "main": { "preset": "cm_ia" }
+  },
+  "canonical_script": [
+    "Hey, ¿llegaste a tu meta de diez likes?",
+    "Ehmm, creo que… ¡sííí, por fin a descansar!",
+    "Genial, ahora haz un video agradeciendo.",
+    "¡Calajo! Ya pues, gracias gentita por el apoyo.",
+    "¡Feliz Navidad a todos! A comer panetón, dale like y síguenos."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "xmas_dinner", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "warm", "red_pulse": false, "main_face": "shock",
+      "anim": "check_phone",
+      "badge": { "ico": "👀", "lbl": "JEFE", "tone": "warn" },
+      "dinner": { "mode": "boss_ask", "b1": "HEY, ¿LLEGASTE A TU META?", "b2": "EHMM… CREO QUE…" },
+      "cards": [
+        { "text": "👀 EL JEFE LLEGÓ A REVISAR…", "style": "dark_gold", "delay": 0.2 }
+      ],
+      "sfx": [{ "at": 0.2, "type": "phone_buzz" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "xmas_dinner", "shot": "medium", "cam_move": "shake",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "shock_jump",
+      "badge": { "ico": "🎉", "lbl": "10 LIKES", "tone": "ok" },
+      "dinner": { "mode": "meta_hit", "b2": "¡SÍÍÍ! ¡A DESCANSAR! 🎉" },
+      "cards": [
+        { "text": "🎉 ¡10 LIKES! ¡POR FIN LIBRE!", "style": "green_neon", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "siii", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 2, "prefab": "xmas_dinner", "shot": "wide", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": "head_hold",
+      "badge": { "ico": "😭", "lbl": "OTRO MÁS", "tone": "bad" },
+      "dinner": { "mode": "plot_twist", "b1": "¡HAZ VIDEO AGRADECIENDO!", "b2": "¡CALAJO! 😭" },
+      "cards": [
+        { "text": "😅 «AHORA HAZ VIDEO AGRADECIENDO»", "style": "red_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "video", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "prefab": "xmas_dinner", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "dance_wave",
+      "badge": { "ico": "🍞", "lbl": "GENTITA", "tone": "ok" },
+      "dinner": { "mode": "dinner_party", "b2": "¡GRACIAS GENTITA! 🍞❤️" },
+      "cards": [
+        { "text": "🙌 ¡GRACIAS GENTITA POR EL APOYO!", "style": "neon_solid", "delay": 0.2 }
+      ],
+      "sfx": [{ "at_word": "gracias", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "xmas_dinner", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "dance_wave",
+      "badge": { "ico": "🎄", "lbl": "PANETÓN", "tone": "ok" },
+      "dinner": { "mode": "dinner_party", "b2": "¡A COMER PANETÓN! 🎄" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "dale",
+    "keyword": "PANETÓN",
+    "pill": "🎄 CENA NAVIDEÑA APEXCORP",
+    "url": "¡GRACIAS GENTITA POR EL APOYO!",
+    "subtitle": "Carlos, Don Pepe, Doña Rosa, Jefe y CM IA",
+    "button": "¡Feliz Navidad a Todos! →"
+  }
+}

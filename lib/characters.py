@@ -14,6 +14,8 @@ PRESETS = {
     # CM IA: Community Manager IA de ApexCorp con hoodie tech, headset y lentes cian
     "cm_ia": dict(body="collar", shirt="#0f172a", apron=None, hair="#1e293b", pants="#09090b", mustache=False, hat=None, bob=False,
                  skin="#e0f2fe", brows=True, headset=True, glasses=True, cm_badge="CM · IA"),
+    "jefe": dict(body="collar", shirt="#18181b", apron=None, hair="#0f172a", pants="#09090b", mustache=False, hat=None, bob=False,
+                 skin="#efb385", brows=True, quiff=True, cm_badge="JEFE"),
 }
 
 

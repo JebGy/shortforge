@@ -106,7 +106,7 @@ function fit(el, text, maxSize, maxW) {
   el.setAttribute('font-size', Math.max(12, Math.min(maxSize, Math.floor(maxW / (n * 0.62)))));
 }
 function setFace(face) {
-  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-', 'xsm-', 'gem-', 'tsm-', 'cam-', 'qrm-', 'pgm-', 'sbm-', 'lcm-'].forEach(pre => {
+  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-', 'xsm-', 'gem-', 'tsm-', 'cam-', 'qrm-', 'pgm-', 'sbm-', 'lcm-', 'xdm-'].forEach(pre => {
     ['shock', 'stress', 'happy'].forEach(k => {
       const e = $(pre + k);
       if (e) e.setAttribute('opacity', k === face ? '1' : '0');
@@ -732,6 +732,39 @@ function updatePrefabState(pf, T, t) {
       animateAdvisorRig('lc-r-adv', t, q);
       if ($('lc-r-car')) $('lc-r-car').setAttribute('transform', `translate(102,${(310 + Math.sin(t * 2.8) * 3).toFixed(1)}) scale(0.58)`);
     }
+  } else if (pf === 'xmas_dinner') {
+    const dn = pd.dinner || {};
+    const mode = dn.mode || 'boss_ask';
+    const q = t - T.t0;
+    const isHit = mode === 'meta_hit';
+    const isFeast = mode === 'dinner_party';
+    const isTalk = mode === 'boss_ask' || mode === 'plot_twist';
+    if ($('xd-jefe')) {
+      $('xd-jefe').setAttribute('opacity', isHit ? '0' : '1');
+      $('xd-jefe').setAttribute('transform', isFeast ? 'translate(740,985) scale(0.60)' : 'translate(275,985) scale(0.80)');
+    }
+    if ($('xd-cm')) {
+      $('xd-cm').setAttribute('transform', isFeast ? 'translate(540,975) scale(0.72)' : (isHit ? 'translate(540,965) scale(0.95)' : 'translate(805,985) scale(0.80)'));
+    }
+    ['xd-carlos', 'xd-pepe', 'xd-rosa', 'xd-feast'].forEach(id => { if ($(id)) $(id).setAttribute('opacity', isFeast ? '1' : '0'); });
+    if ($('xd-tree')) $('xd-tree').setAttribute('opacity', isFeast ? '0.25' : '0.85');
+    if ($('xd-like-badge')) {
+      const s = 1 + 0.06 * Math.sin(t * 8);
+      $('xd-like-badge').setAttribute('opacity', isHit ? '1' : '0');
+      $('xd-like-badge').setAttribute('transform', `translate(540,660) scale(${s.toFixed(3)})`);
+    }
+    const bub = (id, cx, txt, top) => {
+      const e = $(id); if (!e) return;
+      if (!txt) { e.setAttribute('opacity', '0'); return; }
+      const pop = easeOutCubic(clamp((q - 0.1) / 0.25, 0, 1));
+      e.setAttribute('opacity', String(pop));
+      e.setAttribute('transform', `translate(${cx},${top + Math.sin(t * 5 + cx) * 4})`);
+      fit($(id + '-t'), txt, 26, 300);
+    };
+    bub('xd-b1', 275, isTalk ? (dn.b1 || (mode === 'plot_twist' ? '¡HAZ VIDEO AGRADECIENDO!' : 'HEY, ¿LLEGASTE A TU META?')) : '', 640);
+    bub('xd-b2', isHit ? 540 : (isFeast ? 540 : 805), dn.b2 || (isHit ? '¡SÍÍÍ! ¡A DESCANSAR! 🎉' : (isFeast ? '¡GRACIAS GENTITA! 🍞🎄' : (mode === 'plot_twist' ? '¡CALAJO! 😭' : 'EHMM… CREO QUE…'))), isHit ? 720 : 640);
+    setFaceFor('xdj', isFeast ? 'happy' : 'happy');
+    setFaceFor('xdc', 'happy'); setFaceFor('xdp', 'happy'); setFaceFor('xdr', 'happy');
   } else if (pf === 'supplier_bidding') {
     const bd = pd.bid || {};
     const mode = bd.mode || 'hook_auction';
@@ -838,6 +871,15 @@ window.renderFrame = function (f, opts) {
       const lq = Math.max(0, t - T.t0);
       animateMainRig('lpp', { name: lgd.pa || lcfg.pa, q: lq }, lgd.pf || lcfg.pf, t + 0.6, false, false);
       animateMainRig('lrr', { name: lgd.ra || lcfg.ra, q: lq }, lgd.rf || lcfg.rf, t + 1.3, false, false);
+    } else if (pf === 'xmas_dinner') {
+      const dnd = (T.prefab_data || {}).dinner || {};
+      const dm = dnd.mode || 'boss_ask';
+      const dq = Math.max(0, t - T.t0);
+      animateMainRig('xdm', anim, face, t, isTalking, false);
+      animateMainRig('xdj', { name: dm === 'dinner_party' ? 'present_open' : 'point_up', q: dq }, 'happy', t + 0.5, false, false);
+      animateMainRig('xdc', { name: 'dance_wave', q: dq }, 'happy', t + 0.2, false, false);
+      animateMainRig('xdp', { name: 'present_open', q: dq }, 'happy', t + 0.8, false, false);
+      animateMainRig('xdr', { name: 'point_up', q: dq }, 'happy', t + 1.1, false, false);
     } else if (pf === 'studio') {
       const sch = $('st-char'), sadv = $('st-adv');
       const hasAdvOn = Boolean(D.has_advisor && T.advisor_in);

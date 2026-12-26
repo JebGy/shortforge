@@ -2,7 +2,7 @@
 from . import characters as ch
 from . import props_scenes as ps
 
-PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange", "two_stores", "cash_audit", "quote_race", "pet_grooming", "supplier_bidding", "ledger_chase")
+PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange", "two_stores", "cash_audit", "quote_race", "pet_grooming", "supplier_bidding", "ledger_chase", "xmas_dinner")
 
 INTENT_MAP = {
     "store": "counter",
@@ -70,6 +70,9 @@ INTENT_MAP = {
     "fiados": "ledger_chase",
     "deuda": "ledger_chase",
     "cobranza": "ledger_chase",
+    "cena": "xmas_dinner",
+    "paneton": "xmas_dinner",
+    "gracias": "xmas_dinner",
 }
 
 
@@ -1476,6 +1479,56 @@ def render_ledger_chase(stage, main_opts):
     ])
 
 
+def render_xmas_dinner(stage, main_opts):
+    """Sketch CM IA + Jefe + cena navideña de panetón con todos los personajes."""
+    cm = ch.main_char({"preset": "cm_ia"}, 0, 0, group_id="xd-cm-rig", face_prefix="xdm", scale=1.0, full_body=False)
+    jefe = ch.main_char({"preset": "jefe"}, 0, 0, group_id="xd-jefe-rig", face_prefix="xdj", scale=1.0, full_body=False)
+    carlos = ch.main_char({"preset": "dueno", "hat": "santa"}, 0, 0, group_id="xd-car-rig", face_prefix="xdc", scale=1.0, full_body=False)
+    pepe = ch.main_char({"preset": "don_pepe"}, 0, 0, group_id="xd-pepe-rig", face_prefix="xdp", scale=1.0, full_body=False)
+    rosa = ch.main_char({"preset": "dona_rosa"}, 0, 0, group_id="xd-rosa-rig", face_prefix="xdr", scale=1.0, full_body=False)
+    tree = (
+        '<g transform="translate(155,950) scale(0.76)">'
+        '<rect x="-24" y="95" width="48" height="65" fill="#7c2d12" stroke="#131313" stroke-width="7"/>'
+        '<polygon points="0,-220 -90,-85 90,-85" fill="#15803d" stroke="#131313" stroke-width="8" stroke-linejoin="round"/>'
+        '<polygon points="0,-145 -112,-5 112,-5" fill="#16a34a" stroke="#131313" stroke-width="8" stroke-linejoin="round"/>'
+        '<polygon points="0,-75 -134,100 134,100" fill="#15803d" stroke="#131313" stroke-width="8" stroke-linejoin="round"/>'
+        '<polygon points="0,-265 11,-236 42,-236 16,-218 25,-188 0,-206 -25,-188 -16,-218 -42,-236 -11,-236" fill="#facc15" stroke="#131313" stroke-width="6"/>'
+        '</g>'
+    )
+    paneton = (
+        '<g id="xd-paneton" transform="translate(540,1088)">'
+        '<rect x="-82" y="-34" width="164" height="106" rx="16" fill="#b45309" stroke="#131313" stroke-width="7"/>'
+        '<path d="M-86 -26 Q-75 -78 0 -78 Q75 -78 86 -26 Z" fill="#92400e" stroke="#131313" stroke-width="7"/>'
+        '<circle cx="-30" cy="-48" r="7" fill="#451a03"/><circle cx="18" cy="-54" r="6" fill="#dc2626"/><circle cx="42" cy="-40" r="6" fill="#16a34a"/>'
+        '<rect x="-66" y="-8" width="132" height="58" rx="10" fill="#dc2626" stroke="#facc15" stroke-width="4"/>'
+        '<text x="0" y="29" font-family="Space Grotesk" font-size="23" font-weight="800" fill="#fef08a" text-anchor="middle">PANETÓN</text>'
+        '</g>'
+        '<g transform="translate(340,1115)"><rect x="0" y="0" width="54" height="58" rx="10" fill="#dc2626" stroke="#131313" stroke-width="5"/><path d="M54 14 Q74 14 74 30 Q74 46 54 46" fill="none" stroke="#131313" stroke-width="6"/><text x="27" y="38" font-size="22" text-anchor="middle">☕</text></g>'
+        '<g transform="translate(690,1115)"><rect x="0" y="0" width="54" height="58" rx="10" fill="#16a34a" stroke="#131313" stroke-width="5"/><path d="M54 14 Q74 14 74 30 Q74 46 54 46" fill="none" stroke="#131313" stroke-width="6"/><text x="27" y="38" font-size="22" text-anchor="middle">☕</text></g>'
+    )
+    return "\n".join([
+        '<g id="prefab-xmas_dinner" class="prefab-group" style="display:none">',
+        f'<g id="xd-tree">{tree}</g>',
+        # Globos en modo dialogo
+        '<g id="xd-like-badge" transform="translate(540,700)" opacity="0">'
+        '<rect x="-150" y="-44" width="300" height="88" rx="44" fill="#0a2e0e" stroke="#cdff2a" stroke-width="7"/>'
+        '<text x="0" y="13" font-family="Space Grotesk" font-size="38" font-weight="800" fill="#cdff2a" text-anchor="middle">❤️ 10 LIKES ✓</text></g>',
+        # Personajes (reubicados dinamicamente)
+        f'<g id="xd-carlos" transform="translate(150,990) scale(0.62)" opacity="0">{carlos}</g>',
+        f'<g id="xd-pepe" transform="translate(345,980) scale(0.60)" opacity="0">{pepe}</g>',
+        f'<g id="xd-rosa" transform="translate(930,990) scale(0.62)" opacity="0">{rosa}</g>',
+        f'<g id="xd-jefe" transform="translate(275,985) scale(0.80)">{jefe}</g>',
+        f'<g id="xd-cm" transform="translate(805,985) scale(0.80)">{cm}</g>',
+        # Mesa festiva + mantel navideño
+        '<g id="xd-table"><rect x="-460" y="1150" width="2000" height="900" fill="#7c2d12" stroke="#131313" stroke-width="9"/>'
+        '<rect x="-460" y="1150" width="2000" height="44" fill="#dc2626" stroke="#131313" stroke-width="8"/>'
+        '<rect x="-460" y="1186" width="2000" height="14" fill="#facc15" stroke="#131313" stroke-width="4"/>'
+        f'<g id="xd-feast" opacity="0">{paneton}</g></g>',
+        _lc_bubble("xd-b1"), _lc_bubble("xd-b2"),
+        '</g>',
+    ])
+
+
 def render_prefab(name, stage, main_opts, main_x, has_advisor):
     if name == "counter":
         return render_counter(stage, main_opts, main_x, has_advisor)
@@ -1509,5 +1562,7 @@ def render_prefab(name, stage, main_opts, main_x, has_advisor):
         return render_supplier_bidding(stage, main_opts)
     if name == "ledger_chase":
         return render_ledger_chase(stage, main_opts)
+    if name == "xmas_dinner":
+        return render_xmas_dinner(stage, main_opts)
     return ""
 
