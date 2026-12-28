@@ -738,16 +738,18 @@ function updatePrefabState(pf, T, t) {
     const q = t - T.t0;
     const isHit = mode === 'meta_hit';
     const isFeast = mode === 'dinner_party';
+    const isPanic = mode === 'jefe_panic';
     const isTalk = mode === 'boss_ask' || mode === 'plot_twist';
     if ($('xd-jefe')) {
       $('xd-jefe').setAttribute('opacity', isHit ? '0' : '1');
-      $('xd-jefe').setAttribute('transform', isFeast ? 'translate(740,985) scale(0.60)' : 'translate(275,985) scale(0.80)');
+      $('xd-jefe').setAttribute('transform', isPanic ? 'translate(540,985) scale(1.16)' : (isFeast ? 'translate(740,985) scale(0.60)' : 'translate(275,985) scale(0.80)'));
     }
     if ($('xd-cm')) {
+      $('xd-cm').setAttribute('opacity', isPanic ? '0' : '1');
       $('xd-cm').setAttribute('transform', isFeast ? 'translate(540,975) scale(0.72)' : (isHit ? 'translate(540,965) scale(0.95)' : 'translate(805,985) scale(0.80)'));
     }
     ['xd-carlos', 'xd-pepe', 'xd-rosa', 'xd-feast'].forEach(id => { if ($(id)) $(id).setAttribute('opacity', isFeast ? '1' : '0'); });
-    if ($('xd-tree')) $('xd-tree').setAttribute('opacity', isFeast ? '0.25' : '0.85');
+    if ($('xd-tree')) $('xd-tree').setAttribute('opacity', isFeast ? '0.25' : (isPanic ? '0.35' : '0.85'));
     if ($('xd-like-badge')) {
       const s = 1 + 0.06 * Math.sin(t * 8);
       $('xd-like-badge').setAttribute('opacity', isHit ? '1' : '0');
@@ -761,9 +763,9 @@ function updatePrefabState(pf, T, t) {
       e.setAttribute('transform', `translate(${cx},${top + Math.sin(t * 5 + cx) * 4})`);
       fit($(id + '-t'), txt, 26, 300);
     };
-    bub('xd-b1', 275, isTalk ? (dn.b1 || (mode === 'plot_twist' ? '¡HAZ VIDEO AGRADECIENDO!' : 'HEY, ¿LLEGASTE A TU META?')) : '', 640);
-    bub('xd-b2', isHit ? 540 : (isFeast ? 540 : 805), dn.b2 || (isHit ? '¡SÍÍÍ! ¡A DESCANSAR! ' : (isFeast ? '¡GRACIAS GENTITA! ' : (mode === 'plot_twist' ? '¡CALAJO! ' : 'EHMM… CREO QUE…'))), isHit ? 720 : 640);
-    setFaceFor('xdj', isFeast ? 'happy' : 'happy');
+    bub('xd-b1', isPanic ? 540 : 275, (isTalk || isPanic) ? (dn.b1 || (isPanic ? '¡¿GRATIS PARA SIEMPRE?!' : (mode === 'plot_twist' ? '¡QUÉ HICISTE?!' : 'HEY, ¿LLEGASTE A TU META?'))) : '', isPanic ? 650 : 640);
+    bub('xd-b2', isHit ? 540 : (isFeast ? 540 : 805), isPanic ? '' : (dn.b2 || (isHit ? '¡SÍÍÍ! ¡A DESCANSAR!' : (isFeast ? '¡GRACIAS GENTITA!' : (mode === 'plot_twist' ? '¡CALAJO!' : 'EHMM… CREO QUE…')))), isHit ? 720 : 640);
+    setFaceFor('xdj', isPanic ? (dn.jf || 'stress') : 'happy');
     setFaceFor('xdc', 'happy'); setFaceFor('xdp', 'happy'); setFaceFor('xdr', 'happy');
   } else if (pf === 'supplier_bidding') {
     const bd = pd.bid || {};
@@ -876,7 +878,7 @@ window.renderFrame = function (f, opts) {
       const dm = dnd.mode || 'boss_ask';
       const dq = Math.max(0, t - T.t0);
       animateMainRig('xdm', anim, face, t, isTalking, false);
-      animateMainRig('xdj', { name: dm === 'dinner_party' ? 'present_open' : 'point_up', q: dq }, 'happy', t + 0.5, false, false);
+      animateMainRig('xdj', { name: dm === 'jefe_panic' ? 'head_hold' : (dm === 'dinner_party' ? 'present_open' : 'point_up'), q: dq }, dm === 'jefe_panic' ? (dnd.jf || 'stress') : 'happy', t + 0.5, false, false);
       animateMainRig('xdc', { name: 'dance_wave', q: dq }, 'happy', t + 0.2, false, false);
       animateMainRig('xdp', { name: 'present_open', q: dq }, 'happy', t + 0.8, false, false);
       animateMainRig('xdr', { name: 'point_up', q: dq }, 'happy', t + 1.1, false, false);

@@ -43,13 +43,23 @@
       "sfx": [{ "at": 0.1, "type": "thud" }]
     },
     {
-      "at_sentence": 1, "prefab": "xmas_dinner", "shot": "medium", "cam_move": "whip_pan",
+      "at_sentence": 1, "prefab": "xmas_dinner", "shot": "closeup_main", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "!", "lbl": "PARO", "tone": "bad" },
+      "dinner": { "mode": "jefe_panic", "jf": "shock", "b1": "¡¿GRATIS PARA SIEMPRE?!" },
+      "cards": [
+        { "text": "! CASI LE DA UN PARO AL JEFE", "style": "red_solid", "delay": 0.1 }
+      ],
+      "sfx": [{ "at": 0.05, "type": "thud" }]
+    },
+    {
+      "match_phrase": "Feliz Día", "prefab": "xmas_dinner", "shot": "medium", "cam_move": "whip_pan",
       "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
       "anim": "shock_jump",
       "badge": { "ico": "28", "lbl": "BROMA", "tone": "ok" },
       "dinner": { "mode": "meta_hit", "b2": "¡FELIZ DÍA DE LOS INOCENTES!" },
       "cards": [
-        { "text": "¡FELIZ DÍA DE LOS INOCENTES!", "style": "green_neon", "delay": 0.15 },
+        { "text": "¡FELIZ DÍA DE LOS INOCENTES!", "style": "green_neon", "delay": 0.1 },
         { "text": "JAJAJA ERA BROMA", "style": "dark_gold", "at_word": "inocentes" }
       ],
       "sfx": [{ "at_word": "inocentes", "type": "chime_up", "step": 1 }]
