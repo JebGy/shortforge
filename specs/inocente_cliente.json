@@ -1,0 +1,108 @@
+{
+  "out_dir": "BalanceInocenteCliente",
+  "filename": "balance-inocente-cliente-engine.mp4",
+  "whisper_model": "small",
+  "duration": 22.0,
+  "stage": {
+    "prefab": "ledger_chase",
+    "header": "28 DIC · CAJA",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 1 }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Hoy es veintiocho y te quieren agarrar de inocente.",
+    "Don Pepe dice ya te Yapeé y sales corriendo sin anotar.",
+    "Al cierre mezclas efectivo con Yape y te faltan ciento cincuenta soles.",
+    "En Apex Balance separas efectivo, Yape y Plin por canal y cuadras contra tu celular.",
+    "Comenta CAJA y te regalo una videollamada gratuita para implementarlo hoy."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "ledger_chase", "shot": "wide", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "28", "lbl": "INOCENTE", "tone": "bad" },
+      "ledger": { "mode": "fight", "b1": "¡YA TE YAPEÉ, CONFÍA!", "b3": "¿SEGURO QUE LLEGÓ?", "book": "28 DIC" },
+      "cards": [
+        { "text": "! QUE NO TE AGARREN DE INOCENTE", "style": "red_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.2, "type": "error_buzz" }]
+    },
+    {
+      "match_phrase": "de inocente", "prefab": "chaos_desk", "shot": "closeup_main", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "!", "lbl": "MEZCLA", "tone": "bad" },
+      "chaos": { "t1": "EFECTIVO + YAPE", "t2": "TODO MEZCLADO ✗" },
+      "sfx": [{ "at": 0.1, "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "cash_audit", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "!", "lbl": "SIN NOTA", "tone": "warn" },
+      "audit": { "mode": "stealth_leak", "drawer": "SIN SEPARAR YAPE ✗" },
+      "cards": [
+        { "text": "SIN ANOTAR EN EL MOSTRADOR", "style": "amber_dark", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "anotar", "type": "phone_buzz" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "two_stores", "shot": "wide", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "!", "lbl": "-S/ 150", "tone": "bad" },
+      "stores": {
+        "mode": "store_a_chaos",
+        "a1": "EFECTIVO MEZCLADO ✗",
+        "a2": "YAPE SIN CUADRAR ✗",
+        "a3": "FALTAN S/ 150 ✗"
+      },
+      "cards": [
+        { "text": "FALTAN S/ 150 AL CIERRE ✗", "style": "red_dark", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "cincuenta", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✓", "lbl": "CANALES", "tone": "ok" },
+      "ui": {
+        "badge": "CAJA POR CANAL ✓",
+        "mods": "EFECTIVO ✓  YAPE ✓  PLIN ✓",
+        "total": "CUADRADO ✓",
+        "pay": "CADA CANAL SEPARADO ✓",
+        "btn": "COMPARAR CON CELULAR ✓",
+        "msg": "✓ EFECTIVO, YAPE Y PLIN SEPARADOS",
+        "sub": "CIERRE EXACTO EN DOS MINUTOS"
+      },
+      "switches": [
+        { "label": "YAPE APARTE ✓", "on_at": 0.2 },
+        { "label": "PLIN APARTE ✓", "on_at": 1.2 }
+      ],
+      "cards": [
+        { "text": "✓ SEPARA EFECTIVO, YAPE Y PLIN", "style": "neon_solid", "delay": 0.15 },
+        { "text": "CUADRAS CONTRA TU CELULAR", "style": "green_neon", "at_word": "celular" }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "celular", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 4, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "point_up", "advisor_in": true, "advisor_tab": "REGALO 30 MIN ✓",
+      "badge": { "ico": "OK", "lbl": "CAJA", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "para",
+    "keyword": "CAJA",
+    "pill": "REGALO · VIDEOLLAMADA 30 MIN",
+    "subtitle": "Efectivo, Yape y Plin separados · Cierre en 2 min",
+    "button": "Videollamada Gratis 30 min →"
+  }
+}

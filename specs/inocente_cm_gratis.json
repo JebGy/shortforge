@@ -1,0 +1,108 @@
+{
+  "out_dir": "BalanceInocenteCM",
+  "filename": "balance-inocente-cm-engine.mp4",
+  "whisper_model": "small",
+  "duration": 21.0,
+  "stage": {
+    "prefab": "xmas_dinner",
+    "header": "28 DIC · CM IA",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 1 }
+  },
+  "characters": {
+    "main": { "preset": "cm_ia" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "¡Jefe! Publiqué que nuestro sistema es gratis para siempre.",
+    "Casi le da un paro hasta que grité: ¡Feliz Día de los Inocentes!",
+    "Lo que sí es gratis hoy es implementarlo contigo en vivo.",
+    "En treinta minutos dejamos caja, stock y cobros funcionando juntos.",
+    "Comenta BROMA y te regalo tu videollamada gratuita antes de enero."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "xmas_dinner", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "anim": "typing_panic",
+      "badge": { "ico": "!", "lbl": "GRATIS?", "tone": "bad" },
+      "dinner": { "mode": "plot_twist", "b1": "¡QUÉ HICISTE?!", "b2": "¡ES GRATIS PARA SIEMPRE!" },
+      "cards": [
+        { "text": "! PUBLIQUÉ QUE ES GRATIS", "style": "red_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.2, "type": "error_buzz" }]
+    },
+    {
+      "match_phrase": "para siempre", "prefab": "studio", "shot": "closeup_main", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "!", "lbl": "JEFE", "tone": "bad" },
+      "sfx": [{ "at": 0.1, "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "xmas_dinner", "shot": "medium", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "shock_jump",
+      "badge": { "ico": "28", "lbl": "BROMA", "tone": "ok" },
+      "dinner": { "mode": "meta_hit", "b2": "¡FELIZ DÍA DE LOS INOCENTES!" },
+      "cards": [
+        { "text": "¡FELIZ DÍA DE LOS INOCENTES!", "style": "green_neon", "delay": 0.15 },
+        { "text": "JAJAJA ERA BROMA", "style": "dark_gold", "at_word": "inocentes" }
+      ],
+      "sfx": [{ "at_word": "inocentes", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 2, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✓", "lbl": "EN VIVO", "tone": "ok" },
+      "ui": {
+        "badge": "EN VIVO GRATIS ✓",
+        "mods": "CAJA ✓  STOCK ✓  COBROS ✓",
+        "total": "30 MIN ✓",
+        "pay": "IMPLEMENTACIÓN EN VIVO ✓",
+        "btn": "SALIR OPERANDO HOY ✓",
+        "msg": "✓ LO QUE SÍ ES GRATIS: IMPLEMENTARLO",
+        "sub": "TE ACOMPAÑAMOS EN VIVO EN 30 MIN"
+      },
+      "switches": [
+        { "label": "EN VIVO ✓", "on_at": 0.2 },
+        { "label": "SIN COSTO ✓", "on_at": 1.1 }
+      ],
+      "cards": [
+        { "text": "✓ IMPLEMENTACIÓN EN VIVO GRATIS", "style": "neon_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }]
+    },
+    {
+      "at_sentence": 3, "intent": "call", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "30", "lbl": "30 MIN", "tone": "ok" },
+      "call": {
+        "live": "EN VIVO 30:00",
+        "adv_tab": "LISTO HOY ✓",
+        "status": "1. CAJA ✓  2. STOCK ✓  3. COBROS ✓"
+      },
+      "cards": [
+        { "text": "30 MIN: TODO FUNCIONANDO JUNTOS", "style": "green_neon", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "point_up", "advisor_in": true, "advisor_tab": "REGALO 30 MIN ✓",
+      "badge": { "ico": "OK", "lbl": "BROMA", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "antes",
+    "keyword": "BROMA",
+    "pill": "REGALO · VIDEOLLAMADA 30 MIN",
+    "subtitle": "Implementación en vivo gratis · Listo antes de enero",
+    "button": "Videollamada Gratis 30 min →"
+  }
+}
