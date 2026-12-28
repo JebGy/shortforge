@@ -1,0 +1,116 @@
+{
+  "out_dir": "BalanceSketchCMEnero",
+  "filename": "balance-sketch-cm-enero-engine.mp4",
+  "whisper_model": "small",
+  "duration": 21.0,
+  "stage": {
+    "prefab": "xmas_dinner",
+    "header": "🤖 JEFE VS CM IA",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 1 }
+  },
+  "characters": {
+    "main": { "preset": "cm_ia" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Oye IA, ¿por qué todos prometen ordenarse recién en enero?",
+    "Porque en diciembre venden con cuaderno y en enero lloran con las cuentas.",
+    "Mientras unos siguen sumando servilletas, otros ya arrancan el año con todo cuadrado.",
+    "Con Apex Balance ordenas caja, stock y cobros en treinta minutos con nosotros.",
+    "Comenta ENERO y te regalo una videollamada gratuita antes que empiece el mes."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "xmas_dinner", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "warm", "red_pulse": false, "main_face": "shock",
+      "anim": "check_phone",
+      "badge": { "ico": "👀", "lbl": "JEFE", "tone": "warn" },
+      "dinner": { "mode": "boss_ask", "b1": "¿POR QUÉ ESPERAN A ENERO?", "b2": "HMM… MIRA ESTO" },
+      "cards": [
+        { "text": "👀 «¿POR QUÉ TODOS ESPERAN A ENERO?»", "style": "dark_gold", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.2, "type": "phone_buzz" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "studio", "shot": "closeup_main", "cam_move": "whip_pan",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": "shrug",
+      "badge": { "ico": "😭", "lbl": "ENERO", "tone": "bad" },
+      "cards": [
+        { "text": "📓 DICIEMBRE: CUADERNO", "style": "amber_dark", "delay": 0.1 }
+      ],
+      "sfx": [{ "at_word": "cuaderno", "type": "error_buzz" }]
+    },
+    {
+      "match_phrase": "y en enero", "prefab": "chaos_desk", "shot": "dutch_tense", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": "head_hold",
+      "badge": { "ico": "💸", "lbl": "LLORAN", "tone": "bad" },
+      "chaos": { "t1": "ENERO: SIN PLATA ❌", "t2": "CUENTAS ROTAS" },
+      "cards": [
+        { "text": "😭 ENERO: LLORAN CON LAS CUENTAS", "style": "red_solid", "delay": 0.1 }
+      ],
+      "sfx": [{ "at": 0.1, "type": "thud" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "two_stores", "shot": "wide", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": false, "main_face": "shock",
+      "badge": { "ico": "⚡", "lbl": "CONTRASTE", "tone": "warn" },
+      "stores": {
+        "mode": "duel_hook",
+        "a1": "SUMANDO SERVILLETAS ❌",
+        "a2": "NO SABE QUIÉN DEBE ❌",
+        "a3": "MISMO CAOS ENERO ❌",
+        "b1": "CAJA POR CANAL ✓",
+        "b2": "STOCK AL DÍA ✓",
+        "b3": "ARRANCA GANANDO ✓"
+      },
+      "cards": [
+        { "text": "🆚 SERVILLETAS VS. TODO CUADRADO", "style": "amber_dark", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "cuadrado", "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✅", "lbl": "30 MIN ✓", "tone": "ok" },
+      "ui": {
+        "badge": "ARRANCA ENERO OK ✓",
+        "mods": "CAJA ✓  STOCK ✓  COBROS ✓",
+        "total": "LISTO HOY ✓",
+        "pay": "EN VIVO EN 30 MIN ✓",
+        "btn": "EMPEZAR ORDENADO ✓",
+        "msg": "✓ CONFIGURADO CONTIGO EN VIVO",
+        "sub": "CAJA · KARDEX · CUENTAS POR COBRAR"
+      },
+      "switches": [
+        { "label": "CAJA + STOCK ✓", "on_at": 0.2 },
+        { "label": "COBROS OK ✓", "on_at": 1.2 }
+      ],
+      "cards": [
+        { "text": "⚡ CAJA, STOCK Y COBROS EN 30 MIN", "style": "neon_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "minutos", "type": "chime_up", "step": 1 }]
+    },
+    {
+      "at_sentence": 4, "prefab": "xmas_dinner", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "dance_wave",
+      "badge": { "ico": "🚀", "lbl": "ENERO", "tone": "ok" },
+      "dinner": { "mode": "dinner_party", "b2": "¡ARRANCA ENERO AL DÍA! 🚀" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "antes",
+    "keyword": "ENERO",
+    "pill": "REGALO · VIDEOLLAMADA 30 MIN",
+    "subtitle": "Arranca enero con caja, stock y cobros en orden",
+    "button": "Videollamada Gratis 30 min →"
+  }
+}
