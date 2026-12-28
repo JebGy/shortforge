@@ -122,9 +122,9 @@ const LC = {
   queue:    { c: [190, 1000, 0.66, 1], p: [540, 1000, 0.62, 1], r: [880, 1000, 0.62, 1], pf: 'shock', rf: 'stress', pa: 'shrug', ra: 'head_hold',
               b1: '¿CUÁNTO DEBO?', b2: '¡YO YA ABONÉ!', b3: '¿A QUIÉN LE FIÉ?', bk: 'DEBEN: ???' },
   torn:     { c: [215, 985, 0.72, 1], p: [830, 985, 0.72, 0], r: [865, 985, 0.74, 1], pf: 'shock', rf: 'shock', pa: 'idle', ra: 'check_phone',
-              b2: '¡ABONÉ POR PLIN! 📱', b3: '¡LA HOJA ESTÁ ROTA!', bk: 'HOJA ROTA' },
+              b2: '¡ABONÉ POR PLIN! ', b3: '¡LA HOJA ESTÁ ROTA!', bk: 'HOJA ROTA' },
   supplier: { c: [250, 985, 0.80, 1], p: [830, 985, 0.80, 0], r: [880, 1000, 0.62, 0], pf: 'shock', rf: 'shock', pa: 'idle', ra: 'idle',
-              b3: '😰 NO ME ALCANZA', bk: 'FALTA S/ 2,500' },
+              b3: ' NO ME ALCANZA', bk: 'FALTA S/ 2,500' },
   sum:      { c: [540, 960, 0.95, 1], p: [830, 985, 0.80, 0], r: [880, 1000, 0.62, 0], pf: 'shock', rf: 'shock', pa: 'idle', ra: 'idle',
               b3: '¿OTRA VEZ NO SALE?', bk: 'SUMA 2 VECES' },
   paid:     { c: [190, 1000, 0.66, 1], p: [540, 1000, 0.62, 1], r: [880, 1000, 0.62, 1], pf: 'happy', rf: 'happy', pa: 'present_open', ra: 'idle',
@@ -331,7 +331,7 @@ function updatePrefabState(pf, T, t) {
   });
   const pd = T.prefab_data || {};
   if (pf === 'chaos_desk' && pd.chaos) {
-    fit($('cd-t1'), pd.chaos.t1 || '#VALUE! ❌', 30, 260);
+    fit($('cd-t1'), pd.chaos.t1 || '#VALUE! ', 30, 260);
     fit($('cd-t2'), pd.chaos.t2 || 'TABLAS ROTAS', 21, 260);
   } else if (pf === 'call_live' && pd.call) {
     if (pd.call.live && $('cl-live-txt')) $('cl-live-txt').textContent = pd.call.live;
@@ -393,7 +393,7 @@ function updatePrefabState(pf, T, t) {
           $('rs-bub-bg').setAttribute('fill', isPass ? '#0a2e0e' : '#450a0a');
           $('rs-bub-bg').setAttribute('stroke', isPass ? '#cdff2a' : '#ef4444');
         }
-        if ($('rs-cop-txt')) $('rs-cop-txt').textContent = rd.cop_msg || (isPass ? '✅ GUÍA OK · PASE' : '🚨 ¿SU GUÍA?');
+        if ($('rs-cop-txt')) $('rs-cop-txt').textContent = rd.cop_msg || (isPass ? '✅ GUÍA OK · PASE' : '! ¿SU GUÍA?');
       }
     }
   } else if (pf === 'workshop_crane') {
@@ -417,7 +417,7 @@ function updatePrefabState(pf, T, t) {
       $('wc-pill-bg').setAttribute('fill', fixed ? '#0a2e0e' : '#450a0a');
       $('wc-pill-bg').setAttribute('stroke', fixed ? '#cdff2a' : '#ef4444');
     }
-    if ($('wc-pill-txt')) $('wc-pill-txt').textContent = ws.pill || (fixed ? '✅ GRÚA OPERATIVA' : '🚨 GRÚA VARADA');
+    if ($('wc-pill-txt')) $('wc-pill-txt').textContent = ws.pill || (fixed ? '✅ GRÚA OPERATIVA' : '! GRÚA VARADA');
   } else if (pf === 'xmas_story') {
     const xm = pd.xmas || {};
     const mode = xm.mode || 'sleigh';
@@ -433,14 +433,14 @@ function updatePrefabState(pf, T, t) {
         const rot = mode === 'takeoff' ? -9 : Math.sin(t * 3) * 2;
         $('xs-rig').setAttribute('transform', `translate(${flyX.toFixed(1)},${flyY.toFixed(1)}) rotate(${rot.toFixed(2)} 340 840)`);
       }
-      if ($('xs-ban-txt')) $('xs-ban-txt').textContent = xm.ban || (mode === 'takeoff' ? '✅ FACTURA SUNAT OK · ¡FELIZ NAVIDAD!' : '🎅 PAPÁ NOEL VA DE COMPRAS');
+      if ($('xs-ban-txt')) $('xs-ban-txt').textContent = xm.ban || (mode === 'takeoff' ? '✅ FACTURA SUNAT OK · ¡FELIZ NAVIDAD!' : ' PAPÁ NOEL VA DE COMPRAS');
     } else {
       const ok = mode === 'solved';
       if ($('xs-doc-bg')) {
         $('xs-doc-bg').setAttribute('fill', ok ? '#0a2e0e' : '#450a0a');
         $('xs-doc-bg').setAttribute('stroke', ok ? '#cdff2a' : '#ef4444');
       }
-      if ($('xs-doc-t1')) $('xs-doc-t1').textContent = xm.d1 || (ok ? 'FACTURA ✓' : 'PAPEL ❌');
+      if ($('xs-doc-t1')) $('xs-doc-t1').textContent = xm.d1 || (ok ? 'FACTURA ✓' : 'PAPEL ');
       if ($('xs-doc-t2')) $('xs-doc-t2').textContent = xm.d2 || (ok ? 'SUNAT OK' : 'A FIN DE MES');
       if ($('xs-elf')) {
         const showElf = mode === 'elf' || mode === 'solved';
@@ -454,7 +454,7 @@ function updatePrefabState(pf, T, t) {
         $('xs-eb-bg').setAttribute('fill', ok ? '#0a2e0e' : '#450a0a');
         $('xs-eb-bg').setAttribute('stroke', ok ? '#cdff2a' : '#ef4444');
       }
-      if ($('xs-eb-txt')) $('xs-eb-txt').textContent = xm.elf_msg || (ok ? '✅ ¡EN EL SIRE AL TOQUE!' : '📱 ¡NO FIGURA EN EL SIRE!');
+      if ($('xs-eb-txt')) $('xs-eb-txt').textContent = xm.elf_msg || (ok ? '✅ ¡EN EL SIRE AL TOQUE!' : ' ¡NO FIGURA EN EL SIRE!');
     }
   } else if (pf === 'gift_exchange') {
     const gf = pd.gift || {};
@@ -480,7 +480,7 @@ function updatePrefabState(pf, T, t) {
       if ($('ge-cal-top')) $('ge-cal-top').textContent = gf.cal_top || 'DICIEMBRE';
       if ($('ge-cal-big')) $('ge-cal-big').textContent = gf.cal_big || '25 - 26';
       if ($('ge-cal-sub')) $('ge-cal-sub').textContent = gf.cal_sub || 'POST-NAVIDAD';
-      if ($('ge-box-lbl')) $('ge-box-lbl').textContent = gf.box || '🎁 TALLA M';
+      if ($('ge-box-lbl')) $('ge-box-lbl').textContent = gf.box || ' TALLA M';
       if ($('ge-tag-top')) $('ge-tag-top').textContent = gf.tag_top || 'BOLETA OK';
       if ($('ge-tag-bot')) $('ge-tag-bot').textContent = gf.tag_bot || 'B001-0412';
     }
@@ -495,7 +495,7 @@ function updatePrefabState(pf, T, t) {
       if ($('ge-open-box')) $('ge-open-box').setAttribute('opacity', happy ? '0' : '1');
       if ($('ge-door-bell')) $('ge-door-bell').setAttribute('transform', `rotate(${(Math.sin(t * 16) * 14).toFixed(1)} 122 -10)`);
       if ($('ge-cb-bg')) $('ge-cb-bg').setAttribute('stroke', happy ? '#cdff2a' : '#facc15');
-      if ($('ge-cb-txt')) $('ge-cb-txt').textContent = gf.bub || (happy ? '🎉 ¡CAMBIO PERFECTO, GRACIAS!' : '😅 ¡MI SOBRINO YA CRECIÓ!');
+      if ($('ge-cb-txt')) $('ge-cb-txt').textContent = gf.bub || (happy ? ' ¡CAMBIO PERFECTO, GRACIAS!' : ' ¡MI SOBRINO YA CRECIÓ!');
       if ($('ge-newbox-txt')) $('ge-newbox-txt').textContent = gf.newbox || 'XL · OK ✓';
     }
     if (isSync) {
@@ -523,10 +523,10 @@ function updatePrefabState(pf, T, t) {
     ['ts-duel-b', 'ts-owner-b', 'ts-b-foot'].forEach(id => { if ($(id)) $(id).setAttribute('opacity', opB); });
     if ($('ts-a-card')) $('ts-a-card').setAttribute('stroke', focusA ? '#ef4444' : '#131313');
     if ($('ts-b-card')) $('ts-b-card').setAttribute('stroke', focusB ? '#cdff2a' : '#131313');
-    if ($('ts-a-t1')) $('ts-a-t1').textContent = st.a1 || (focusA ? 'YAPE+EFECTIVO ❌' : (focusB ? 'ENERO: SIN PLATA ❌' : 'COLA LLENA 🎄'));
-    if ($('ts-a-t2')) $('ts-a-t2').textContent = st.a2 || (focusA ? 'FIÓ SIN COBRAR ❌' : (focusB ? 'DEBE AL PROVEEDOR' : '¿CUÁNTO QUEDÓ? ❓'));
-    if ($('ts-a-t3')) $('ts-a-t3').textContent = st.a3 || (focusA ? 'PRECIO VIEJO ❌' : (focusB ? 'CUENTAS ROTAS ❌' : 'CUADERNO ❌'));
-    if ($('ts-b-t1')) $('ts-b-t1').textContent = st.b1 || (focusB ? 'CAJA POR CANAL ✓' : 'COLA LLENA 🎄');
+    if ($('ts-a-t1')) $('ts-a-t1').textContent = st.a1 || (focusA ? 'YAPE+EFECTIVO ' : (focusB ? 'ENERO: SIN PLATA ' : 'COLA LLENA '));
+    if ($('ts-a-t2')) $('ts-a-t2').textContent = st.a2 || (focusA ? 'FIÓ SIN COBRAR ' : (focusB ? 'DEBE AL PROVEEDOR' : '¿CUÁNTO QUEDÓ? ?'));
+    if ($('ts-a-t3')) $('ts-a-t3').textContent = st.a3 || (focusA ? 'PRECIO VIEJO ' : (focusB ? 'CUENTAS ROTAS ' : 'CUADERNO '));
+    if ($('ts-b-t1')) $('ts-b-t1').textContent = st.b1 || (focusB ? 'CAJA POR CANAL ✓' : 'COLA LLENA ');
     if ($('ts-b-t2')) $('ts-b-t2').textContent = st.b2 || (focusB ? 'COBRANZAS AL DÍA ✓' : 'APEX BALANCE ✓');
     if ($('ts-b-t3')) $('ts-b-t3').textContent = st.b3 || (focusB ? 'GANANCIA +S/ 6,400 ✓' : 'ORDEN TOTAL ✓');
     if ($('ts-vs')) {
@@ -557,7 +557,7 @@ function updatePrefabState(pf, T, t) {
       else if (isGhost) $('ca-main-wrap').setAttribute('transform', 'translate(515,845) scale(0.84)');
     }
     if ($('ca-pos-ignored')) $('ca-pos-ignored').setAttribute('opacity', isLeak ? '1' : '0');
-    if ($('ca-drawer-txt')) $('ca-drawer-txt').textContent = au.drawer || (isGhost ? '⚠️ +S/ 50 ENGAÑOSO' : '💵 +S/ 50 SOBRA');
+    if ($('ca-drawer-txt')) $('ca-drawer-txt').textContent = au.drawer || (isGhost ? '! +S/ 50 ENGAÑOSO' : 'S/ +S/ 50 SOBRA');
     if (isParty) {
       if ($('ca-rain')) $('ca-rain').setAttribute('transform', `translate(0,${((t * 135) % 210).toFixed(1)})`);
       if ($('ca-p-helper')) $('ca-p-helper').setAttribute('transform', `translate(205,${(895 - Math.abs(Math.sin(t * 7.2)) * 22).toFixed(1)}) scale(0.70) rotate(${(Math.sin(t * 4) * 4).toFixed(1)})`);
@@ -694,7 +694,7 @@ function updatePrefabState(pf, T, t) {
     bub('lc-b2', cfg.r[0], cfg.r[3] ? (lg.b2 || cfg.b2) : '', 640);
     bub('lc-b3', cfg.c[0], cfg.c[3] ? (lg.b3 || cfg.b3) : '', 640);
     fit($('lc-bk-t'), lg.book || cfg.bk || 'DEBEN: ???', 24, 160);
-    if (mode === 'queue' && $('lc-q-txt')) $('lc-q-txt').textContent = lg.tag || '12 CLIENTES DEBEN ❌';
+    if (mode === 'queue' && $('lc-q-txt')) $('lc-q-txt').textContent = lg.tag || '12 CLIENTES DEBEN ';
     if (mode === 'fight' && $('lc-anger')) $('lc-anger').setAttribute('transform', `rotate(${(Math.sin(t * 16) * 10).toFixed(1)} 905 820) scale(${(1 + 0.1 * Math.sin(t * 12)).toFixed(3)})`);
     if (mode === 'torn' && $('lc-page')) $('lc-page').setAttribute('transform', `translate(540,${(930 + Math.sin(t * 3) * 8).toFixed(1)}) rotate(${(-4 + Math.sin(t * 2.2) * 2).toFixed(2)})`);
     if (mode === 'supplier') {
@@ -762,7 +762,7 @@ function updatePrefabState(pf, T, t) {
       fit($(id + '-t'), txt, 26, 300);
     };
     bub('xd-b1', 275, isTalk ? (dn.b1 || (mode === 'plot_twist' ? '¡HAZ VIDEO AGRADECIENDO!' : 'HEY, ¿LLEGASTE A TU META?')) : '', 640);
-    bub('xd-b2', isHit ? 540 : (isFeast ? 540 : 805), dn.b2 || (isHit ? '¡SÍÍÍ! ¡A DESCANSAR! 🎉' : (isFeast ? '¡GRACIAS GENTITA! 🍞🎄' : (mode === 'plot_twist' ? '¡CALAJO! 😭' : 'EHMM… CREO QUE…'))), isHit ? 720 : 640);
+    bub('xd-b2', isHit ? 540 : (isFeast ? 540 : 805), dn.b2 || (isHit ? '¡SÍÍÍ! ¡A DESCANSAR! ' : (isFeast ? '¡GRACIAS GENTITA! ' : (mode === 'plot_twist' ? '¡CALAJO! ' : 'EHMM… CREO QUE…'))), isHit ? 720 : 640);
     setFaceFor('xdj', isFeast ? 'happy' : 'happy');
     setFaceFor('xdc', 'happy'); setFaceFor('xdp', 'happy'); setFaceFor('xdr', 'happy');
   } else if (pf === 'supplier_bidding') {

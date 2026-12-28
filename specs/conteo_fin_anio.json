@@ -1,124 +1,124 @@
 {
-  "out_dir": "BalanceConteoFinAnio",
-  "filename": "balance-conteo-fin-anio-engine.mp4",
-  "whisper_model": "small",
-  "duration": 24.0,
-  "stage": {
-    "prefab": "cash_audit",
-    "header": "📦 CIERRE DE AÑO",
-    "header_bg": "#991b1b",
-    "header_fg": "#fef08a",
-    "right_widget": "badge",
-    "left_wall": { "type": "shelf" },
-    "desk_left": { "type": "pos" },
-    "desk_right": { "type": "boxes", "initial": 2 }
-  },
-  "characters": {
-    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
-    "advisor": { "preset": "asesor_apexcorp" }
-  },
-  "canonical_script": [
-    "Si cierras el año sin contar esto, pierdes plata.",
-    "En papel dice diez cajas, pero en tu estante hay cuatro.",
-    "Y lo peor: nadie sabe si se vendió sin apuntar o si alguien se lo llevó.",
-    "Con Apex Balance cada venta descuenta tu Kardex solo y ves qué falta en rojo.",
-    "En treinta minutos lo dejamos listo contigo en vivo antes de enero.",
-    "Comenta CONTEO y te regalo una videollamada gratuita para ordenarlo hoy."
-  ],
-  "tomas": [
-    {
-      "at_sentence": 0, "prefab": "cash_audit", "shot": "dutch_tense", "cam_move": "shake",
-      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
-      "badge": { "ico": "🚨", "lbl": "NO CIERRES", "tone": "bad" },
-      "audit": { "mode": "ghost_stock", "drawer": "⚠️ REVISA ANTES DEL 31" },
-      "cards": [
-        { "text": "🚨 NO CIERRES EL AÑO SIN VER ESTO", "style": "red_solid", "delay": 0.15 }
-      ],
-      "sfx": [{ "at": 0.2, "type": "thud" }]
-    },
-    {
-      "at_sentence": 1, "prefab": "chaos_desk", "shot": "closeup_main", "cam_move": "whip_pan",
-      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
-      "anim": "typing_panic",
-      "badge": { "ico": "📦", "lbl": "10 VS 4", "tone": "bad" },
-      "chaos": { "t1": "PAPEL: 10 CAJAS", "t2": "ESTANTE: 4 ❌" },
-      "cards": [
-        { "text": "📦 PAPEL: 10 · ESTANTE: 4 ❌", "style": "amber_dark", "delay": 0.1 }
-      ],
-      "sfx": [{ "at_word": "papel", "type": "error_buzz" }]
-    },
-    {
-      "at_sentence": 2, "prefab": "two_stores", "shot": "wide", "cam_move": "cut",
-      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
-      "badge": { "ico": "❓", "lbl": "¿DÓNDE?", "tone": "bad" },
-      "stores": {
-        "mode": "store_a_chaos",
-        "a1": "¿VENTA SIN APUNTAR? ❌",
-        "a2": "¿SE LO LLEVARON? ❌",
-        "a3": "NADIE SABE ❌"
-      },
-      "cards": [
-        { "text": "❓ ¿SIN APUNTAR O SE LO LLEVARON?", "style": "red_dark", "delay": 0.15 }
-      ],
-      "sfx": [{ "at_word": "peor", "type": "thud" }]
-    },
-    {
-      "match_phrase": "o si alguien", "prefab": "studio", "shot": "closeup_main", "cam_move": "shake",
-      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
-      "anim": "head_hold",
-      "badge": { "ico": "💸", "lbl": "-6 CAJAS", "tone": "bad" },
-      "sfx": [{ "at": 0.1, "type": "phone_buzz" }]
-    },
-    {
-      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
-      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
-      "badge": { "ico": "⚡", "lbl": "KARDEX ✓", "tone": "ok" },
-      "ui": {
-        "badge": "KARDEX EN VIVO ✓",
-        "mods": "POS ✓  KARDEX ✓  ALERTAS ✓",
-        "total": "STOCK REAL ✓",
-        "pay": "DESCUENTO AUTOMÁTICO ✓",
-        "btn": "VER FALTANTES EN ROJO ✓",
-        "msg": "✓ CADA VENTA DESCUENTA AL INSTANTE",
-        "sub": "INVENTARIO REAL · SIN SORPRESAS"
-      },
-      "switches": [
-        { "label": "KARDEX VIVO ✓", "on_at": 0.2 },
-        { "label": "ALERTA ROJA ✓", "on_at": 1.3 }
-      ],
-      "cards": [
-        { "text": "⚡ DESCUENTA TU KARDEX AL INSTANTE", "style": "neon_solid", "delay": 0.15 },
-        { "text": "🔴 VES QUÉ FALTA ANTES DE PERDER", "style": "green_neon", "at_word": "rojo" }
-      ],
-      "sfx": [{ "at": 0.0, "type": "whoosh" }, { "at_word": "rojo", "type": "chime_up", "step": 1 }]
-    },
-    {
-      "at_sentence": 4, "intent": "call", "shot": "hero_ui", "cam_move": "cut",
-      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
-      "badge": { "ico": "👋", "lbl": "30 MIN", "tone": "ok" },
-      "call": {
-        "live": "EN VIVO 30:00",
-        "adv_tab": "STOCK OK ✓",
-        "status": "1. CONTEO ✓  2. KARDEX ✓  3. CAJA ✓"
-      },
-      "cards": [
-        { "text": "👋 30 MIN: LISTO ANTES DE ENERO", "style": "green_neon", "delay": 0.15 }
-      ],
-      "sfx": [{ "at": 0.0, "type": "cash_bell" }]
-    },
-    {
-      "at_sentence": 5, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
-      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
-      "anim": "point_up", "advisor_in": true, "advisor_tab": "REGALO 30 MIN ✓",
-      "badge": { "ico": "💬", "lbl": "CONTEO", "tone": "ok" },
-      "follow_pill": true
-    }
-  ],
-  "cta": {
-    "start_word": "para",
-    "keyword": "CONTEO",
-    "pill": "REGALO · VIDEOLLAMADA 30 MIN",
-    "subtitle": "Inventario y Kardex · Listo antes de enero",
-    "button": "Videollamada Gratis 30 min →"
-  }
+"out_dir":"BalanceConteoFinAnio",
+"filename":"balance-conteo-fin-anio-engine.mp4",
+"whisper_model":"small",
+"duration": 24.0,
+"stage": {
+"prefab":"cash_audit",
+"header":"CIERRE DE AÑO",
+"header_bg":"#991b1b",
+"header_fg":"#fef08a",
+"right_widget":"badge",
+"left_wall": {"type":"shelf"},
+"desk_left": {"type":"pos"},
+"desk_right": {"type":"boxes","initial": 2 }
+ },
+"characters": {
+"main": {"preset":"dueno","shirt":"#fefefe","apron":"#0f766e"},
+"advisor": {"preset":"asesor_apexcorp"}
+ },
+"canonical_script": [
+"Si cierras el año sin contar esto, pierdes plata.",
+"En papel dice diez cajas, pero en tu estante hay cuatro.",
+"Y lo peor: nadie sabe si se vendió sin apuntar o si alguien se lo llevó.",
+"Con Apex Balance cada venta descuenta tu Kardex solo y ves qué falta en rojo.",
+"En treinta minutos lo dejamos listo contigo en vivo antes de enero.",
+"Comenta CONTEO y te regalo una videollamada gratuita para ordenarlo hoy."
+ ],
+"tomas": [
+ {
+"at_sentence": 0,"prefab":"cash_audit","shot":"dutch_tense","cam_move":"shake",
+"mood":"tense","wall":"cold","red_pulse": true,"main_face":"shock",
+"badge": {"ico":"!","lbl":"NO CIERRES","tone":"bad"},
+"audit": {"mode":"ghost_stock","drawer":"! REVISA ANTES DEL 31"},
+"cards": [
+ {"text":"! NO CIERRES EL AÑO SIN VER ESTO","style":"red_solid","delay": 0.15 }
+ ],
+"sfx": [{"at": 0.2,"type":"thud"}]
+ },
+ {
+"at_sentence": 1,"prefab":"chaos_desk","shot":"closeup_main","cam_move":"whip_pan",
+"mood":"tense","wall":"cold","red_pulse": true,"main_face":"stress",
+"anim":"typing_panic",
+"badge": {"ico":"","lbl":"10 VS 4","tone":"bad"},
+"chaos": {"t1":"PAPEL: 10 CAJAS","t2":"ESTANTE: 4"},
+"cards": [
+ {"text":"PAPEL: 10 · ESTANTE: 4","style":"amber_dark","delay": 0.1 }
+ ],
+"sfx": [{"at_word":"papel","type":"error_buzz"}]
+ },
+ {
+"at_sentence": 2,"prefab":"two_stores","shot":"wide","cam_move":"cut",
+"mood":"tense","wall":"cold","red_pulse": true,"main_face":"shock",
+"badge": {"ico":"","lbl":"¿DÓNDE?","tone":"bad"},
+"stores": {
+"mode":"store_a_chaos",
+"a1":"¿VENTA SIN APUNTAR?",
+"a2":"¿SE LO LLEVARON?",
+"a3":"NADIE SABE"
+ },
+"cards": [
+ {"text":"¿SIN APUNTAR O SE LO LLEVARON?","style":"red_dark","delay": 0.15 }
+ ],
+"sfx": [{"at_word":"peor","type":"thud"}]
+ },
+ {
+"match_phrase":"o si alguien","prefab":"studio","shot":"closeup_main","cam_move":"shake",
+"mood":"tense","wall":"cold","red_pulse": true,"main_face":"stress",
+"anim":"head_hold",
+"badge": {"ico":"","lbl":"-6 CAJAS","tone":"bad"},
+"sfx": [{"at": 0.1,"type":"phone_buzz"}]
+ },
+ {
+"at_sentence": 3,"intent":"ui","shot":"hero_ui","cam_move":"whip_pan",
+"mood":"uplift","wall":"warm","red_pulse": false,"main_face":"happy",
+"badge": {"ico":"","lbl":"KARDEX ✓","tone":"ok"},
+"ui": {
+"badge":"KARDEX EN VIVO ✓",
+"mods":"POS ✓ KARDEX ✓ ALERTAS ✓",
+"total":"STOCK REAL ✓",
+"pay":"DESCUENTO AUTOMÁTICO ✓",
+"btn":"VER FALTANTES EN ROJO ✓",
+"msg":"✓ CADA VENTA DESCUENTA AL INSTANTE",
+"sub":"INVENTARIO REAL · SIN SORPRESAS"
+ },
+"switches": [
+ {"label":"KARDEX VIVO ✓","on_at": 0.2 },
+ {"label":"ALERTA ROJA ✓","on_at": 1.3 }
+ ],
+"cards": [
+ {"text":"DESCUENTA TU KARDEX AL INSTANTE","style":"neon_solid","delay": 0.15 },
+ {"text":"VES QUÉ FALTA ANTES DE PERDER","style":"green_neon","at_word":"rojo"}
+ ],
+"sfx": [{"at": 0.0,"type":"whoosh"}, {"at_word":"rojo","type":"chime_up","step": 1 }]
+ },
+ {
+"at_sentence": 4,"intent":"call","shot":"hero_ui","cam_move":"cut",
+"mood":"uplift","wall":"warm","red_pulse": false,"main_face":"happy",
+"badge": {"ico":"","lbl":"30 MIN","tone":"ok"},
+"call": {
+"live":"EN VIVO 30:00",
+"adv_tab":"STOCK OK ✓",
+"status":"1. CONTEO ✓ 2. KARDEX ✓ 3. CAJA ✓"
+ },
+"cards": [
+ {"text":"30 MIN: LISTO ANTES DE ENERO","style":"green_neon","delay": 0.15 }
+ ],
+"sfx": [{"at": 0.0,"type":"cash_bell"}]
+ },
+ {
+"at_sentence": 5,"prefab":"studio","shot":"wide","cam_move":"push_in",
+"mood":"uplift","wall":"warm","red_pulse": false,"main_face":"happy",
+"anim":"point_up","advisor_in": true,"advisor_tab":"REGALO 30 MIN ✓",
+"badge": {"ico":"","lbl":"CONTEO","tone":"ok"},
+"follow_pill": true
+ }
+ ],
+"cta": {
+"start_word":"para",
+"keyword":"CONTEO",
+"pill":"REGALO · VIDEOLLAMADA 30 MIN",
+"subtitle":"Inventario y Kardex · Listo antes de enero",
+"button":"Videollamada Gratis 30 min →"
+ }
 }

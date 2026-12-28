@@ -70,9 +70,9 @@ def build_html(spec, data, template_path, out_html):
 <div style="width:74px; height:74px; border-radius:18px; background:#131316; border:4px solid #cdff2a; color:#cdff2a; display:flex; align-items:center; justify-content:center; font-size:44px; font-weight:800;">B</div>
 <span style="font-size:48px; font-weight:700; color:#fefefe;">Apex <span style="color:#cdff2a;">Balance</span></span></div>
 <div id="cta-input" style="margin-top:80px; width:100%; background:#fefefe; border-radius:999px; padding:22px 34px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 20px 50px rgba(0,0,0,0.45);">
-<div style="display:flex; align-items:center; gap:16px;"><span style="width:44px; height:44px; border-radius:50%; background:#0a2e0e; color:#cdff2a; display:flex; align-items:center; justify-content:center; font-size:24px;">💬</span>
+<div style="display:flex; align-items:center; gap:16px;"><span style="width:44px; height:44px; border-radius:50%; background:#0a2e0e; color:#cdff2a; display:flex; align-items:center; justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></span>
 <span id="cta-typed" style="color:#131313; font-size:40px; font-weight:800; letter-spacing:0.04em;">Comenta...</span></div>
-<span id="cta-heart" style="font-size:40px; color:#ef4444; opacity:0;">❤️</span></div>
+<span id="cta-heart" style="display:flex; align-items:center; color:#ef4444; opacity:0;"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span></div>
 <div id="cta-card" class="glass-card" style="margin-top:54px; width:100%; padding:52px 44px; border-color:#cdff2a; box-shadow:0 0 60px rgba(205,255,42,0.16);">
 <div id="cta-pill" style="display:inline-block; background:#5b2aff; color:#fefefe; padding:10px 24px; border-radius:999px; font-size:24px; font-weight:700; letter-spacing:0.05em;">{ps.esc(cta.get("pill", "REGALO · IMPLEMENTACIÓN EN VIVO"))}</div>
 <div id="cta-url" class="mono" style="color:#fefefe; font-size:46px; font-weight:800; margin-top:26px;">{ps.esc(cta.get("url", "balance.apexcorpsac.com"))}</div>
