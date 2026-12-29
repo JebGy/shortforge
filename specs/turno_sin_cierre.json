@@ -1,0 +1,121 @@
+{
+  "out_dir": "BalanceTurnoSinCierre",
+  "filename": "balance-turno-sin-cierre-engine.mp4",
+  "whisper_model": "small",
+  "duration": 21.0,
+  "stage": {
+    "prefab": "two_stores",
+    "header": "CAMBIO DE TURNO",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 1 }
+  },
+  "characters": {
+    "main": { "preset": "cajero", "shirt": "#0284c7" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Tu cajero de la mañana se fue sin entregar la caja cuadrada.",
+    "Entró el turno tarde sobre el mismo cajón y todo se mezcló.",
+    "Al cierre faltan doscientos soles y ninguno acepta la culpa.",
+    "En Apex Balance cada cajero cierra con su nombre y arqueo, listo en treinta minutos.",
+    "Comenta TURNO y te regalo una videollamada gratuita para implementarlo hoy."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "two_stores", "shot": "wide", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "!", "lbl": "SIN CIERRE", "tone": "bad" },
+      "stores": {
+        "mode": "duel_hook",
+        "a1": "TURNO MAÑANA SE FUE",
+        "a2": "NO CERRÓ CAJA ✗",
+        "a3": "SIN ARQUEO ✗",
+        "b1": "TURNO TARDE ENTRÓ",
+        "b2": "MISMO CAJÓN ✗",
+        "b3": "TODO MEZCLADO ✗"
+      },
+      "cards": [
+        { "text": "SE FUE SIN ENTREGAR LA CAJA ✗", "style": "red_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.2, "type": "error_buzz" }]
+    },
+    {
+      "match_phrase": "se fue", "prefab": "chaos_desk", "shot": "closeup_main", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "!", "lbl": "MEZCLADO", "tone": "bad" },
+      "chaos": { "t1": "MAÑANA + TARDE", "t2": "SIN CORTE DE TURNO ✗" },
+      "sfx": [{ "at": 0.1, "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "cash_audit", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "!", "lbl": "CAJÓN", "tone": "warn" },
+      "audit": { "mode": "stealth_leak", "drawer": "TURNOS MEZCLADOS ✗" },
+      "cards": [
+        { "text": "SOBRE EL MISMO CAJÓN SIN CERRAR", "style": "amber_dark", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "cajon", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "studio", "shot": "closeup_main", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "anim": "head_hold",
+      "badge": { "ico": "-200", "lbl": "FALTAN", "tone": "bad" },
+      "cards": [
+        { "text": "FALTAN S/ 200 Y NADIE FUE ✗", "style": "red_dark", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "culpa", "type": "thud" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✓", "lbl": "TURNOS", "tone": "ok" },
+      "ui": {
+        "badge": "ARQUEO POR CAJERO ✓",
+        "mods": "MAÑANA ✓  TARDE ✓  CANALES ✓",
+        "total": "S/ 0.00 ✓",
+        "pay": "CIERRE CON NOMBRE Y HORA ✓",
+        "btn": "CERRAR TURNO ✓",
+        "msg": "✓ CADA CAJERO CUADRA SU TURNO",
+        "sub": "SIN MEZCLAR CAJAS NI CULPAS"
+      },
+      "switches": [
+        { "label": "CON NOMBRE ✓", "on_at": 0.15 },
+        { "label": "ARQUEO EXACTO ✓", "on_at": 0.9 }
+      ],
+      "cards": [
+        { "text": "✓ CADA CAJERO CIERRA CON NOMBRE", "style": "neon_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }]
+    },
+    {
+      "match_phrase": "listo en", "intent": "call", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "30", "lbl": "30 MIN", "tone": "ok" },
+      "call": {
+        "live": "EN VIVO 30:00",
+        "adv_tab": "TURNOS ✓",
+        "status": "1. APERTURA ✓  2. ARQUEO ✓  3. CIERRE ✓"
+      },
+      "sfx": [{ "at": 0.05, "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "point_up", "advisor_in": true, "advisor_tab": "REGALO 30 MIN ✓",
+      "badge": { "ico": "OK", "lbl": "TURNO", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "para",
+    "keyword": "TURNO",
+    "pill": "REGALO · VIDEOLLAMADA 30 MIN",
+    "subtitle": "Arqueo por cajero · Turno mañana y tarde claros",
+    "button": "Videollamada Gratis 30 min →"
+  }
+}

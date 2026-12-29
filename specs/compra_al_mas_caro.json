@@ -1,0 +1,113 @@
+{
+  "out_dir": "BalanceCompraMasCaro",
+  "filename": "balance-compra-mas-caro-engine.mp4",
+  "whisper_model": "small",
+  "duration": 21.0,
+  "stage": {
+    "prefab": "supplier_bidding",
+    "header": "COMPRAS A CIEGAS",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 2 }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Tu encargado compró mercadería al proveedor más caro sin avisarte.",
+    "Le pidió al primero de WhatsApp y pagó treinta por ciento más.",
+    "No es falta de ventas: es comprar a ciegas sin comparar precios.",
+    "En Apex Balance comparas tres cotizaciones y márgenes al toque, listo en treinta minutos.",
+    "Comenta COMPRAS y te regalo una videollamada gratuita para implementarlo hoy."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "supplier_bidding", "shot": "wide", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "+30%", "lbl": "MÁS CARO", "tone": "bad" },
+      "bid": { "mode": "hook_auction" },
+      "cards": [
+        { "text": "COMPRÓ AL PROVEEDOR MÁS CARO ✗", "style": "red_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.2, "type": "error_buzz" }]
+    },
+    {
+      "match_phrase": "más caro", "prefab": "chaos_desk", "shot": "closeup_main", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "!", "lbl": "SIN AVISO", "tone": "bad" },
+      "chaos": { "t1": "COMPRÓ SIN AVISAR", "t2": "PAGÓ +30% DE MÁS ✗" },
+      "sfx": [{ "at": 0.1, "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "supplier_bidding", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "!", "lbl": "CHAT", "tone": "warn" },
+      "bid": { "mode": "three_quotes" },
+      "cards": [
+        { "text": "PIDIÓ AL PRIMERO DE WHATSAPP ✗", "style": "amber_dark", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "treinta", "type": "phone_buzz" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "studio", "shot": "closeup_main", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "anim": "head_hold",
+      "badge": { "ico": "!", "lbl": "A CIEGAS", "tone": "bad" },
+      "cards": [
+        { "text": "COMPRAS A CIEGAS SIN COMPARAR", "style": "red_dark", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "precios", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✓", "lbl": "3 QUOTES", "tone": "ok" },
+      "ui": {
+        "badge": "COMPRAS · 3 PROVEEDORES ✓",
+        "mods": "PROV A ✓  PROV B ✓  PROV C ✓",
+        "total": "MARGEN +30% ✓",
+        "pay": "MEJOR COSTO ELEGIDO ✓",
+        "btn": "COMPARAR Y COMPRAR ✓",
+        "msg": "✓ COMPARA 3 PROVEEDORES LADO A LADO",
+        "sub": "ELIGE EL MAYOR MARGEN ANTES DE PAGAR"
+      },
+      "switches": [
+        { "label": "3 COTIZACIONES ✓", "on_at": 0.15 },
+        { "label": "MARGEN REAL ✓", "on_at": 0.9 }
+      ],
+      "cards": [
+        { "text": "✓ COMPARAS 3 PROVEEDORES AL TOQUE", "style": "neon_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }]
+    },
+    {
+      "match_phrase": "listo en", "intent": "call", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "30", "lbl": "30 MIN", "tone": "ok" },
+      "call": {
+        "live": "EN VIVO 30:00",
+        "adv_tab": "COMPRAS ✓",
+        "status": "1. COMPARAR ✓  2. MARGEN ✓  3. COMPRA ✓"
+      },
+      "sfx": [{ "at": 0.05, "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "point_up", "advisor_in": true, "advisor_tab": "REGALO 30 MIN ✓",
+      "badge": { "ico": "OK", "lbl": "COMPRAS", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "para",
+    "keyword": "COMPRAS",
+    "pill": "REGALO · VIDEOLLAMADA 30 MIN",
+    "subtitle": "Compara 3 proveedores · Protege tu margen",
+    "button": "Videollamada Gratis 30 min →"
+  }
+}
