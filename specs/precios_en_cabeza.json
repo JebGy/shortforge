@@ -1,0 +1,114 @@
+{
+  "out_dir": "BalancePreciosCabeza",
+  "filename": "balance-precios-cabeza-engine.mp4",
+  "whisper_model": "small",
+  "duration": 20.0,
+  "stage": {
+    "prefab": "studio",
+    "header": "PRECIOS EN TU CABEZA",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 2 }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Contrataste vendedor nuevo y te escribe veinte veces por cada precio.",
+    "Sales dos horas de tu tienda y el mostrador se frena.",
+    "El problema no es tu empleado: los precios están en tu cabeza.",
+    "Con Apex Balance busca por nombre o código al toque, listo en treinta minutos.",
+    "Comenta PRECIOS y te regalo una videollamada gratuita para implementarlo hoy."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "studio", "shot": "closeup_main", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "anim": "check_phone",
+      "badge": { "ico": "20", "lbl": "CHATS", "tone": "bad" },
+      "cards": [
+        { "text": "20 CHATS: ¿CUÁNTO CUESTA ESTO?", "style": "red_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.2, "type": "phone_buzz" }]
+    },
+    {
+      "match_phrase": "por cada", "prefab": "chaos_desk", "shot": "dutch_tense", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "!", "lbl": "FRENADO", "tone": "bad" },
+      "chaos": { "t1": "VENDEDOR NUEVO", "t2": "SIN LISTA DE PRECIOS ✗" },
+      "sfx": [{ "at": 0.1, "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "counter", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "2H", "lbl": "COLA", "tone": "warn" },
+      "desk_left": ["MOSTRADOR", "FRENADO ✗"],
+      "desk_right_count": 2,
+      "cards": [
+        { "text": "SALES 2 HORAS Y SE FRENA TODO", "style": "amber_dark", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "frena", "type": "thud" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "studio", "shot": "closeup_main", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "anim": "head_hold",
+      "badge": { "ico": "!", "lbl": "EN MENTE", "tone": "bad" },
+      "cards": [
+        { "text": "LOS PRECIOS ESTÁN EN TU CABEZA", "style": "red_dark", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "cabeza", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✓", "lbl": "BUSCADOR", "tone": "ok" },
+      "ui": {
+        "badge": "POS · BUSCADOR ✓",
+        "mods": "NOMBRE ✓  CÓDIGO ✓  STOCK ✓",
+        "total": "S/ 18.50 ✓",
+        "pay": "PRECIO AL INSTANTE ✓",
+        "btn": "COBRAR AL TOQUE ✓",
+        "msg": "✓ CUALQUIER VENDEDOR COBRA SOLO",
+        "sub": "SIN PREGUNTARTE POR WHATSAPP"
+      },
+      "switches": [
+        { "label": "POR NOMBRE ✓", "on_at": 0.15 },
+        { "label": "CÓDIGO BARRAS ✓", "on_at": 0.9 }
+      ],
+      "cards": [
+        { "text": "✓ BUSCA POR NOMBRE O CÓDIGO AL TOQUE", "style": "neon_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }]
+    },
+    {
+      "match_phrase": "listo en", "intent": "call", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "30", "lbl": "30 MIN", "tone": "ok" },
+      "call": {
+        "live": "EN VIVO 30:00",
+        "adv_tab": "CATÁLOGO OK ✓",
+        "status": "1. PRODUCTOS ✓  2. PRECIOS ✓  3. POS ✓"
+      },
+      "sfx": [{ "at": 0.05, "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "point_up", "advisor_in": true, "advisor_tab": "REGALO 30 MIN ✓",
+      "badge": { "ico": "OK", "lbl": "PRECIOS", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "para",
+    "keyword": "PRECIOS",
+    "pill": "REGALO · VIDEOLLAMADA 30 MIN",
+    "subtitle": "POS con buscador · Cualquier cajero cobra solo",
+    "button": "Videollamada Gratis 30 min →"
+  }
+}

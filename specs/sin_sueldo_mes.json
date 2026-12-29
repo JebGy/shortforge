@@ -1,0 +1,113 @@
+{
+  "out_dir": "BalanceSinSueldoMes",
+  "filename": "balance-sin-sueldo-mes-engine.mp4",
+  "whisper_model": "small",
+  "duration": 20.0,
+  "stage": {
+    "prefab": "cash_audit",
+    "header": "VENTAS VS SUELDO",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 2 }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Vendes treinta mil al mes y sigues sin pagarte un sueldo.",
+    "Sacas plata del cajón para la casa y para el local.",
+    "Por eso nunca sabes si tu negocio gana o solo da vueltas.",
+    "En Reportes de Apex Balance ves tu ganancia limpia real, listo en treinta minutos.",
+    "Comenta SUELDO y te regalo una videollamada gratuita para ordenarlo hoy."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "cash_audit", "shot": "wide", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "30K", "lbl": "SIN SUELDO", "tone": "bad" },
+      "audit": { "mode": "party_hook", "drawer": "VENTAS 30K · SUELDO S/ 0" },
+      "cards": [
+        { "text": "VENDES 30K… Y SIN SUELDO FIJO", "style": "red_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.2, "type": "thud" }]
+    },
+    {
+      "match_phrase": "sin pagarte", "prefab": "chaos_desk", "shot": "closeup_main", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "!", "lbl": "CAJÓN", "tone": "bad" },
+      "chaos": { "t1": "CAJA MEZCLADA", "t2": "CASA + LOCAL ✗" },
+      "sfx": [{ "at": 0.1, "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "cash_audit", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "!", "lbl": "RETIROS", "tone": "warn" },
+      "audit": { "mode": "stealth_leak", "drawer": "RETIROS SIN CONTROL ✗" },
+      "cards": [
+        { "text": "PLATA DE CASA Y LOCAL JUNTAS", "style": "amber_dark", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "local", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "studio", "shot": "closeup_main", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "anim": "head_hold",
+      "badge": { "ico": "?", "lbl": "¿GANO?", "tone": "bad" },
+      "cards": [
+        { "text": "¿GANA O SOLO DA VUELTAS?", "style": "red_dark", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "vueltas", "type": "thud" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✓", "lbl": "REPORTES", "tone": "ok" },
+      "ui": {
+        "badge": "REPORTES · UTILIDAD ✓",
+        "mods": "VENTAS ✓  COSTOS ✓  GASTOS ✓",
+        "total": "UTILIDAD REAL ✓",
+        "pay": "ESTADO DE RESULTADOS ✓",
+        "btn": "VER GANANCIA LIMPIA ✓",
+        "msg": "✓ TU GANANCIA LIMPIA AL INSTANTE",
+        "sub": "SEPARA GASTOS DE TU UTILIDAD REAL"
+      },
+      "switches": [
+        { "label": "UTILIDAD NETA ✓", "on_at": 0.15 },
+        { "label": "GASTOS APARTE ✓", "on_at": 0.9 }
+      ],
+      "cards": [
+        { "text": "✓ VES TU GANANCIA LIMPIA REAL", "style": "neon_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }]
+    },
+    {
+      "match_phrase": "listo en", "intent": "call", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "30", "lbl": "30 MIN", "tone": "ok" },
+      "call": {
+        "live": "EN VIVO 30:00",
+        "adv_tab": "UTILIDAD ✓",
+        "status": "1. CAJA ✓  2. GASTOS ✓  3. REPORTES ✓"
+      },
+      "sfx": [{ "at": 0.05, "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "point_up", "advisor_in": true, "advisor_tab": "REGALO 30 MIN ✓",
+      "badge": { "ico": "OK", "lbl": "SUELDO", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "para",
+    "keyword": "SUELDO",
+    "pill": "REGALO · VIDEOLLAMADA 30 MIN",
+    "subtitle": "Reportes de utilidad · Caja y gastos separados",
+    "button": "Videollamada Gratis 30 min →"
+  }
+}

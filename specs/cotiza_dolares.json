@@ -1,0 +1,121 @@
+{
+  "out_dir": "BalanceCotizaDolares",
+  "filename": "balance-cotiza-dolares-engine.mp4",
+  "whisper_model": "small",
+  "duration": 20.0,
+  "stage": {
+    "prefab": "quote_race",
+    "header": "SOLES VS DÓLARES",
+    "header_bg": "#991b1b",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 1 }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Cotizó todo en soles y su proveedor le cobró en dólares.",
+    "Cuando cerró la venta, el tipo de cambio se comió su ganancia.",
+    "Y lo peor: el cliente ya había aprobado ese precio por escrito.",
+    "En Apex Balance cotizas en soles o dólares en PDF, listo en treinta minutos.",
+    "Comenta DOLAR y te regalo una videollamada gratuita para implementarlo hoy."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "two_stores", "shot": "wide", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "$", "lbl": "USD VS PEN", "tone": "bad" },
+      "stores": {
+        "mode": "duel_hook",
+        "a1": "COTIZÓ EN SOLES",
+        "a2": "PROVEEDOR EN USD ✗",
+        "a3": "DESFASE DE CAMBIO ✗",
+        "b1": "MARGEN EN RIESGO",
+        "b2": "SIN CÁLCULO USD ✗",
+        "b3": "PIERDE PLATA ✗"
+      },
+      "cards": [
+        { "text": "COTIZÓ EN SOLES… COBRARON EN USD", "style": "red_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.2, "type": "error_buzz" }]
+    },
+    {
+      "match_phrase": "en dólares", "prefab": "chaos_desk", "shot": "closeup_main", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "!", "lbl": "CAMBIO", "tone": "bad" },
+      "chaos": { "t1": "TIPO DE CAMBIO ↑", "t2": "SE COMIÓ LA GANANCIA" },
+      "sfx": [{ "at": 0.1, "type": "thud" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "cash_audit", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "-", "lbl": "SIN MARGEN", "tone": "bad" },
+      "audit": { "mode": "ghost_stock", "drawer": "GANANCIA EN CERO ✗" },
+      "cards": [
+        { "text": "EL CAMBIO SE COMIÓ SU GANANCIA", "style": "amber_dark", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "ganancia", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "studio", "shot": "closeup_main", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "anim": "head_hold",
+      "badge": { "ico": "!", "lbl": "APROBADO", "tone": "bad" },
+      "cards": [
+        { "text": "YA APROBADO POR ESCRITO ✗", "style": "red_dark", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "escrito", "type": "thud" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✓", "lbl": "PEN / USD", "tone": "ok" },
+      "ui": {
+        "badge": "COTIZACIONES PEN/USD ✓",
+        "mods": "SOLES ✓  DÓLARES ✓  IGV ✓",
+        "total": "USD 1,450 ✓",
+        "pay": "PDF FORMAL AL INSTANTE ✓",
+        "btn": "ENVIAR PDF ✓",
+        "msg": "✓ COTIZA EN SOLES O DÓLARES",
+        "sub": "PROPUESTA FORMAL CON TU MARCA"
+      },
+      "switches": [
+        { "label": "PEN / USD ✓", "on_at": 0.15 },
+        { "label": "PDF FORMAL ✓", "on_at": 0.9 }
+      ],
+      "cards": [
+        { "text": "✓ COTIZA EN SOLES O DÓLARES EN PDF", "style": "neon_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }]
+    },
+    {
+      "match_phrase": "listo en", "intent": "call", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "30", "lbl": "30 MIN", "tone": "ok" },
+      "call": {
+        "live": "EN VIVO 30:00",
+        "adv_tab": "COTIZA OK ✓",
+        "status": "1. PEN/USD ✓  2. PDF ✓  3. MARGEN ✓"
+      },
+      "sfx": [{ "at": 0.05, "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "studio", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "point_up", "advisor_in": true, "advisor_tab": "REGALO 30 MIN ✓",
+      "badge": { "ico": "OK", "lbl": "DOLAR", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "para",
+    "keyword": "DOLAR",
+    "pill": "REGALO · VIDEOLLAMADA 30 MIN",
+    "subtitle": "Cotizaciones en soles y dólares · PDF formal",
+    "button": "Videollamada Gratis 30 min →"
+  }
+}
