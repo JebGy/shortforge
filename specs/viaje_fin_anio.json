@@ -1,0 +1,116 @@
+{
+  "out_dir": "BalanceViajeFinAnio",
+  "filename": "balance-viaje-fin-anio-engine.mp4",
+  "whisper_model": "small",
+  "duration": 20.0,
+  "stage": {
+    "prefab": "beach_trip",
+    "header": "VIAJE DE AÑO NUEVO",
+    "header_bg": "#0284c7",
+    "header_fg": "#fef08a",
+    "right_widget": "badge",
+    "left_wall": { "type": "shelf" },
+    "desk_left": { "type": "pos" },
+    "desk_right": { "type": "boxes", "initial": 1 }
+  },
+  "characters": {
+    "main": { "preset": "dueno", "shirt": "#fefefe", "apron": "#0f766e" },
+    "advisor": { "preset": "asesor_apexcorp" }
+  },
+  "canonical_script": [
+    "Viajas por Año Nuevo y llamas cada hora a tu tienda.",
+    "Te dicen todo tranquilo, pero no sabes cuánto vendieron hoy.",
+    "El descanso se acaba cuando vuelves y la caja no cuadra.",
+    "Con Apex Balance ves ventas, caja y stock desde tu celular, listo en treinta minutos.",
+    "Comenta VIAJE y te regalo una videollamada gratuita antes del treinta y uno."
+  ],
+  "tomas": [
+    {
+      "at_sentence": 0, "prefab": "beach_trip", "shot": "wide", "cam_move": "push_in",
+      "mood": "tense", "wall": "warm", "red_pulse": false, "main_face": "shock",
+      "anim": "check_phone",
+      "badge": { "ico": "1H", "lbl": "LLAMANDO", "tone": "warn" },
+      "beach": { "bub": "¿CUÁNTO VENDIERON?", "shades": true },
+      "cards": [
+        { "text": "EN LA PLAYA… LLAMANDO CADA HORA", "style": "dark_gold", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.2, "type": "phone_buzz" }]
+    },
+    {
+      "match_phrase": "a tu", "prefab": "beach_trip", "shot": "closeup_main", "cam_move": "shake",
+      "mood": "tense", "wall": "warm", "red_pulse": true, "main_face": "stress",
+      "anim": "check_phone",
+      "badge": { "ico": "?", "lbl": "SIN DATA", "tone": "bad" },
+      "beach": { "bub": "¿TODO TRANQUILO?", "shades": false },
+      "sfx": [{ "at": 0.1, "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 1, "prefab": "chaos_desk", "shot": "wide", "cam_move": "cut",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "stress",
+      "badge": { "ico": "!", "lbl": "CIEGAS", "tone": "bad" },
+      "chaos": { "t1": "«TODO TRANQUILO»", "t2": "SIN VER VENTAS NI CAJA ✗" },
+      "cards": [
+        { "text": "NO SABES CUÁNTO VENDIERON HOY", "style": "amber_dark", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "vendieron", "type": "thud" }]
+    },
+    {
+      "at_sentence": 2, "prefab": "cash_audit", "shot": "wide", "cam_move": "shake",
+      "mood": "tense", "wall": "cold", "red_pulse": true, "main_face": "shock",
+      "badge": { "ico": "!", "lbl": "DESCUADRE", "tone": "bad" },
+      "audit": { "mode": "stealth_leak", "drawer": "CAJA NO CUADRA ✗" },
+      "cards": [
+        { "text": "VUELVES… Y LA CAJA NO CUADRA ✗", "style": "red_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at_word": "cuadra", "type": "error_buzz" }]
+    },
+    {
+      "at_sentence": 3, "intent": "ui", "shot": "hero_ui", "cam_move": "whip_pan",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "✓", "lbl": "EN VIVO", "tone": "ok" },
+      "ui": {
+        "badge": "CONTROL EN TU CELULAR ✓",
+        "mods": "VENTAS ✓  CAJA ✓  STOCK ✓",
+        "total": "EN VIVO ✓",
+        "pay": "DESDE CUALQUIER LUGAR ✓",
+        "btn": "VER TU TIENDA HOY ✓",
+        "msg": "✓ SIN LLAMAR CADA HORA",
+        "sub": "100% EN LA NUBE · TIEMPO REAL"
+      },
+      "switches": [
+        { "label": "CAJA EN VIVO ✓", "on_at": 0.15 },
+        { "label": "STOCK AL DÍA ✓", "on_at": 0.9 }
+      ],
+      "cards": [
+        { "text": "✓ VENTAS, CAJA Y STOCK EN CELULAR", "style": "neon_solid", "delay": 0.15 }
+      ],
+      "sfx": [{ "at": 0.0, "type": "whoosh" }]
+    },
+    {
+      "match_phrase": "listo en", "intent": "call", "shot": "hero_ui", "cam_move": "cut",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "badge": { "ico": "30", "lbl": "30 MIN", "tone": "ok" },
+      "call": {
+        "live": "EN VIVO 30:00",
+        "adv_tab": "EN LA NUBE ✓",
+        "status": "1. VENTAS ✓  2. CAJA ✓  3. STOCK ✓"
+      },
+      "sfx": [{ "at": 0.05, "type": "cash_bell" }]
+    },
+    {
+      "at_sentence": 4, "prefab": "beach_trip", "shot": "wide", "cam_move": "push_in",
+      "mood": "uplift", "wall": "warm", "red_pulse": false, "main_face": "happy",
+      "anim": "point_up",
+      "beach": { "bub": "¡DESCANSA TRANQUILO! ✓", "shades": true },
+      "badge": { "ico": "OK", "lbl": "VIAJE", "tone": "ok" },
+      "follow_pill": true
+    }
+  ],
+  "cta": {
+    "start_word": "antes",
+    "keyword": "VIAJE",
+    "pill": "REGALO · VIDEOLLAMADA 30 MIN",
+    "subtitle": "Control desde tu celular · Ventas, caja y stock",
+    "button": "Videollamada Gratis 30 min →"
+  }
+}

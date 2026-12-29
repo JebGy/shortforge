@@ -106,7 +106,7 @@ function fit(el, text, maxSize, maxW) {
   el.setAttribute('font-size', Math.max(12, Math.min(maxSize, Math.floor(maxW / (n * 0.62)))));
 }
 function setFace(face) {
-  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-', 'xsm-', 'gem-', 'tsm-', 'cam-', 'qrm-', 'pgm-', 'sbm-', 'lcm-', 'xdm-'].forEach(pre => {
+  ['m-', 'cdm-', 'clm-', 'spm-', 'stm-', 'rsm-', 'wcm-', 'xsm-', 'gem-', 'tsm-', 'cam-', 'qrm-', 'pgm-', 'sbm-', 'lcm-', 'xdm-', 'btm-', 'msc-'].forEach(pre => {
     ['shock', 'stress', 'happy'].forEach(k => {
       const e = $(pre + k);
       if (e) e.setAttribute('opacity', k === face ? '1' : '0');
@@ -767,6 +767,38 @@ function updatePrefabState(pf, T, t) {
     bub('xd-b2', isHit ? 540 : (isFeast ? 540 : 805), isPanic ? '' : (dn.b2 || (isHit ? '¡SÍÍÍ! ¡A DESCANSAR!' : (isFeast ? '¡GRACIAS GENTITA!' : (mode === 'plot_twist' ? '¡CALAJO!' : 'EHMM… CREO QUE…')))), isHit ? 720 : 640);
     setFaceFor('xdj', isPanic ? (dn.jf || 'stress') : 'happy');
     setFaceFor('xdc', 'happy'); setFaceFor('xdp', 'happy'); setFaceFor('xdr', 'happy');
+  } else if (pf === 'beach_trip') {
+    const bt = pd.beach || {};
+    const q = t - T.t0;
+    if ($('bt-wave')) $('bt-wave').setAttribute('transform', `translate(${(Math.sin(t * 2.2) * 32).toFixed(1)},${(Math.cos(t * 2.5) * 6).toFixed(1)})`);
+    if ($('bt-palm')) $('bt-palm').setAttribute('transform', `translate(135,1120) rotate(${(Math.sin(t * 1.8) * 2.2).toFixed(2)})`);
+    if ($('bt-shades')) $('bt-shades').setAttribute('opacity', bt.shades === false ? '0' : '1');
+    const b1 = $('bt-b1');
+    if (b1) {
+      const txt = bt.bub || '';
+      if (!txt) b1.setAttribute('opacity', '0');
+      else {
+        b1.setAttribute('opacity', String(easeOutCubic(clamp((q - 0.1) / 0.25, 0, 1))));
+        b1.setAttribute('transform', `translate(490,${(645 + Math.sin(t * 4.5) * 4).toFixed(1)})`);
+        fit($('bt-b1-t'), txt, 26, 300);
+      }
+    }
+  } else if (pf === 'modern_shop') {
+    const ms = pd.shop || {};
+    const q = t - T.t0;
+    if ($('ms-tag-txt') && ms.tag) $('ms-tag-txt').textContent = ms.tag;
+    if ($('ms-pos-t1') && ms.p1) $('ms-pos-t1').textContent = ms.p1;
+    if ($('ms-pos-t2') && ms.p2) $('ms-pos-t2').textContent = ms.p2;
+    const bub = (id, cx, txt) => {
+      const e = $(id); if (!e) return;
+      if (!txt) { e.setAttribute('opacity', '0'); return; }
+      e.setAttribute('opacity', String(easeOutCubic(clamp((q - 0.1) / 0.25, 0, 1))));
+      e.setAttribute('transform', `translate(${cx},${(645 + Math.sin(t * 5 + cx) * 4).toFixed(1)})`);
+      fit($(id + '-t'), txt, 26, 300);
+    };
+    bub('ms-b1', 275, ms.b1 || 'TE LO DEJO EN S/ 40');
+    bub('ms-b2', 805, ms.b2 || '¡DAME REBAJA!');
+    setFaceFor('msp', ms.pf || 'happy');
   } else if (pf === 'supplier_bidding') {
     const bd = pd.bid || {};
     const mode = bd.mode || 'hook_auction';
@@ -882,6 +914,13 @@ window.renderFrame = function (f, opts) {
       animateMainRig('xdc', { name: 'dance_wave', q: dq }, 'happy', t + 0.2, false, false);
       animateMainRig('xdp', { name: 'present_open', q: dq }, 'happy', t + 0.8, false, false);
       animateMainRig('xdr', { name: 'point_up', q: dq }, 'happy', t + 1.1, false, false);
+    } else if (pf === 'beach_trip') {
+      animateMainRig('btm', anim, face, t, isTalking, false);
+    } else if (pf === 'modern_shop') {
+      const msd = (T.prefab_data || {}).shop || {};
+      const mq = Math.max(0, t - T.t0);
+      animateMainRig('msc', anim, face, t, isTalking, false);
+      animateMainRig('msp', { name: msd.pa || 'present_open', q: mq }, msd.pf || 'happy', t + 0.7, false, false);
     } else if (pf === 'studio') {
       const sch = $('st-char'), sadv = $('st-adv');
       const hasAdvOn = Boolean(D.has_advisor && T.advisor_in);

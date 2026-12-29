@@ -2,7 +2,7 @@
 from . import characters as ch
 from . import props_scenes as ps
 
-PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange", "two_stores", "cash_audit", "quote_race", "pet_grooming", "supplier_bidding", "ledger_chase", "xmas_dinner")
+PREFABS = ("counter", "chaos_desk", "call_live", "ui_focus", "split_screen", "studio", "road_stop", "workshop_crane", "xmas_story", "gift_exchange", "two_stores", "cash_audit", "quote_race", "pet_grooming", "supplier_bidding", "ledger_chase", "xmas_dinner", "beach_trip", "modern_shop")
 
 INTENT_MAP = {
     "store": "counter",
@@ -73,6 +73,12 @@ INTENT_MAP = {
     "cena": "xmas_dinner",
     "paneton": "xmas_dinner",
     "gracias": "xmas_dinner",
+    "beach": "beach_trip",
+    "playa": "beach_trip",
+    "viaje": "beach_trip",
+    "shop": "modern_shop",
+    "tienda_nueva": "modern_shop",
+    "rebaja": "modern_shop",
 }
 
 
@@ -1529,6 +1535,82 @@ def render_xmas_dinner(stage, main_opts):
     ])
 
 
+def render_beach_trip(stage, main_opts):
+    """Escena de playa con olas, palmera, sombrilla y dueno llamando a su tienda."""
+    m_opts = dict(main_opts); m_opts.setdefault("preset", "dueno")
+    owner = ch.main_char(m_opts, 0, 0, group_id="bt-owner-rig", face_prefix="btm", scale=1.0, full_body=True)
+    palm = (
+        '<g id="bt-palm" transform="translate(135,1120)">'
+        '<path d="M0 160 Q-28 -60 18 -340" fill="none" stroke="#92400e" stroke-width="34" stroke-linecap="round"/>'
+        '<path d="M18 -340 Q-120 -390 -175 -290 Q-80 -320 18 -340 Z" fill="#15803d" stroke="#131313" stroke-width="6"/>'
+        '<path d="M18 -340 Q-95 -450 -10 -490 Q20 -410 18 -340 Z" fill="#16a34a" stroke="#131313" stroke-width="6"/>'
+        '<path d="M18 -340 Q145 -430 195 -320 Q95 -345 18 -340 Z" fill="#15803d" stroke="#131313" stroke-width="6"/>'
+        '<path d="M18 -340 Q135 -310 155 -210 Q75 -270 18 -340 Z" fill="#22c55e" stroke="#131313" stroke-width="6"/>'
+        '</g>'
+    )
+    umbrella = (
+        '<g transform="translate(885,930)">'
+        '<line x1="0" y1="-100" x2="25" y2="330" stroke="#78350f" stroke-width="14" stroke-linecap="round"/>'
+        '<path d="M-190 -55 Q0 -215 190 -55 Z" fill="#ef4444" stroke="#131313" stroke-width="8"/>'
+        '<path d="M-85 -55 Q0 -205 85 -55 Z" fill="#fefefe" stroke="#131313" stroke-width="6"/>'
+        '</g>'
+    )
+    return "\n".join([
+        '<g id="prefab-beach_trip" class="prefab-group" style="display:none">',
+        # Cielo soleado y mar
+        '<rect x="-460" y="-460" width="2000" height="1450" fill="#38bdf8"/>',
+        '<circle id="bt-sun" cx="860" cy="430" r="95" fill="#fde047" stroke="#f59e0b" stroke-width="8"/>',
+        '<rect x="-460" y="920" width="2000" height="220" fill="#0284c7" stroke="#131313" stroke-width="7"/>',
+        '<path id="bt-wave" d="M-460 1010 Q-200 975 60 1010 T580 1010 T1100 1010 T1620 1010 L1620 1150 L-460 1150 Z" fill="#0ea5e9" opacity="0.85"/>',
+        # Arena
+        '<path d="M-460 1120 Q540 1070 1540 1120 L1540 2380 L-460 2380 Z" fill="#fde68a" stroke="#131313" stroke-width="8"/>',
+        palm,
+        umbrella,
+        f'<g id="bt-owner" transform="translate(490,935) scale(0.95)">{owner}</g>',
+        # Lentes de sol sobre ojos
+        '<g id="bt-shades" transform="translate(490,872)">'
+        '<rect x="-60" y="-22" width="52" height="32" rx="8" fill="#0f172a" stroke="#fef08a" stroke-width="4"/>'
+        '<rect x="8" y="-22" width="52" height="32" rx="8" fill="#0f172a" stroke="#fef08a" stroke-width="4"/>'
+        '<line x1="-8" y1="-8" x2="8" y2="-8" stroke="#fef08a" stroke-width="4"/></g>',
+        _lc_bubble("bt-b1"),
+        '</g>',
+    ])
+
+
+def render_modern_shop(stage, main_opts):
+    """Tienda moderna minimalista (vitrina iluminada, mostrador grafito y cajero dando rebajas)."""
+    cajero = ch.main_char({"preset": "cajero", "shirt": "#0284c7"}, 0, 0, group_id="ms-caj-rig", face_prefix="msc", scale=1.0, full_body=False)
+    cliente = ch.main_char({"preset": "don_pepe"}, 0, 0, group_id="ms-cli-rig", face_prefix="msp", scale=1.0, full_body=False)
+    shelf_items = "".join(
+        f'<rect x="{35 + i * 105}" y="35" width="76" height="86" rx="10" fill="{c}" stroke="#0f172a" stroke-width="5"/>'
+        f'<rect x="{45 + i * 105}" y="95" width="56" height="20" rx="5" fill="#fef08a"/>'
+        for i, c in enumerate(["#38bdf8", "#10b981", "#f472b6", "#f59e0b", "#a78bfa", "#38bdf8", "#10b981"])
+    )
+    return "\n".join([
+        '<g id="prefab-modern_shop" class="prefab-group" style="display:none">',
+        # Pared showroom oscura con acento esmeralda/cian
+        '<rect x="-460" y="-460" width="2000" height="1700" fill="#0f172a"/>',
+        '<rect x="70" y="575" width="940" height="255" rx="22" fill="#1e293b" stroke="#38bdf8" stroke-width="6"/>',
+        f'<g transform="translate(115,610)">{shelf_items}</g>',
+        '<line x1="95" y1="742" x2="985" y2="742" stroke="#10b981" stroke-width="6"/>',
+        # Etiqueta descuento flotante
+        '<g id="ms-tag" transform="translate(540,775)">'
+        '<rect x="-155" y="-34" width="310" height="68" rx="14" fill="#450a0a" stroke="#ef4444" stroke-width="5"/>'
+        '<text id="ms-tag-txt" x="0" y="10" font-family="JetBrains Mono" font-size="25" font-weight="800" fill="#fecaca" text-anchor="middle">S/ 50 -> S/ 40 ✗</text></g>',
+        # Personajes
+        f'<g id="ms-cajero" transform="translate(275,985) scale(0.80)">{cajero}</g>',
+        f'<g id="ms-cliente" transform="translate(805,985) scale(0.80)">{cliente}</g>',
+        # Mostrador grafito moderno
+        '<rect x="-460" y="1150" width="2000" height="900" fill="#1e293b" stroke="#131313" stroke-width="9"/>',
+        '<rect x="-460" y="1150" width="2000" height="36" fill="#38bdf8" stroke="#131313" stroke-width="7"/>',
+        '<g transform="translate(420,1040)"><rect x="0" y="0" width="240" height="110" rx="14" fill="#09090b" stroke="#10b981" stroke-width="6"/>'
+        '<text id="ms-pos-t1" x="120" y="48" font-family="JetBrains Mono" font-size="24" font-weight="800" fill="#cdff2a" text-anchor="middle">REBAJA: -S/ 10</text>'
+        '<text id="ms-pos-t2" x="120" y="84" font-family="JetBrains Mono" font-size="20" font-weight="700" fill="#f87171" text-anchor="middle">SIN PERMISO ✗</text></g>',
+        _lc_bubble("ms-b1"), _lc_bubble("ms-b2"),
+        '</g>',
+    ])
+
+
 def render_prefab(name, stage, main_opts, main_x, has_advisor):
     if name == "counter":
         return render_counter(stage, main_opts, main_x, has_advisor)
@@ -1564,5 +1646,9 @@ def render_prefab(name, stage, main_opts, main_x, has_advisor):
         return render_ledger_chase(stage, main_opts)
     if name == "xmas_dinner":
         return render_xmas_dinner(stage, main_opts)
+    if name == "beach_trip":
+        return render_beach_trip(stage, main_opts)
+    if name == "modern_shop":
+        return render_modern_shop(stage, main_opts)
     return ""
 
